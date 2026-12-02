@@ -4,8 +4,10 @@ const schema = new mongoose.Schema(
   {
     email: {
       type: String,
-      pattern: "[^@ \t\r\n]+@[^@ \t\r\n]+.[^@ \t\r\n]+",
       required: true,
+      trim: true,
+      lowercase:true,
+      unique:true,
     },
   },
   { timestamps: true }

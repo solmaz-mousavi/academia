@@ -8,8 +8,8 @@ export const hashPassword = async (password: string) => {
 };
 
 // generate token
-export const generateToken = (data: { phone: string }) => {
-  const token = sign(data, process.env.PRIVATE_KEY!, {
+export const generateToken = (data: { userId: string }) => {
+  const token = sign(data, process.env.JWT_SECRET!, {
     algorithm: "HS256",
     expiresIn: "24h",
   });

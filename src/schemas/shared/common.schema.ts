@@ -1,0 +1,70 @@
+import { z } from "zod";
+
+export const objectIdSchema = z
+  .string()
+  .regex(/^[0-9a-fA-F]{24}$/, "Invalid ID");
+
+export const emailSchema = z
+  .string()
+  .trim()
+  .min(1, "Email is required")
+  .pipe(z.email("Invalid email address"));
+
+export const passwordSchema = z
+  .string()
+  .min(8, "Password must be at least 8 characters")
+  .max(128, "Password must not exceed 128 characters");
+
+export const phoneSchema = z
+  .string()
+  .trim()
+  .regex(/^\+?[1-9]\d{7,14}$/, "Invalid phone number");
+
+export const paginationSchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(10),
+});
+
+export const requiredStringSchema = z
+  .string()
+  .trim()
+  .min(1, "This field is required");
+
+export const optionalStringSchema = z
+  .string()
+  .trim()
+  .optional();
+
+export const positiveNumberSchema = z.coerce
+  .number()
+  .positive("Value must be greater than zero");
+
+export const nonNegativeNumberSchema = z.coerce
+  .number()
+  .min(0, "Value cannot be negative");
+
+export const positiveIntegerSchema = z.coerce
+  .number()
+  .int("Value must be an integer")
+  .positive("Value must be greater than zero");
+
+export const booleanSchema = z.boolean();
+
+export const urlSchema = z
+  .string()
+  .trim()
+  .pipe(z.url("Invalid URL"));
+
+export const dateSchema = z.coerce.date();
+
+// Enum helper
+export const enumSchema = <T extends [string, ...string[]]>(
+  values: T
+) => z.enum(values);
+
+export const roleSchema = enumSchema([
+  "ADMIN",
+  "STUDENT",
+  "TEACHER",
+  "SUPPORT"
+]);

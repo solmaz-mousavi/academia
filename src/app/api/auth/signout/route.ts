@@ -1,11 +1,7 @@
-import connectToDB from "@/utils/db";
 import { cookies } from "next/headers";
 
-export async function GET() {
+export async function POST() {
   try {
-    // connect to database -----------------------------------------------------
-    connectToDB();
-
     // delete token from cookies -----------------------------------------------
     (await cookies()).delete("token");
     return Response.json(

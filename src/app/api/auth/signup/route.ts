@@ -1,75 +1,47 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import UserModel from "@/models/user";
 import connectToDB from "@/utils/db";
-import validator from "@/validators/validator";
-import {
-  emailValidator,
-  minLengthValidator,
-  passwordValidator,
-  phoneValidator,
-  requiredValidator,
-} from "@/validators/rules";
 import { generateToken, hashPassword } from "@/utils/auth";
+import { signupSchema } from "@/schemas/auth/signup.schema";
+import { validate } from "@/utils/validations";
 
 export async function POST(req: NextRequest) {
   try {
-    // connect to database -------------------------------------------------
-    connectToDB();
-
     // get user info -------------------------------------------------------
     const body = await req.json();
-    const { name, email, phone, password, image, bio, education } = body;
 
     // data validation -----------------------------------------------------
-    const nameValidationError = validator(name, [
-      requiredValidator(),
-      minLengthValidator(3),
-    ]);
-
-    let emailValidationError = "";
-    if (email) {
-      emailValidationError = validator(email, [emailValidator()]);
+    const result = validate(signupSchema, body);
+    if (!result.success) {
+      return Response.json(
+        { message: "Data is not valid.", errors: result.errors },
+        { status: 422 },
+      );
     }
 
-    const phoneValidationError = validator(phone, [
-      requiredValidator(),
-      phoneValidator(),
-    ]);
+    const { username, email, phone, password, image, bio, education } =
+      result.data;
 
-    const passwordValidationError = validator(password, [
-      requiredValidator(),
-      passwordValidator(),
-    ]);
-
-    if (
-      nameValidationError ||
-      emailValidationError ||
-      phoneValidationError ||
-      passwordValidationError
-    ) {
-      return Response.json({ message: "Data is not valid." }, { status: 422 });
-    }
+    // connect to database -------------------------------------------------
+    await connectToDB();
 
     // user not existed before -----------------------------------------------
     const isUserExist = await UserModel.findOne({
-      $or: [{ email, phone }],
+      username,
     });
     if (isUserExist) {
       return Response.json(
         { message: "The user exists before." },
-        { status: 422 }
+        { status: 422 },
       );
     }
 
     // hash password ---------------------------------------------------------
     const hashedPassword = await hashPassword(password);
 
-    // generate token --------------------------------------------------------
-    const token = generateToken({ phone });
-
     // create user on database -----------------------------------------------
-    await UserModel.create({
-      name,
+    const user = await UserModel.create({
+      username,
       email,
       phone,
       password: hashedPassword,
@@ -83,16 +55,25 @@ export async function POST(req: NextRequest) {
       ratedIDs: [],
     });
 
-    // save token in cookies -------------------------------------------------
-    return Response.json(
-      { message: "User created successfully" },
-      {
-        status: 201,
-        headers: {
-          "Set-Cookie": `token=${token}; path=/; httpOnly=true; maxAge=60*60*24`,
-        },
-      }
+    // generate token --------------------------------------------------------
+    const token = generateToken({ userId: user._id.toString() });
+
+    // response --------------------------------------------------------------
+    const response = NextResponse.json(
+      { message: "User registered successfully." },
+      { status: 200 },
     );
+
+    // set cookie ------------------------------------------------------------
+    response.cookies.set("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24,
+    });
+
+    return response;
   } catch {
     return Response.json({ message: "Internal server error" }, { status: 500 });
   }

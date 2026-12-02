@@ -1,19 +1,35 @@
 import connectToDB from "@/utils/db";
-import { requiredValidator } from "@/validators/rules";
-import validator from "@/validators/validator";
 import { NextRequest } from "next/server";
 import ArticleModel from "@/models/article";
 import CategoryModel from "@/models/category";
 import UserModel from "@/models/user";
+import CommentModel from "@/models/comment";
+import { validate } from "@/utils/validations";
+import { createArticleSchema } from "@/schemas/article.schema";
 
 export async function GET() {
   try {
     // connect to database -------------------------------------------------
-    connectToDB();
+    await connectToDB();
 
-    // get all course info -----------------------------------------------
-    const courses = await ArticleModel.findOne({});
-    return Response.json({ data: courses }, { status: 200 });
+    // get all articles info -----------------------------------------------
+    const [articles, comments] = await Promise.all([
+      ArticleModel.find({}).lean(),
+
+      CommentModel.find({ documentName: "ARTICLE", replyTo: null })
+        .select("documentID")
+        .lean(),
+    ]);
+
+    // add comments count to data -----------------------------------------------
+    const data = articles.map((article) => ({
+      ...article,
+      commentsCount: comments.filter(
+        (comment) => comment.documentID.toString() === article._id.toString(),
+      ).length,
+    }));
+    // response -----------------------------------------------
+    return Response.json({ data }, { status: 200 });
   } catch {
     return Response.json({ message: "Internal server error" }, { status: 500 });
   }
@@ -21,37 +37,50 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
-    // connect to database -------------------------------------------------
-    connectToDB();
-
     // get category info ---------------------------------------------------
     const body = await req.json();
-    const { title, image, desc, categoryID, authorID } = body;
 
     // data validation -----------------------------------------------------
-    const titleValidationError = validator(title, [requiredValidator()]);
-    const categoryIDIsValid = await CategoryModel.findOne({ _id: categoryID });
-    const authorIDIsValid = await UserModel.findOne({ _id: authorID });
-
-    if (titleValidationError  || !categoryIDIsValid|| !authorIDIsValid) {
-      return Response.json({ message: "Data is not valid." }, { status: 422 });
+    const result = validate(createArticleSchema, body);
+    if (!result.success) {
+      return Response.json(
+        { message: "Data is not valid.", errors: result.errors },
+        { status: 422 },
+      );
     }
 
-    // create course on database -----------------------------------------
-    await ArticleModel.create({
+    const { title, image, description, categoryID, authorID } = result.data;
+
+    // connect to database -------------------------------------------------
+    await connectToDB();
+
+    // valid category and author -----------------------------------------------------
+    const [category, author] = await Promise.all([
+      CategoryModel.findById(categoryID),
+      UserModel.findById(authorID),
+    ]);
+
+    if (!category || !author) {
+      return Response.json(
+        { message: "Category or author not found." },
+        { status: 404 },
+      );
+    }
+
+    // create course -----------------------------------------
+    const article = await ArticleModel.create({
       title,
       image,
-      desc,
+      description,
       score: 0,
       categoryID,
       authorID,
-      commentIDs: [],
-      rateIDs: [],
     });
 
+    // response -----------------------------------------------
     return Response.json(
-      { message: "article created successfully" },
-      { status: 201 }
+      { message: "article created successfully", data: article },
+      { status: 201 },
     );
   } catch {
     return Response.json({ message: "Internal server error" }, { status: 500 });

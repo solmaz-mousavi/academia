@@ -1,18 +1,17 @@
 import connectToDB from "@/utils/db";
-import { requiredValidator } from "@/validators/rules";
-import validator from "@/validators/validator";
 import { NextRequest } from "next/server";
 import CategoryModel from "@/models/category";
+import { createCategorySchema } from "@/schemas/category.schema";
+import { validate } from "@/utils/validations";
 
 export async function GET() {
   try {
     // connect to database -------------------------------------------------
-    connectToDB();
+    await connectToDB();
 
     // get all category info -----------------------------------------------
-    const categories = await CategoryModel.findOne({});
+    const categories = await CategoryModel.find({}).lean();
     return Response.json({ data: categories }, { status: 200 });
-
   } catch {
     return Response.json({ message: "Internal server error" }, { status: 500 });
   }
@@ -20,19 +19,21 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
-    // connect to database -------------------------------------------------
-    connectToDB();
-
-    // get category info ---------------------------------------------------
     const body = await req.json();
-    const { title, image } = body;
 
     // data validation -----------------------------------------------------
-    const titleValidationError = validator(title, [requiredValidator()]);
-
-    if (titleValidationError) {
-      return Response.json({ message: "Data is not valid." }, { status: 422 });
+    const result = validate(createCategorySchema, body);
+    if (!result.success) {
+      return Response.json(
+        { message: "Data is not valid.", errors: result.errors },
+        { status: 422 },
+      );
     }
+
+    const { title, image } = result.data;
+
+    // connect to database -------------------------------------------------
+    await connectToDB();
 
     // category not existed before -----------------------------------------
     const isCategoryExist = await CategoryModel.findOne({
@@ -41,20 +42,20 @@ export async function POST(req: NextRequest) {
     if (isCategoryExist) {
       return Response.json(
         { message: "The category exists before." },
-        { status: 422 }
+        { status: 422 },
       );
     }
 
-    // create category on database -----------------------------------------
-    await CategoryModel.create({
+    // create category -----------------------------------------
+    const category = await CategoryModel.create({
       title,
-			image,
+      image,
       courseIDs: [],
     });
 
     return Response.json(
-      { message: "Category created successfully" },
-      { status: 201 }
+      { message: "Category created successfully", data: category },
+      { status: 201 },
     );
   } catch {
     return Response.json({ message: "Internal server error" }, { status: 500 });
