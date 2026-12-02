@@ -1,0 +1,150 @@
+[{
+  "_id": {
+    "$oid": "69723e6e08e9399ee335abce"
+  },
+  "title": "chapter one",
+  "order": 1,
+  "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem",
+  "courseID": {
+    "$oid": "69594d37cccf39ae12dad37d"
+  },
+  "lessonIDs": [
+    {
+      "$oid": "6972439508e9399ee335ac90"
+    },
+    {
+      "$oid": "6972439d08e9399ee335ac99"
+    },
+    {
+      "$oid": "697243df08e9399ee335aca2"
+    },
+    {
+      "$oid": "697243e308e9399ee335acab"
+    },
+    {
+      "$oid": "697243e608e9399ee335acb4"
+    },
+    {
+      "$oid": "697243ea08e9399ee335acbd"
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-22T15:12:46.727Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-22T15:54:34.552Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69723e7308e9399ee335abd7"
+  },
+  "title": "chapter two",
+  "order": 2,
+  "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem",
+  "courseID": {
+    "$oid": "69594d37cccf39ae12dad37d"
+  },
+  "lessonIDs": [],
+  "createdAt": {
+    "$date": "2026-01-22T15:12:51.127Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-22T15:12:51.127Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6972425108e9399ee335abe0"
+  },
+  "title": "chapter three",
+  "order": 3,
+  "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem",
+  "courseID": {
+    "$oid": "69594d37cccf39ae12dad37d"
+  },
+  "lessonIDs": [
+    {
+      "$oid": "6972443208e9399ee335acc6"
+    },
+    {
+      "$oid": "6972443608e9399ee335accf"
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-22T15:29:21.918Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-22T15:53:56.242Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6972425308e9399ee335abe9"
+  },
+  "title": "chapter four",
+  "order": 4,
+  "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem",
+  "courseID": {
+    "$oid": "69594d37cccf39ae12dad37d"
+  },
+  "lessonIDs": [
+    {
+      "$oid": "6972446908e9399ee335acd8"
+    },
+    {
+      "$oid": "6972446d08e9399ee335ace1"
+    },
+    {
+      "$oid": "6972447908e9399ee335acea"
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-01-22T15:29:23.718Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-22T15:53:56.256Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6972425808e9399ee335abf2"
+  },
+  "title": "chapter five",
+  "order": 5,
+  "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem",
+  "courseID": {
+    "$oid": "69594d37cccf39ae12dad37d"
+  },
+  "lessonIDs": [],
+  "createdAt": {
+    "$date": "2026-01-22T15:29:28.095Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-22T15:29:28.095Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "697242d508e9399ee335abfb"
+  },
+  "title": "chapter three",
+  "order": 3,
+  "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem",
+  "courseID": {
+    "$oid": "69594d37cccf39ae12dad37d"
+  },
+  "lessonIDs": [],
+  "createdAt": {
+    "$date": "2026-01-22T15:31:33.286Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-22T15:31:33.286Z"
+  },
+  "__v": 0
+}]

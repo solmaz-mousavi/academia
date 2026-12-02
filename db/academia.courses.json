@@ -1,0 +1,259 @@
+[{
+  "_id": {
+    "$oid": "69594d37cccf39ae12dad37d"
+  },
+  "title": "HTML",
+  "price": 25,
+  "discountPercent": 10,
+  "image": "/images/course/html.webp",
+  "score": 0,
+  "categoryID": {
+    "$oid": "69591f0b4351003a8066ba64"
+  },
+  "teacherID": {
+    "$oid": "6939cc170abd9cfb36bf69b5"
+  },
+  "commentIDs": [],
+  "rateIDs": [],
+  "createdAt": {
+    "$date": "2026-01-03T17:09:11.716Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-22T15:50:40.813Z"
+  },
+  "__v": 0,
+  "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem tempor suscipit. Proin vitae ipsum ex. Nam fringilla magna non massa ullamcorper viverra. Nullam eget sapien sem. Phasellus faucibus metus vitae lobortis cursus. In dapibus lacinia nulla eu eleifend. Aenean pellentesque, neque vitae lobortis interdum, mauris orci efficitur risus, vestibulum sodales lectus est eget odio. Etiam nulla diam, consectetur eu varius sit amet, fringilla ac ligula. Curabitur faucibus nulla non diam egestas, vel molestie metus feugiat. Aliquam facilisis purus non quam bibendum congue id ut ipsum. Cras auctor urna justo, ac tempor nisl semper sit amet.",
+  "topicIDs": [
+    {
+      "$oid": "69723e6e08e9399ee335abce"
+    },
+    {
+      "$oid": "69723e7308e9399ee335abd7"
+    },
+    {
+      "$oid": "6972425108e9399ee335abe0"
+    },
+    {
+      "$oid": "6972425308e9399ee335abe9"
+    },
+    {
+      "$oid": "6972425808e9399ee335abf2"
+    },
+    {
+      "$oid": "697242d508e9399ee335abfb"
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "69594d43cccf39ae12dad382"
+  },
+  "title": "java script for Web Developers",
+  "price": 122,
+  "discountPercent": 0,
+  "image": "/images/course/js.webp",
+  "score": 0,
+  "categoryID": {
+    "$oid": "69591f0b4351003a8066ba64"
+  },
+  "teacherID": {
+    "$oid": "6939d1d0df8544859733ab6d"
+  },
+  "commentIDs": [],
+  "rateIDs": [],
+  "createdAt": {
+    "$date": "2026-01-03T17:09:23.220Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-03T17:09:23.220Z"
+  },
+  "__v": 0,
+  "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem tempor suscipit. Proin vitae ipsum ex. Nam fringilla magna non massa ullamcorper viverra. Nullam eget sapien sem. Phasellus faucibus metus vitae lobortis cursus. In dapibus lacinia nulla eu eleifend. Aenean pellentesque, neque vitae lobortis interdum, mauris orci efficitur risus, vestibulum sodales lectus est eget odio. Etiam nulla diam, consectetur eu varius sit amet, fringilla ac ligula. Curabitur faucibus nulla non diam egestas, vel molestie metus feugiat. Aliquam facilisis purus non quam bibendum congue id ut ipsum. Cras auctor urna justo, ac tempor nisl semper sit amet.",
+  "topicIDs": []
+},
+{
+  "_id": {
+    "$oid": "69594d46cccf39ae12dad387"
+  },
+  "title": "CSS",
+  "price": 13,
+  "discountPercent": 25,
+  "image": "/images/course/css.webp",
+  "score": 0,
+  "categoryID": {
+    "$oid": "69591f0b4351003a8066ba64"
+  },
+  "teacherID": {
+    "$oid": "6939cc170abd9cfb36bf69b5"
+  },
+  "commentIDs": [],
+  "rateIDs": [],
+  "createdAt": {
+    "$date": "2026-01-03T17:09:26.972Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-03T17:09:26.972Z"
+  },
+  "__v": 0,
+  "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem tempor suscipit. Proin vitae ipsum ex. Nam fringilla magna non massa ullamcorper viverra. Nullam eget sapien sem. Phasellus faucibus metus vitae lobortis cursus. In dapibus lacinia nulla eu eleifend. Aenean pellentesque, neque vitae lobortis interdum, mauris orci efficitur risus, vestibulum sodales lectus est eget odio. Etiam nulla diam, consectetur eu varius sit amet, fringilla ac ligula. Curabitur faucibus nulla non diam egestas, vel molestie metus feugiat. Aliquam facilisis purus non quam bibendum congue id ut ipsum. Cras auctor urna justo, ac tempor nisl semper sit amet.",
+  "topicIDs": []
+},
+{
+  "_id": {
+    "$oid": "69594d49cccf39ae12dad38c"
+  },
+  "title": "Python For Web Developers",
+  "price": 156,
+  "discountPercent": 0,
+  "image": "/images/course/py.webp",
+  "score": 0,
+  "categoryID": {
+    "$oid": "69591f0b4351003a8066ba64"
+  },
+  "teacherID": {
+    "$oid": "6939cc170abd9cfb36bf69b5"
+  },
+  "commentIDs": [],
+  "rateIDs": [],
+  "createdAt": {
+    "$date": "2026-01-03T17:09:29.790Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-03T17:09:29.790Z"
+  },
+  "__v": 0,
+  "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem tempor suscipit. Proin vitae ipsum ex. Nam fringilla magna non massa ullamcorper viverra. Nullam eget sapien sem. Phasellus faucibus metus vitae lobortis cursus. In dapibus lacinia nulla eu eleifend. Aenean pellentesque, neque vitae lobortis interdum, mauris orci efficitur risus, vestibulum sodales lectus est eget odio. Etiam nulla diam, consectetur eu varius sit amet, fringilla ac ligula. Curabitur faucibus nulla non diam egestas, vel molestie metus feugiat. Aliquam facilisis purus non quam bibendum congue id ut ipsum. Cras auctor urna justo, ac tempor nisl semper sit amet.",
+  "topicIDs": []
+},
+{
+  "_id": {
+    "$oid": "69594d4dcccf39ae12dad391"
+  },
+  "title": "Data Science For Web Developers",
+  "price": 100,
+  "discountPercent": 30,
+  "image": "",
+  "score": 0,
+  "categoryID": {
+    "$oid": "69591f0b4351003a8066ba64"
+  },
+  "teacherID": {
+    "$oid": "6939d1d0df8544859733ab6d"
+  },
+  "commentIDs": [],
+  "rateIDs": [],
+  "createdAt": {
+    "$date": "2026-01-03T17:09:33.615Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-03T17:09:33.615Z"
+  },
+  "__v": 0,
+  "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem tempor suscipit. Proin vitae ipsum ex. Nam fringilla magna non massa ullamcorper viverra. Nullam eget sapien sem. Phasellus faucibus metus vitae lobortis cursus. In dapibus lacinia nulla eu eleifend. Aenean pellentesque, neque vitae lobortis interdum, mauris orci efficitur risus, vestibulum sodales lectus est eget odio. Etiam nulla diam, consectetur eu varius sit amet, fringilla ac ligula. Curabitur faucibus nulla non diam egestas, vel molestie metus feugiat. Aliquam facilisis purus non quam bibendum congue id ut ipsum. Cras auctor urna justo, ac tempor nisl semper sit amet.",
+  "topicIDs": []
+},
+{
+  "_id": {
+    "$oid": "69594d50cccf39ae12dad396"
+  },
+  "title": "React Js For Web Developers",
+  "price": 210,
+  "discountPercent": 25,
+  "image": "/images/course/react.webp",
+  "score": 0,
+  "categoryID": {
+    "$oid": "69591f0b4351003a8066ba64"
+  },
+  "teacherID": {
+    "$oid": "6939d1d0df8544859733ab6d"
+  },
+  "commentIDs": [],
+  "rateIDs": [],
+  "createdAt": {
+    "$date": "2026-01-03T17:09:36.504Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-03T17:09:36.504Z"
+  },
+  "__v": 0,
+  "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem tempor suscipit. Proin vitae ipsum ex. Nam fringilla magna non massa ullamcorper viverra. Nullam eget sapien sem. Phasellus faucibus metus vitae lobortis cursus. In dapibus lacinia nulla eu eleifend. Aenean pellentesque, neque vitae lobortis interdum, mauris orci efficitur risus, vestibulum sodales lectus est eget odio. Etiam nulla diam, consectetur eu varius sit amet, fringilla ac ligula. Curabitur faucibus nulla non diam egestas, vel molestie metus feugiat. Aliquam facilisis purus non quam bibendum congue id ut ipsum. Cras auctor urna justo, ac tempor nisl semper sit amet.",
+  "topicIDs": []
+},
+{
+  "_id": {
+    "$oid": "69594d53cccf39ae12dad39b"
+  },
+  "title": "Machine Learning For AI",
+  "price": 120,
+  "discountPercent": 0,
+  "image": "",
+  "score": 0,
+  "categoryID": {
+    "$oid": "69591f274351003a8066ba67"
+  },
+  "teacherID": {
+    "$oid": "6939d1d0df8544859733ab6d"
+  },
+  "commentIDs": [],
+  "rateIDs": [],
+  "createdAt": {
+    "$date": "2026-01-03T17:09:39.303Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-03T17:09:39.303Z"
+  },
+  "__v": 0,
+  "topicIDs": []
+},
+{
+  "_id": {
+    "$oid": "69594d56cccf39ae12dad3a0"
+  },
+  "title": "Learn PHP With Us And Be A Professional",
+  "price": 120,
+  "discountPercent": 30,
+  "image": "/images/course/php.webp",
+  "score": 0,
+  "categoryID": {
+    "$oid": "69591f274351003a8066ba67"
+  },
+  "teacherID": {
+    "$oid": "6939cc170abd9cfb36bf69b5"
+  },
+  "commentIDs": [],
+  "rateIDs": [],
+  "createdAt": {
+    "$date": "2026-01-03T17:09:42.980Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-03T17:09:42.980Z"
+  },
+  "__v": 0,
+  "topicIDs": []
+},
+{
+  "_id": {
+    "$oid": "69594d59cccf39ae12dad3a5"
+  },
+  "title": "Api For Web Developers",
+  "price": 120,
+  "discountPercent": 0,
+  "image": "/images/course/api.webp",
+  "score": 0,
+  "categoryID": {
+    "$oid": "69591f274351003a8066ba67"
+  },
+  "teacherID": {
+    "$oid": "6939cc170abd9cfb36bf69b5"
+  },
+  "commentIDs": [],
+  "rateIDs": [],
+  "createdAt": {
+    "$date": "2026-01-03T17:09:45.979Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-03T17:09:45.979Z"
+  },
+  "__v": 0,
+  "topicIDs": []
+}]

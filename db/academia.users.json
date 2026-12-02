@@ -1,0 +1,454 @@
+[{
+  "_id": {
+    "$oid": "6939cc170abd9cfb36bf69b5"
+  },
+  "phone": "09144005634",
+  "password": "$2b$12$F.IsSJyPAXBeA7zwkPMs0eHK49eDIA0kSKg0VuWVYst4V0.lcNSTq",
+  "role": "TEACHER",
+  "image": "/images/user/team-1.jpg",
+  "createdAt": {
+    "$date": "2025-12-10T19:37:59.625Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-22T15:02:45.416Z"
+  },
+  "__v": 0,
+  "education": "Ph.D on Data Science",
+  "teachingCourseIDs": [
+    {
+      "$oid": "69594d37cccf39ae12dad37d"
+    },
+    {
+      "$oid": "69594d46cccf39ae12dad387"
+    },
+    {
+      "$oid": "69594d49cccf39ae12dad38c"
+    },
+    {
+      "$oid": "69594d56cccf39ae12dad3a0"
+    },
+    {
+      "$oid": "69594d59cccf39ae12dad3a5"
+    }
+  ],
+  "score": 0,
+  "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem tempor suscipit. Proin vitae ipsum ex. Nam fringilla magna non massa ullamcorper viverra. Nullam eget sapien sem. Phasellus faucibus metus vitae lobortis cursus. In dapibus lacinia nulla eu eleifend. Aenean pellentesque, neque vitae lobortis interdum, mauris orci efficitur risus, vestibulum sodales lectus est eget odio. Etiam nulla diam, consectetur eu varius sit amet, fringilla ac ligula. Curabitur faucibus nulla non diam egestas, vel molestie metus feugiat. Aliquam facilisis purus non quam bibendum congue id ut ipsum. Cras auctor urna justo, ac tempor nisl semper sit amet.",
+  "username": "Dr. Adrian Molises",
+  "purchasedCourseIDs": [
+    "69594d37cccf39ae12dad37d",
+    "69594d46cccf39ae12dad387"
+  ]
+},
+{
+  "_id": {
+    "$oid": "6939cc470abd9cfb36bf69b9"
+  },
+  "phone": "09144005633",
+  "password": "$2b$12$cNE9fNnnIJp9NJ/3zFfCHu/Pyviu.R9U.NZ.7HZYE9zBqOJwIpg.y",
+  "role": "STUDENT",
+  "image": "",
+  "createdAt": {
+    "$date": "2025-12-10T19:38:47.442Z"
+  },
+  "updatedAt": {
+    "$date": "2025-12-10T19:38:47.442Z"
+  },
+  "__v": 0,
+  "username": "Jack will"
+},
+{
+  "_id": {
+    "$oid": "6939ce08df8544859733ab65"
+  },
+  "phone": "09144005632",
+  "password": "$2b$12$tiS/izONScvbxBWKWDXza.SLRHNC7hlaU3iESLcu.LvBXpVur1U3G",
+  "role": "TEACHER",
+  "createdAt": {
+    "$date": "2025-12-10T19:46:16.342Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-22T15:03:19.877Z"
+  },
+  "__v": 0,
+  "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem tempor suscipit. Proin vitae ipsum ex. Nam fringilla magna non massa ullamcorper viverra. Nullam eget sapien sem. Phasellus faucibus metus vitae lobortis cursus. In dapibus lacinia nulla eu eleifend. Aenean pellentesque, neque vitae lobortis interdum, mauris orci efficitur risus, vestibulum sodales lectus est eget odio. Etiam nulla diam, consectetur eu varius sit amet, fringilla ac ligula. Curabitur faucibus nulla non diam egestas, vel molestie metus feugiat. Aliquam facilisis purus non quam bibendum congue id ut ipsum. Cras auctor urna justo, ac tempor nisl semper sit amet.",
+  "education": "Full Stack Developer",
+  "image": "/images/user/team-2.jpg",
+  "teachingCourseIDs": [
+    {
+      "$oid": "69594d37cccf39ae12dad37d"
+    },
+    {
+      "$oid": "69594d46cccf39ae12dad387"
+    },
+    {
+      "$oid": "69594d49cccf39ae12dad38c"
+    },
+    {
+      "$oid": "69594d56cccf39ae12dad3a0"
+    },
+    {
+      "$oid": "69594d59cccf39ae12dad3a5"
+    }
+  ],
+  "username": "Arthur MaGregor"
+},
+{
+  "_id": {
+    "$oid": "6939d0dfdf8544859733ab6a"
+  },
+  "phone": "09144005631",
+  "password": "$2b$12$J.4NKNIFwIu6J8a8sda/B.GyR4fn6ejx4yZT/YMeaHkFptDRzqaxe",
+  "role": "STUDENT",
+  "createdAt": {
+    "$date": "2025-12-10T19:58:23.844Z"
+  },
+  "updatedAt": {
+    "$date": "2025-12-10T19:58:23.844Z"
+  },
+  "__v": 0,
+  "username": "Bill Brown"
+},
+{
+  "_id": {
+    "$oid": "6939d1d0df8544859733ab6d"
+  },
+  "phone": "09144005630",
+  "password": "$2b$12$DGy5hzUlIhtsjdsczaCVkuZIn28VOpuUz/3nPP.CFD4iRRgj09kDC",
+  "role": "TEACHER",
+  "createdAt": {
+    "$date": "2025-12-10T20:02:24.614Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-22T15:07:47.976Z"
+  },
+  "__v": 0,
+  "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem tempor suscipit. Proin vitae ipsum ex. Nam fringilla magna non massa ullamcorper viverra. Nullam eget sapien sem. Phasellus faucibus metus vitae lobortis cursus. In dapibus lacinia nulla eu eleifend. Aenean pellentesque, neque vitae lobortis interdum, mauris orci efficitur risus, vestibulum sodales lectus est eget odio. Etiam nulla diam, consectetur eu varius sit amet, fringilla ac ligula. Curabitur faucibus nulla non diam egestas, vel molestie metus feugiat. Aliquam facilisis purus non quam bibendum congue id ut ipsum. Cras auctor urna justo, ac tempor nisl semper sit amet.",
+  "image": "/images/user/team-3.jpg",
+  "education": "Ph.d on Developer and Lead Instructor",
+  "teachingCourseIDs": [
+    {
+      "$oid": "69594d43cccf39ae12dad382"
+    },
+    {
+      "$oid": "69594d4dcccf39ae12dad391"
+    },
+    {
+      "$oid": "69594d50cccf39ae12dad396"
+    },
+    {
+      "$oid": "69594d53cccf39ae12dad39b"
+    }
+  ],
+  "username": "Dr. Anna Hanzen"
+},
+{
+  "_id": {
+    "$oid": "6939d2d3df8544859733ab70"
+  },
+  "phone": "09134005630",
+  "password": "$2b$12$lUGWZfxwmbpJiETiwIcUN.3dd3bBpg3XPzql/vbbSGLivUmJFDviG",
+  "role": "TEACHER",
+  "createdAt": {
+    "$date": "2025-12-10T20:06:43.255Z"
+  },
+  "updatedAt": {
+    "$date": "2025-12-10T20:06:43.255Z"
+  },
+  "__v": 0,
+  "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor ac, porttitor id ipsum. Sed ut eros vel sem tempor suscipit. Proin vitae ipsum ex. Nam fringilla magna non massa ullamcorper viverra. Nullam eget sapien sem. Phasellus faucibus metus vitae lobortis cursus. In dapibus lacinia nulla eu eleifend. Aenean pellentesque, neque vitae lobortis interdum, mauris orci efficitur risus, vestibulum sodales lectus est eget odio. Etiam nulla diam, consectetur eu varius sit amet, fringilla ac ligula. Curabitur faucibus nulla non diam egestas, vel molestie metus feugiat. Aliquam facilisis purus non quam bibendum congue id ut ipsum. Cras auctor urna justo, ac tempor nisl semper sit amet.",
+  "education": "FrontEnd Developer",
+  "image": "/images/user/team-4.jpg",
+  "username": "Brian Wooden"
+},
+{
+  "_id": {
+    "$oid": "6939d347df8544859733ab73"
+  },
+  "phone": "09124005630",
+  "password": "$2b$12$j7SxQU0Q8aBBdW7ILTNLheD5vpWv2Oz4B3UDbbj1RY3nWzeAfaula",
+  "role": "STUDENT",
+  "createdAt": {
+    "$date": "2025-12-10T20:08:39.695Z"
+  },
+  "updatedAt": {
+    "$date": "2025-12-10T20:08:39.695Z"
+  },
+  "__v": 0,
+  "username": "Tyler Landry"
+},
+{
+  "_id": {
+    "$oid": "6939d3eadf8544859733ab76"
+  },
+  "phone": "09114005630",
+  "password": "$2b$12$oO/VUoE5XSXFBioMGDvIR.djYhtqB1En5cM25D6bvYBI.OUN0dZlq",
+  "role": "STUDENT",
+  "createdAt": {
+    "$date": "2025-12-10T20:11:22.661Z"
+  },
+  "updatedAt": {
+    "$date": "2025-12-10T20:11:22.661Z"
+  },
+  "__v": 0,
+  "username": "Florence Brock"
+},
+{
+  "_id": {
+    "$oid": "6939d481df8544859733ab79"
+  },
+  "phone": "09104005630",
+  "password": "$2b$12$4HGc6iV0790CzTKm575dS.D80aFz0oGjHyblGuA05dZ.4QRYKosOi",
+  "role": "STUDENT",
+  "createdAt": {
+    "$date": "2025-12-10T20:13:53.769Z"
+  },
+  "updatedAt": {
+    "$date": "2025-12-10T20:13:53.769Z"
+  },
+  "__v": 0,
+  "username": "Khalil Lee"
+},
+{
+  "_id": {
+    "$oid": "6939d4a833e72af8efd9f682"
+  },
+  "phone": "09154005630",
+  "password": "$2b$12$o.xbDGiZFmRlKJjuYzZ0JOg8Vg/68OaINcHvKjeKybyTfAK8UNzUG",
+  "role": "STUDENT",
+  "createdAt": {
+    "$date": "2025-12-10T20:14:32.180Z"
+  },
+  "updatedAt": {
+    "$date": "2025-12-10T20:14:32.180Z"
+  },
+  "__v": 0,
+  "username": "Dennis Dickerson"
+},
+{
+  "_id": {
+    "$oid": "6939d4db33e72af8efd9f685"
+  },
+  "phone": "09164005630",
+  "password": "$2b$12$USETHsWcjlkRhGsOhNPh5eHPqYzIoN8bh9xzz5XuDjTAllSXwi/rK",
+  "role": "STUDENT",
+  "createdAt": {
+    "$date": "2025-12-10T20:15:23.400Z"
+  },
+  "updatedAt": {
+    "$date": "2025-12-10T20:15:23.400Z"
+  },
+  "__v": 0,
+  "username": "Heath Sears"
+},
+{
+  "_id": {
+    "$oid": "6939d50633e72af8efd9f688"
+  },
+  "phone": "09174005630",
+  "password": "$2b$12$bdo5wOUzUwUibNj8/0G4VOv8DgN4d1p8jiWoB6ls1e66iSFuhS51a",
+  "role": "STUDENT",
+  "createdAt": {
+    "$date": "2025-12-10T20:16:06.473Z"
+  },
+  "updatedAt": {
+    "$date": "2025-12-10T20:16:06.473Z"
+  },
+  "__v": 0,
+  "username": "behrad raoufi"
+},
+{
+  "_id": {
+    "$oid": "6939d65933e72af8efd9f68c"
+  },
+  "phone": "09194005630",
+  "password": "$2b$12$Hhra7f905Vdeu6PrmMXxgOgtEy0RFwod9ZeXcJ4m.cbyVGA1m2aRe",
+  "role": "STUDENT",
+  "createdAt": {
+    "$date": "2025-12-10T20:21:45.192Z"
+  },
+  "updatedAt": {
+    "$date": "2025-12-10T20:21:45.192Z"
+  },
+  "__v": 0,
+  "username": "Darcey Andersen"
+},
+{
+  "_id": {
+    "$oid": "6939d71933e72af8efd9f68f"
+  },
+  "name": "mahsa mousavi",
+  "phone": "09204005630",
+  "password": "$2b$12$.fGuuMTgVXTd972aG29AKO2Z1z/VIiVo7VxO.iEjq6E8JQdFYi4pK",
+  "role": "STUDENT",
+  "createdAt": {
+    "$date": "2025-12-10T20:24:57.114Z"
+  },
+  "updatedAt": {
+    "$date": "2025-12-10T20:24:57.114Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "696d2b14b5120cfc8bb58b3f"
+  },
+  "phone": "99144005634",
+  "password": "$2b$12$3B4kc0PDv5IM02UtqcWATulDXvB9TAR.0SOCCsljjlUHN1z4Szewa",
+  "bio": "",
+  "education": "",
+  "score": 0,
+  "role": "ADMIN",
+  "purchasedCourseIDs": [
+    "69594d37cccf39ae12dad37d",
+    "69594d46cccf39ae12dad387"
+  ],
+  "teachingCourseIDs": [],
+  "ratedIDs": [],
+  "createdAt": {
+    "$date": "2026-01-18T18:48:52.816Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-18T18:48:52.816Z"
+  },
+  "__v": 0,
+  "username": "Soli Msv",
+  "image": "/uploads/user/1769037441967team-2.jpg"
+},
+{
+  "_id": {
+    "$oid": "69715e82e5378f4e85538ef6"
+  },
+  "phone": "09120164621",
+  "password": "$2b$12$ks0Q/qgeidCVjbPpkYMlL.05kSMlewRJQAmXgwx0uP37fPCumWJBa",
+  "image": "/uploads/user/1769037441967team-2.jpg",
+  "bio": "",
+  "education": "",
+  "score": 0,
+  "role": "STUDENT",
+  "purchasedCourseIDs": [],
+  "teachingCourseIDs": [],
+  "ratedIDs": [],
+  "createdAt": {
+    "$date": "2026-01-21T23:17:22.315Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-21T23:17:22.315Z"
+  },
+  "__v": 0,
+  "username": "Behrad Raoufi"
+},
+{
+  "_id": {
+    "$oid": "69715ff0e5378f4e85538fcd"
+  },
+  "phone": "09175896584",
+  "password": "$2b$12$tJqk6Je2Pwe2hdYIPj56nek16KSSPXpAMi1k/oFy3E3lztXe24HTW",
+  "image": "",
+  "bio": "",
+  "education": "",
+  "score": 0,
+  "role": "STUDENT",
+  "purchasedCourseIDs": [],
+  "teachingCourseIDs": [],
+  "ratedIDs": [],
+  "createdAt": {
+    "$date": "2026-01-21T23:23:28.172Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-21T23:23:28.172Z"
+  },
+  "__v": 0,
+  "username": "Sara Saeed"
+},
+{
+  "_id": {
+    "$oid": "6971609ce5378f4e8553904d"
+  },
+  "phone": "09185896584",
+  "password": "$2b$12$ki7z2Aix66ojENFeROjSLOKtqNdM63q3UkhvpfqHlqfhyTJhaaYge",
+  "image": "",
+  "bio": "",
+  "education": "",
+  "score": 0,
+  "role": "STUDENT",
+  "purchasedCourseIDs": [],
+  "teachingCourseIDs": [],
+  "ratedIDs": [],
+  "createdAt": {
+    "$date": "2026-01-21T23:26:20.283Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-21T23:26:20.283Z"
+  },
+  "__v": 0,
+  "username": "Bill White"
+},
+{
+  "_id": {
+    "$oid": "697160eee5378f4e855390ad"
+  },
+  "phone": "09195896584",
+  "password": "$2b$12$Ik9toJgFRZZ1x2DFqnQp/eLMpBIPAFeV6AejuzqTzoG.2qNNeF6VW",
+  "image": "",
+  "bio": "",
+  "education": "",
+  "score": 0,
+  "role": "STUDENT",
+  "purchasedCourseIDs": [],
+  "teachingCourseIDs": [],
+  "ratedIDs": [],
+  "createdAt": {
+    "$date": "2026-01-21T23:27:42.174Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-21T23:27:42.174Z"
+  },
+  "__v": 0,
+  "username": "Paul Dark"
+},
+{
+  "_id": {
+    "$oid": "697211842e3c466f422405fa"
+  },
+  "username": "Monica Andy",
+  "phone": "09125896584",
+  "password": "$2b$12$xDN6R6YLixu6Kd5e3TWgBepB2.qqGM86AnvgJRp4gCOgWJBttpimK",
+  "image": "/uploads/user/6add29fa-c884-42ec-8fa7-d1d22737f103team-2.jpg",
+  "bio": "",
+  "education": "",
+  "score": 0,
+  "role": "STUDENT",
+  "purchasedCourseIDs": [],
+  "teachingCourseIDs": [],
+  "ratedIDs": [],
+  "createdAt": {
+    "$date": "2026-01-22T12:01:08.711Z"
+  },
+  "updatedAt": {
+    "$date": "2026-01-22T12:01:08.711Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6aa457670854a422d2d5f030"
+  },
+  "username": "solijoon",
+  "phone": "09123456789",
+  "password": "$2b$12$ih7lqxDu3vXJnglluuJYBO0k3TbEM1oReCP.SSe9nqVd1NB4DgYee",
+  "image": "",
+  "bio": "",
+  "education": "",
+  "score": 0,
+  "role": "STUDENT",
+  "purchasedCourseIDs": [],
+  "teachingCourseIDs": [],
+  "ratedIDs": [],
+  "createdAt": {
+    "$date": "2026-09-11T19:32:55.195Z"
+  },
+  "updatedAt": {
+    "$date": "2026-09-11T19:32:55.195Z"
+  },
+  "__v": 0
+}]
