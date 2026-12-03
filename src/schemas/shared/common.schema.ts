@@ -4,21 +4,50 @@ export const objectIdSchema = z
   .string()
   .regex(/^[0-9a-fA-F]{24}$/, "Invalid ID");
 
-export const emailSchema = z
-  .string()
-  .trim()
-  .min(1, "Email is required")
-  .pipe(z.email("Invalid email address"));
-
 export const passwordSchema = z
   .string()
   .min(8, "Password must be at least 8 characters")
   .max(128, "Password must not exceed 128 characters");
 
+export const emailSchema = z
+  .string()
+  .trim()
+  .pipe(z.email("Invalid email address"));
+
 export const phoneSchema = z
   .string()
   .trim()
   .regex(/^\+?[1-9]\d{7,14}$/, "Invalid phone number");
+
+export const optionalEmailSchema = z
+  .string()
+  .trim()
+  .pipe(z.union([z.literal(""), z.email("Invalid email address")]));
+
+export const optionalPhoneSchema = z
+  .string()
+  .trim()
+  .pipe(
+    z.union([
+      z.literal(""),
+      z.string().regex(/^\+?[1-9]\d{7,14}$/, "Invalid phone number"),
+    ]),
+  );
+
+export const requiredImageSchema = z
+  .custom<FileList>()
+  .refine((files) => files.length > 0, "Image is required")
+  .refine(
+    (files) => files[0]?.type.startsWith("image/"),
+    "Only image files are allowed",
+  );
+
+export const optionalImageSchema = z
+  .custom<FileList>()
+  .refine(
+    (files) => files[0]?.type.startsWith("image/"),
+    "Only image files are allowed",
+  );
 
 export const paginationSchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
@@ -30,10 +59,7 @@ export const requiredStringSchema = z
   .trim()
   .min(1, "This field is required");
 
-export const optionalStringSchema = z
-  .string()
-  .trim()
-  .optional();
+export const optionalStringSchema = z.string().trim().optional();
 
 export const positiveNumberSchema = z.coerce
   .number()
@@ -50,21 +76,17 @@ export const positiveIntegerSchema = z.coerce
 
 export const booleanSchema = z.boolean();
 
-export const urlSchema = z
-  .string()
-  .trim()
-  .pipe(z.url("Invalid URL"));
+export const urlSchema = z.string().trim().pipe(z.url("Invalid URL"));
 
 export const dateSchema = z.coerce.date();
 
 // Enum helper
-export const enumSchema = <T extends [string, ...string[]]>(
-  values: T
-) => z.enum(values);
+export const enumSchema = <T extends [string, ...string[]]>(values: T) =>
+  z.enum(values);
 
 export const roleSchema = enumSchema([
   "ADMIN",
   "STUDENT",
   "TEACHER",
-  "SUPPORT"
+  "SUPPORT",
 ]);

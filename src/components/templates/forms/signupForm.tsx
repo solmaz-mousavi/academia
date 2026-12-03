@@ -1,91 +1,121 @@
 "use client";
 import Input from "@/components/modules/form/input";
-import SubmitButton from "@/components/modules/form/submitButton";
-import Textarea from "@/components/modules/form/textarea";
-import Uploader from "@/components/modules/form/uploader";
-import { signup } from "@/formActions/signup";
-import Form from "next/form";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect } from "react";
 import { toast } from "react-toastify";
+import { signupSchema } from "@/schemas";
+import z from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import Button from "@/components/modules/form/button";
+import axios from "axios";
 
-const initialState = {
-  message: "",
-  error: undefined,
-  fields: {
-    username: "",
-    phone: "",
-    password: "",
-    confirmPassword: "",
-    education: "",
-    bio: "",
-    image: null,
-  },
-};
+type SignupFormData = z.infer<typeof signupSchema>;
 
 export default function SignupForm() {
-  const route = useRouter();
-  const [state, formAction, isPending] = useActionState(signup, initialState);
+  const router = useRouter();
 
-  useEffect(() => {
-    if (state.message === "success") {
-      toast.success("you have logged in successfully");
-      route.push("/");
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<SignupFormData>({
+    resolver: zodResolver(signupSchema),
+    defaultValues: {
+      username: "",
+      password: "",
+      confirmPassword: "",
+    },
+  });
+
+  const onSubmit = async (data: SignupFormData) => {
+    try {
+      await axios.post("/api/auth/signup", data);
+
+      router.push("/");
+      router.refresh();
+      toast.success("You have registered successfully.");
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const result = error.response?.data;
+
+        if (result?.errors) {
+          const fields = [
+            "username",
+            "email",
+            "phone",
+            "password",
+            "confirmPassword",
+          ] as const;
+
+          fields.forEach((field) => {
+            const message = result.errors[field]?.[0];
+
+            if (message) {
+              setError(field, {
+                type: "server",
+                message,
+              });
+            }
+          });
+        } else {
+          toast.error(result?.message || "Register failed. Please try again.");
+        }
+      } else {
+        toast.error("Something went wrong. Please try again.");
+      }
     }
-  }, [state.message, route]);
+  };
 
   return (
-    <div className="w-100 mx-auto pt-15 pb-2 px-10 bg-bg rounded-sm shadow">
-      <Form action={formAction}>
+    <div className="w-full mx-auto pt-15 pb-2 px-10 bg-background rounded-sm shadow">
+      <form onSubmit={handleSubmit(onSubmit)}>
         <Input
+          {...register("username")}
           name="username"
-          type="text"
-          defaultValue={state.fields.username?.toString()}
-          error={state.error?.username}
-          placeholder="User Name"
+          error={errors.username?.message}
+          placeholder="Username"
         />
         <Input
+          {...register("email")}
+          name="email"
+          error={errors.email?.message}
+          placeholder="email"
+        />
+        <Input
+          {...register("phone")}
           name="phone"
-          type="text"
-          defaultValue={state.fields.phone?.toString()}
-          error={state.error?.phone}
-          placeholder="Phone"
+          error={errors.phone?.message}
+          placeholder="phone"
         />
         <Input
+          {...register("password")}
           name="password"
           type="password"
-          defaultValue={state.fields.password?.toString()}
-          error={state.error?.password}
+          error={errors.password?.message}
           placeholder="Password"
         />
         <Input
+          {...register("confirmPassword")}
           name="confirmPassword"
           type="password"
-          defaultValue={state.fields.confirmPassword?.toString()}
-          error={state.error?.confirmPassword}
-          placeholder="Re-enter Your Password"
+          error={errors.confirmPassword?.message}
+          placeholder="confirmPassword"
         />
-        <Input
-          name="education"
-          type="text"
-          defaultValue={state.fields.education?.toString()}
-          placeholder="Education"
-        />
-        <Textarea
-          name="bio"
-          defaultValue={state.fields.bio?.toString()}
-          placeholder="Say something about yourself."
-        />
-        <Uploader name="image" fileType="image/*" placeholder="Upload Your Photo.." error={state.error?.image}/>
 
-        <SubmitButton title="Register" isPending={isPending} />
-        {state.error?.form && (
-          <p className="text-red-600 text-sm font-light">{state.error.form}</p>
-        )}
-      </Form>
+        <Button type="submit" disable={isSubmitting}>
+          Register
+        </Button>
+
+        {/* {errors.root?.serverError && (
+          <p className="text-red-600 text-sm font-light">
+            {errors.root.serverError.message}
+          </p>
+        )} */}
+      </form>
       <Link href="/signin">
-        <p className="text-turquoise mt-10 text-center">
+        <p className="text-primary mt-10 text-center">
           {"Allready have a user? Login here."}
         </p>
       </Link>

@@ -1,0 +1,38 @@
+:root {
+    --primary: #1EB2A6;
+    --background: #F8F8F8;
+    --foreground: #333;
+
+    --gray-foreground: #999;
+    --gray: #AAA;
+    --gray-background: #ccc;
+
+    --error: #ec253f;
+    --success: #2d9966;
+    --warning: #958614;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #333;
+        --foreground: #f8f8f8;
+
+        --gray-foreground: #666;
+        --gray: #555;
+        --gray-background: #444;
+    }
+}
+
+@theme inline {
+    --color-primary: var(--primary);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-grayForeground: var(--gray-foreground);
+    --color-gray: var(--gray);
+    --color-grayBackground: var(--gray-background);
+
+    --color-error: var(--error);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+}

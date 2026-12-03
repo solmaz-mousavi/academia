@@ -1,0 +1,38 @@
+@layer components {
+  .carousel {
+    --swiper-navigation-color: var(--pureBackgroundColor);
+    --swiper-pagination-color: var(--pureBackgroundColor);
+    --swiper-navigation-size: 40px;
+    .swiper-button-prev,
+    .swiper-button-next {
+      background: transparent;
+    }
+    .swiper-pagination-bullet {
+      @apply w-6! rounded-sm!;
+    }
+    .parallax-bg {
+      @apply absolute inset-0 w-[130%] bg-cover;
+    }
+  }
+  
+  .container {
+    @apply w-full md:w-4/5 max-w-300 mx-auto;
+  }
+  
+  .flex-center {
+    @apply flex justify-center items-center;
+  }
+
+  .description {
+    @apply text-grayForeground text-sm/snug text-wrap;
+  }
+
+  .navbar-link{
+    @apply text-sm md:text-base font-medium leading-12.5 text-white/80 hover:text-white cursor-pointer flex items-center gap-1;
+  }
+  
+  .dropdown{
+    @apply opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all absolute;
+  }
+  
+}

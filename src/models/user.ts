@@ -34,6 +34,5 @@ const schema = new mongoose.Schema(
   { timestamps: true },
 );
 
-schema.index({ phone: 1 }, { unique: true });
 const model = mongoose.models.User || mongoose.model("User", schema);
 export default model;

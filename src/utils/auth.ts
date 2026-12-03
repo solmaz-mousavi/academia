@@ -28,8 +28,10 @@ export const verifyPassword = async (
 // verify token
 export const verifyToken = (token: string) => {
   try {
-    const validationResult = verify(token, process.env.PRIVATE_KEY!);
-    return validationResult;
+    const result = verify(token, process.env.JWT_SECRET!);
+    if (typeof result === "string") return false;
+
+    return result;
   } catch {
     return false;
   }

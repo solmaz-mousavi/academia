@@ -1,0 +1,1 @@
+export { bgColorMap } from "../../src/styles/maps/color.map"

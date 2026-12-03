@@ -1,0 +1,7 @@
+[data-aos="fade-down"][data-aos-distance="30"] {
+  transform: translate3d(0, -30px, 0);
+}
+
+[data-aos="fade-down"][data-aos-distance="30"].aos-animate {
+  transform: translate3d(0, 0, 0);
+}

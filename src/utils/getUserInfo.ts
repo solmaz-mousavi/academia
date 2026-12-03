@@ -2,26 +2,28 @@ import connectToDB from "./db";
 import { cookies } from "next/headers";
 import UserModel from "@/models/user";
 import { verifyToken } from "./auth";
-import { UserDataType } from "@/types/user.type";
 
 export const getUserInfo = async () => {
   try {
-    connectToDB();
-    const token = (await cookies()).get("token");
+    await connectToDB();
+
+    const cookieStore = await cookies();
+    const token = cookieStore.get("token")?.value;
+
     if (!token) {
       return null;
     }
-    const tokenPayload = verifyToken(token.value);
-    if (typeof tokenPayload !== "object" || !("phone" in tokenPayload)) {
+
+    const tokenPayload = verifyToken(token);
+
+    if (!tokenPayload || typeof tokenPayload.userId !== "string") {
       return null;
     }
-    const user : UserDataType|undefined|null = await UserModel.findOne(
-      { phone: tokenPayload.phone },
-      "-password"
-    );
-    if (!user) {
-      return null;
-    }
+
+    const user = await UserModel.findById(tokenPayload.userId)
+      .select("-password")
+      .lean();
+
     return user;
   } catch {
     return null;

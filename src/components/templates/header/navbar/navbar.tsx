@@ -9,13 +9,12 @@ export default async function Navbar({ className }: { className?: string }) {
 
   return (
     <nav className={className}>
-      {navbarData &&
-        navbarData.map((item) =>
+      {navbarData.map((item) =>
           item.route ? (
             <NavbarLink key={item._id} href={item.route}>
               {item.title}
             </NavbarLink>
-          ) : item.pages ? (
+          ) : item.pages && (
             <DropDown
               key={item._id}
               links={item.pages}
@@ -23,8 +22,6 @@ export default async function Navbar({ className }: { className?: string }) {
             >
               {item.title} <FaArrowDown />
             </DropDown>
-          ) : (
-            <></>
           )
         )}
 

@@ -1,26 +1,34 @@
 import { NextRequest, NextResponse } from "next/server";
-
 import UserModel from "@/models/user";
 import { verifyToken } from "@/utils/auth";
+import connectToDB from "./utils/db";
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // if there is not any token, redirect user to login page
-  const token = req.cookies.get("token");
+  // Check authentication
+  const token = req.cookies.get("token")?.value;
+
+  // if there is not any token, redirect user to home page
   if (!token) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 
-  // verify token, if it is not valid, redirect to login page
-  const tokenPayload = verifyToken(token.value);
-  if (typeof tokenPayload !== "object" || !("phone" in tokenPayload)) {
+  // Verify token
+  const tokenPayload = verifyToken(token);
+
+  // if it is not valid, redirect to login page
+  if (!tokenPayload || typeof tokenPayload.userId !== "string") {
     return NextResponse.redirect(new URL("/signin", req.url));
   }
 
-  // for admin panel need admin role
+  // Check admin access
   if (pathname.startsWith("/adminpanel")) {
-    const user = await UserModel.findOne({ phone: tokenPayload.phone }, "role");
+    await connectToDB();
+    const user = await UserModel.findById(tokenPayload.userId)
+      .select("role")
+      .lean();
+
     if (user?.role !== "ADMIN") {
       return NextResponse.redirect(new URL("/signin", req.url));
     }

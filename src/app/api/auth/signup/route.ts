@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { username, email, phone, password, image, bio, education } =
+    const { username, email, phone, password } =
       result.data;
 
     // connect to database -------------------------------------------------
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
     if (isUserExist) {
       return Response.json(
         { message: "The user exists before." },
-        { status: 422 },
+        { status: 409 },
       );
     }
 
@@ -45,9 +45,8 @@ export async function POST(req: NextRequest) {
       email,
       phone,
       password: hashedPassword,
-      image,
-      bio,
-      education,
+      bio:"",
+      education:"",
       role: "STUDENT",
       score: 0,
       purchasedCourseIDs: [],
@@ -61,7 +60,7 @@ export async function POST(req: NextRequest) {
     // response --------------------------------------------------------------
     const response = NextResponse.json(
       { message: "User registered successfully." },
-      { status: 200 },
+      { status: 201 },
     );
 
     // set cookie ------------------------------------------------------------

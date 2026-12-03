@@ -20,31 +20,26 @@ export async function POST(req: NextRequest) {
     }
 
     const { username, password } = result.data;
-
     // connect to database ---------------------------------------------------
     await connectToDB();
-
     // find user ----------------------------------------------
     const user = await UserModel.findOne({ username });
     if (!user) {
       return Response.json(
-        { message: "Phone or password is not correct." },
-        { status: 422 },
+        { message: "Username or password is not correct." },
+        { status: 401 },
       );
     }
-
     // verify password ------------------------------------------------------
     const verifiedPassword = await verifyPassword(password, user.password);
     if (!verifiedPassword) {
       return Response.json(
-        { message: "Phone or password is not correct." },
-        { status: 422 },
+        { message: "Username or password is not correct." },
+        { status: 401 },
       );
     }
-
     // generate token ------------------------------------------------------
     const token = generateToken({ userId: user._id.toString() });
-
     // response --------------------------------------------------------------
     const response = NextResponse.json(
       { message: "User logged in successfully." },

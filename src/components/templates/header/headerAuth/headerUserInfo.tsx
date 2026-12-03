@@ -9,7 +9,7 @@ export default function HeaderUserInfo({
   image?: string;
 }) {
   return (
-    <div className="flex items-center">
+    <div className="flex items-center gap-2">
       <UserSmThumb username={username} image={image} route="/userpanel" />
       <Logout />
     </div>

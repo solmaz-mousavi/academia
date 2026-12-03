@@ -1,29 +1,37 @@
-export default function Uploader({
-  name,
-  fileType = "*",
-  error,
-  placeholder,
-}: {
+import { forwardRef } from "react";
+
+type UploaderProps = {
   name: string;
   fileType?: string;
   error?: string;
   placeholder?: string;
-}) {
-  return (
-    <div className="relative pb-4">
-      <label htmlFor={name} className="text-sm text-gray-dark">
-        {placeholder}
-      </label>
-      <input
-        type="file"
-        name={name}
-        id={name}
-        placeholder={placeholder}
-        accept={fileType}
-        className="block w-full px-5 py-3 border border-turquoise border-dashed rounded-sm bg-[#e6e6e6]/90 focus:border-[#e6e6e6] text-sm text-gray-dark"
-      />
+  onChange?: React.ChangeEventHandler<HTMLInputElement>;
+  onBlur?: React.FocusEventHandler<HTMLInputElement>;
+};
 
-      {error && <p className="text-red-600 text-sm font-light">{error}</p>}
-    </div>
-  );
-}
+const Uploader = forwardRef<HTMLInputElement, UploaderProps>(
+  ({ name, fileType = "*", error, placeholder, onChange, onBlur }, ref) => {
+    return (
+      <div className="relative pb-4">
+        {/* <label htmlFor={name} className="text-sm text-gray-dark">
+        {placeholder}
+      </label> */}
+        <input
+          ref={ref}
+          name={name}
+          type="file"
+          placeholder={placeholder}
+          accept={fileType}
+          onChange={onChange}
+          onBlur={onBlur}
+          className="w-full px-5 py-3 border border-grayForeground border-dashed rounded-sm bg-grayBackground/50 focus:border-primary text-sm text-foreground"
+        />
+
+        {error && <p className="text-red-600 text-sm font-light">{error}</p>}
+      </div>
+    );
+  },
+);
+
+Uploader.displayName = "Uploader";
+export default Uploader;

@@ -1,56 +1,97 @@
 "use client";
 import Input from "@/components/modules/form/input";
-import SubmitButton from "@/components/modules/form/submitButton";
-import { signin } from "@/formActions/signin";
-import Form from "next/form";
+import { signinSchema } from "@/schemas";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect } from "react";
 import { toast } from "react-toastify";
+import Button from "@/components/modules/form/button";
+import axios from "axios";
 
-const initialState = {
-  message: "",
-  error: undefined,
-  fields: { phone: "", password: "", form: "" },
-};
+type SigninFormData = z.infer<typeof signinSchema>;
 
 export default function SigninForm() {
-  const route = useRouter();
-  const [state, formAction, isPending] = useActionState(signin, initialState);
+  const router = useRouter();
 
-  useEffect(() => {
-    if (state.message === "success") {
-      toast.success("you have logged in successfully");
-      route.push("/");
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<SigninFormData>({
+    resolver: zodResolver(signinSchema),
+    defaultValues: {
+      username: "",
+      password: "",
+    },
+  });
+
+  const onSubmit = async (data: SigninFormData) => {
+    try {
+      await axios.post("/api/auth/signin", data, {
+        withCredentials: true,
+      });
+      router.push("/");
+      router.refresh();
+      toast.success("You have logged in successfully.");
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const result = error.response?.data;
+
+        if (result?.errors) {
+          Object.entries(result.errors).forEach(([field, messages]) => {
+            if (
+              (field === "username" || field === "password") &&
+              Array.isArray(messages) &&
+              messages.length
+            ) {
+              setError(field, {
+                type: "server",
+                message: messages[0] as string,
+              });
+            }
+          });
+        } else {
+          toast.error(result?.message || "Login failed. Please try again.");
+        }
+      } else {
+        toast.error("Something went wrong. Please try again.");
+      }
     }
-  }, [state.message, route]);
+  };
 
   return (
-    <div className="w-100 mx-auto pt-15 pb-2 px-10 bg-bg rounded-sm shadow">
-      <Form action={formAction}>
+    <div className="w-full mx-auto pt-15 pb-2 px-10 bg-background rounded-sm shadow">
+      <form onSubmit={handleSubmit(onSubmit)}>
         <Input
-          name="phone"
-          type="text"
-          defaultValue={state.fields.phone?.toString()}
-          error={state.error?.phone}
-          placeholder="Phone"
+          {...register("username")}
+          name="username"
+          error={errors.username?.message}
+          placeholder="Username"
         />
         <Input
+          {...register("password")}
           name="password"
           type="password"
-          defaultValue={state.fields.password?.toString()}
-          error={state.error?.password}
+          error={errors.password?.message}
           placeholder="Password"
         />
+        <Button type="submit" disable={isSubmitting}>
+          Login
+        </Button>
 
-        <SubmitButton title="Login" isPending={isPending} />
-        {state.error?.form && (
-          <p className="text-red-600 text-sm font-light">{state.error.form}</p>
-        )}
-      </Form>
+        {/* {errors.root?.serverError && (
+          <p className="text-red-600 text-sm font-light">
+            {errors.root.serverError.message}
+          </p>
+        )} */}
+      </form>
+
       <Link href="/signup">
-        <p className="text-turquoise mt-10 text-center">
-          {"Do'nt have a user? Register here."}
+        <p className="text-primary mt-10 text-center">
+          Don&apos;t have a user? Register here.
         </p>
       </Link>
     </div>

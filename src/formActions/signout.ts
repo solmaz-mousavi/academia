@@ -1,7 +1,6 @@
-"use server"
+"use server";
 import { cookies } from "next/headers";
 
-	export const signout = async () => {
-		(await cookies()).delete("token");
-		
-	}
+export const signout = async () => {
+  (await cookies()).delete("token");
+};

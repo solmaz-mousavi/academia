@@ -1,0 +1,12 @@
+@reference "./variables.css";
+
+@utility scrollbar-hidden {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility transparent {
+  @apply bg-transparent border-0 outline-0;
+}
