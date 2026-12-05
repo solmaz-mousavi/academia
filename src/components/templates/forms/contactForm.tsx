@@ -3,7 +3,6 @@ import Input from "@/components/modules/form/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import Button from "@/components/modules/form/button";
@@ -68,24 +67,6 @@ export default function ContactForm() {
   return (
     <div className="w-full mx-auto p-10 px-10 bg-pureBackground rounded-sm shadow">
       <form onSubmit={handleSubmit(onSubmit)}>
-        <Input
-          {...register("name")}
-          name="name"
-          error={errors.name?.message}
-          placeholder="Your Name"
-        />
-        <Input
-          {...register("email")}
-          name="email"
-          error={errors.email?.message}
-          placeholder="Email"
-        />
-        <Input
-          {...register("phone")}
-          name="phone"
-          error={errors.phone?.message}
-          placeholder="Phone"
-        />
         <Textarea
           {...register("message")}
           name="message"
@@ -93,7 +74,7 @@ export default function ContactForm() {
           placeholder="Message"
         />
         <Button type="submit" disable={isSubmitting}>
-          send message
+          Post
         </Button>
       </form>
     </div>

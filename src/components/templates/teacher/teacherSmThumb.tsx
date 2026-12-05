@@ -19,7 +19,7 @@ export default function TeacherSmThumb({
           className="rounded-full w-8 h-8"
         />
       ) : (
-        <NoProfile width={8} />
+        <NoProfile />
       )}
 
       <p className="text-foreground/70 text-sm text-wrap font-light tracking-tight">

@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { Lesson } from "./lesson.type";
 
 export type ParamName =
   | "view"
@@ -17,21 +18,13 @@ export type FilterHandlerType<T extends string> = (
 
 export type ResetFilterHandlerType = (paramName: ParamName) => void;
 
-export type CourseTopicsType = {
-  _id: mongoose.Types.ObjectId;
-  title: string;
-  order: number;
-  desc?: string;
-  lessonIDs: {
+export type CourseTopicType = {
     _id: mongoose.Types.ObjectId;
     title: string;
     order: number;
-    video?: string;
-    duration: number;
-    attachment?: string;
-    desc?: string;
-  }[];
-};
+    description?: string;
+    lessons: Lesson[];
+  };
 export type CourseDataType = {
   _id: mongoose.Types.ObjectId;
   title: string;
@@ -39,7 +32,7 @@ export type CourseDataType = {
   price: number;
   discountPercent: number;
   score: number;
-  likeCount : number;
+  likeCount: number;
   dislikeCount: number;
   description?: string;
   categoryID: { _id: mongoose.Types.ObjectId; title: string };
@@ -58,4 +51,18 @@ export type CourseDataType = {
     }[];
   }[];
   commentsCount: number;
+};
+
+export type DetailedCourseDataType = Omit<CourseDataType, "topics"> & {
+  topics: CourseTopicType[];
+  comments: {
+    _id: mongoose.Types.ObjectId;
+    userID: mongoose.Types.ObjectId;
+    message: string;
+    likeCount: number;
+    dislikeCount: number;
+    documentID: mongoose.Types.ObjectId;
+    documentName: "COURSE" | "ARTICLE";
+    replyTo: mongoose.Types.ObjectId;
+  }[];
 };

@@ -1,38 +1,41 @@
-import UserSmThumb from "@/components/modules/user/userSmThumb";
 import Info from "@/components/modules/info/Info";
 import { Comment } from "@/types/comment.type";
-import { AiFillLike } from "react-icons/ai";
 import { FaReply } from "react-icons/fa";
-import { BsArrowRight } from "react-icons/bs";
+import TeacherSmThumb from "../teacher/teacherSmThumb";
 
-export default function CommentThumb({ comment }: { comment: Comment }) {
-  const { userID, body, createdAt, likedUserIDs, repliedCommentIDs } = comment;
+export default function CommentThumb({
+  comment,
+  replyCount = 0,
+}: {
+  comment: Comment;
+  replyCount: number;
+}) {
+  const {
+    userID,
+    message,
+    createdAt,
+    likeCount = 0,
+    dislikeCount = 0,
+  } = comment;
+
   return (
-    <div className="border border-gray/40 rounded-sm px-4 mb-4 pb-2">
-      <div className="flex items-center gap-5">
-        <UserSmThumb {...userID} route="/" style="dark" />
-        <p className="lowercase desc">
+    <div className="border border-gray/40 rounded-sm px-4 mb-4 py-2 bg-pureBackground">
+      <div className="flex items-center gap-2">
+        <TeacherSmThumb {...userID} />
+        <p className="lowercase description">
           {"("} {userID.role} {")"}
         </p>
-        <Info infoType="date" value={createdAt.toDateString()} />
       </div>
-      <div className="desc">{body}</div>
+      <Info infoType="date" value={createdAt.toDateString()} />
+      <div className="text-foreground/80">{message}</div>
 
-
-
-
-			{/* ---------------------- */}
-      <div className="flex gap-10 justify-end">
-        <div className="text-turquoise flex items-center gap-1">
-          {likedUserIDs?.length}
-          <AiFillLike />
-        </div>
-        <div className="text-turquoise flex items-center gap-1">
-          {repliedCommentIDs?.length}
-
+      <div className="flex gap-4 justify-end">
+        <Info value={likeCount} infoType="like" />
+        <Info value={dislikeCount} infoType="dislike" />
+        <div className="description text-base flex items-center gap-1">
+          {replyCount}
           <FaReply />
         </div>
-
       </div>
     </div>
   );

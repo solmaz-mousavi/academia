@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-export type DocumentName = "COURSE" | "ARTICLE" | "TEACHER";
+export type DocumentName = "COURSE" | "ARTICLE";
 
 export type Comment = {
   _id: mongoose.Types.ObjectId;
@@ -9,11 +9,11 @@ export type Comment = {
     username: string;
     role: string;
   };
-  body: string;
+  message: string;
+  likeCount: number;
+  dislikeCount: number;
   documentID: mongoose.Types.ObjectId;
   documentName: DocumentName;
   replyTo?: mongoose.Types.ObjectId;
-  likedUserIDs: mongoose.Types.ObjectId[];
-	repliedCommentIDs: mongoose.Types.ObjectId[];
   createdAt: Date;
 };

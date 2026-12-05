@@ -1,43 +1,62 @@
 import SmTitle from "@/components/modules/titles/smTitle";
-import LessonModel from "@/models/lesson.model";
-import { Lesson } from "@/types/lesson.type";
-import { isValidObjectId } from "mongoose";
-import { CourseTopicsType } from "@/types/course.type";
+import { CourseTopicType } from "@/types/course.type";
 import LessonVideo from "./lessonVideo";
 import LessonDetails from "./lessonDetails";
+import SectionTitle from "@/components/modules/titles/sectionTitle";
+import { Comment } from "@/types/comment.type";
+import Comments from "../../comment/comments";
 
 export default async function Lessons({
   courseID,
   lessonID,
-  topicIDs,
+  topics,
+  purchased = false,
+  comments,
 }: {
-  courseID: string;
+  courseID:string;
   lessonID?: string;
-  topicIDs: CourseTopicsType[];
+  topics: CourseTopicType[];
+  purchased?: boolean;
+  comments: Comment[];
 }) {
-  let lesson: Lesson | null = null;
-  if (lessonID && isValidObjectId(lessonID)) {
-    lesson = await LessonModel.findOne(
-      { _id: lessonID },
-      "title order video duration attachment desc"
-    );
+  let lesson;
+  for (const topic of topics) {
+    lesson = topic.lessons.find((item) => item._id?.toString() === lessonID);
+    if (lesson) break;
   }
 
   return (
-    <div className="">
-      <SmTitle title="Lessons:" />
-      {lesson && <LessonVideo lesson={lesson} courseID={courseID} />}
+    <div className="container">
+      <SectionTitle
+        topTitle="Course details and attachments"
+        mainTitle={`Course title: ${lesson ? lesson.title : "Select a Lesson to see the video:"}`}
+      />
 
-      <div className="flex flex-col lg:flex-row gap-5">
-        <div className="w-full lg:w-1/2">
-          <LessonDetails topicIDs={topicIDs} />
-        </div>
-        <div className="w-full lg:w-1/2">
+      <div className="flex flex-col xl:flex-row gap-10 pt-4">
+        <div className="w-full xl:w-3/4">
+          {lesson && <LessonVideo lesson={lesson} purchased={purchased} />}
+
           <SmTitle
-            title="Description:"
-            className="text-turquoise pt-5 lg:pt-0"
+            title="Choose a lesson to see the video:"
+            className="mt-10 mb-2"
           />
-          {lesson && <p className="desc">{lesson.desc}</p>}
+
+          <LessonDetails topics={topics} />
+        </div>
+        <div className="w-full xl:w-1/4 bg-pureBackground border border-gray/40 rounded-sm p-4">
+          <SmTitle title="Description:" />
+          {lesson && <p className="description">{lesson.description}</p>}
+          {lesson?.attachment && (
+            <a
+              href={lesson.attachment}
+              className="block w-full mt-5 text-center rounded-sm bg-primary text-background py-2 cursor-pointer hover:text-pureBackground"
+              download
+            >
+              Click To Download Attachments
+            </a>
+          )}
+
+          <Comments comments={comments} courseID={courseID} />
         </div>
       </div>
     </div>

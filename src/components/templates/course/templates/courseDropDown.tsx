@@ -27,20 +27,21 @@ export default function CourseDropDown({
   const activeLessonID = searchParams.get("lessonID");
 
   function filterHandler(lessonID: string) {
+    console.log(lessonID)
     sp.set("lessonID", lessonID);
-    router.replace(`${pathname}?${sp.toString()}`, { scroll: false });
+    router.replace(`${pathname}?${sp?.toString()}`, { scroll: false });
   }
 
   return (
     <div>
       <div
-        className={`flex justify-between gap-3 p-1.5 border-y border-y-white cursor-pointer transition rounded-sm ${
-          showMenu ? "text-white bg-turquoise" : "text-white bg-gray-dark"
+        className={`flex justify-between gap-3 py-1.5 px-3 m-2 border-gray rounded-sm cursor-pointer transition ${
+          showMenu ? "text-background bg-primary" : "text-foreground bg-background"
         }`}
         onClick={() => setShowMenu((prev) => !prev)}
       >
         <div>
-          {item.order} {item.title}
+           {item.title}
         </div>
         <div className="flex items-center gap-2 text-sm">
           {links.length} lessons <FaArrowDown />{" "}
@@ -48,7 +49,7 @@ export default function CourseDropDown({
       </div>
       {showMenu ? (
         <div
-          className={`bg-white ${
+          className={`${
             showMenu ? "opacity-100 visible" : "opacity-0 invisible"
           } ${className}`}
           data-aos="fade-in"
@@ -57,14 +58,14 @@ export default function CourseDropDown({
             (item) =>
               item && (
                 <div
-                  key={item._id.toString()}
-                  className={`border-b border-b-gray/40 p-2 mx-2 text-sm flex items-center justify-between cursor-pointer ${
-                    (activeLessonID===item._id.toString()) ? "text-turquoise font-bold" : "text-gray-dark"
+                  key={item._id?.toString()}
+                  className={`mx-4 not-last:border-b border-b-gray/40 p-2 text-sm flex items-center justify-between cursor-pointer ${
+                    (activeLessonID===item._id?.toString()) ? "text-primary font-bold" : "text-foreground"
                   }`}
-                  onClick={() => filterHandler(item._id.toString())}
+                  onClick={() => filterHandler(item._id?.toString())}
                 >
-                  <div>
-                    {item.order} {item.title}
+                  <div className="flex items-center gap-2">
+                    <div className="size-6 bg-foreground/40 flex-center rounded-full text-background">{item.order}</div> {item.title}
                   </div>
                   <div>{Math.ceil(item.duration / 60)} mins</div>
                 </div>

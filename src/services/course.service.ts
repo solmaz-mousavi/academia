@@ -2,7 +2,7 @@ import connectToDB from "@/utils/db";
 import CourseModel from "@/models/course.model";
 
 export const getDiscountCourses = async (limit = 4) => {
-    try {
+  try {
     await connectToDB();
     return await CourseModel.find({ discountPercent: { $gt: 0 } })
       .select("title price score discountPercent image")
@@ -20,7 +20,9 @@ export const getCourses = async () => {
   try {
     await connectToDB();
     return await CourseModel.find({})
-      .select("title price discountPercent description image score likeCount dislikeCount")
+      .select(
+        "title price discountPercent description image score likeCount dislikeCount",
+      )
       .sort({ _id: -1 })
       .populate("categoryID", "title")
       .populate("teacherID", "username image")
@@ -45,17 +47,25 @@ export const getCourseInfo = async (id: string) => {
     await connectToDB();
 
     return await CourseModel.findOne({ _id: id })
-      .select("title price discountPercent description image score likeCount dislikeCount")
-      .sort({ _id: -1 })
+      .select(
+        "title price discountPercent description image score likeCount dislikeCount",
+      )
       .populate("categoryID", "title")
       .populate("teacherID", "username image")
-      .populate("comments")
+      .populate({
+        path: "comments",
+        options: { sort: { createdAt: -1 } },
+        populate: {
+          path: "userID",
+          select: "image username role",
+        },
+      })
       .populate({
         path: "topics",
-        select: "-_id title order description",
+        select: "title order description",
         populate: {
           path: "lessons",
-          select: "-_id title order description video duration attachment",
+          select: "title order description video duration attachment",
         },
       })
       .lean({ virtuals: true });

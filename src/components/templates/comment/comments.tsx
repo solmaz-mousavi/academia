@@ -1,38 +1,50 @@
 import SmTitle from "@/components/modules/titles/smTitle";
-import { Comment, DocumentName } from "@/types/comment.type";
+import { Comment } from "@/types/comment.type";
 import CommentThumb from "./commentThumb";
 import LinkToDetails from "@/components/modules/links/linkToDetails";
 import AddCommentForm from "../forms/addCommentForm";
 
 export default function Comments({
   comments,
-  documentID,
-  documentName,
+  courseID,
 }: {
   comments: Comment[];
-  documentID: string;
-  documentName: DocumentName;
+  courseID: string;
 }) {
   return (
-    <div className="pt-10">
+    <div className="container pt-10">
       <SmTitle title="Last Comments:" />
+
       {comments.length > 0 ? (
         <>
-          {comments.map((item) => (
-            <CommentThumb key={item._id.toString()} comment={item} />
-          ))}
+          {comments.slice(0, 2).map((item) => {
+            const replyCount = comments.filter(
+              (i) => i.replyTo === item._id,
+            ).length;
+            return (
+              !item.replyTo && (
+                <CommentThumb
+                  key={item._id.toString()}
+                  comment={item}
+                  replyCount={replyCount}
+                />
+              )
+            );
+          })}
           <LinkToDetails
             title="see all comments"
             route="/"
-            className="text-turquoise uppercase justify-end"
+            className="text-primary uppercase justify-end"
           />
         </>
       ) : (
         <p className="desc pb-5">No comments yet. Be the first one.</p>
       )}
+<div id="addComment">
 
-      <SmTitle title="Add Comment:" />
-      <AddCommentForm documentName={documentName} documentID={documentID} />
+      <SmTitle title="Add Comment:"  />
+      <AddCommentForm documentName="COURSE" documentID={courseID} />
+</div>
     </div>
   );
 }

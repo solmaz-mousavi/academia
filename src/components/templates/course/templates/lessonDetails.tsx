@@ -1,20 +1,20 @@
-import { CourseTopicsType } from "@/types/course.type";
 import CourseDropDown from "./courseDropDown";
+import { CourseTopicType } from "@/types/course.type";
 
 export default function LessonDetails({
-  topicIDs,
+  topics,
 }: {
-  topicIDs: CourseTopicsType[];
+  topics: CourseTopicType[];
 }) {
-  const orderedTopics = topicIDs.sort((a, b) => a.order - b.order);
+  const orderedTopics = topics.sort((a, b) => a.order - b.order);
   return (
-    <div className="border border-gray rounded-sm p-1">
+    <div className="border border-gray/40 rounded-sm p-2 bg-pureBackground">
       {orderedTopics &&
         orderedTopics.map((item) => (
           <CourseDropDown
-            links={JSON.parse(JSON.stringify(item.lessonIDs))}
+            links={JSON.parse(JSON.stringify(item.lessons))}
             item={JSON.parse(JSON.stringify(item))}
-            key={item._id.toString()}
+            key={item._id?.toString()}
           />
         ))}
     </div>

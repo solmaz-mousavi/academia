@@ -44,6 +44,7 @@ export const getTeachers = async () => {
   }
 };
 
+
 // export const getTeacherInfo = async (id: string) => {
 //   try {
 //     await connectToDB();

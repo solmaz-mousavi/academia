@@ -1,21 +1,16 @@
 "use client";
-import Form from "next/form";
-import Textarea from "@/components/modules/form/textarea";
-import { addComment } from "@/formActions/addComment";
-import { DocumentName } from "@/types/comment.type";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect } from "react";
 import { toast } from "react-toastify";
+import Button from "@/components/modules/form/button";
+import axios from "axios";
+import Textarea from "@/components/modules/form/textarea";
+import { DocumentName } from "@/types";
+import { addCommentSchema } from "@/schemas/comment.schema";
 
-const initialState = {
-  message: "",
-  error: undefined,
-  fields: {
-    body: "",
-    documentName: "",
-    documentID: "",
-  },
-};
+type CommentFormData = z.infer<typeof addCommentSchema>;
 
 export default function AddCommentForm({
   documentName,
@@ -24,45 +19,67 @@ export default function AddCommentForm({
   documentName: DocumentName;
   documentID: string;
 }) {
-  const route = useRouter();
-  const [state, formAction, isPending] = useActionState(
-    addComment,
-    initialState
-  );
+  const router = useRouter();
 
-  useEffect(() => {
-    if (state.message === "success") {
-      toast.success("your comment added successfully");
-      route.refresh();
+  const {
+    register,
+    handleSubmit,
+    setError,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<CommentFormData>({
+    resolver: zodResolver(addCommentSchema),
+    defaultValues: {
+      message: "",
+    },
+  });
+
+  const onSubmit = async (data: CommentFormData) => {
+    try {
+      await axios.post("/api/comment", {
+        ...data,
+        documentName,
+        documentID,
+      });
+
+      reset();
+      toast.success("Your comment sent successfully.");
+
+      router.refresh();
+    } catch (error) {
+      if (!axios.isAxiosError(error)) {
+        toast.error("Something went wrong. Please try again.");
+        return;
+      }
+
+      const result = error.response?.data;
+
+      if (result?.errors?.message?.[0]) {
+        setError("message", {
+          type: "server",
+          message: result.errors.message[0],
+        });
+        return;
+      }
+
+      toast.error(result?.message || "Comment failed. Please try again.");
     }
-  }, [state.message, route]);
+  };
 
   return (
-    <div className="w-full mx-auto py-2 rounded-sm">
-      <Form action={formAction}>
+    <div className="w-full py-4 bg-pureBackground rounded-sm shadow">
+      <form   onSubmit={handleSubmit(onSubmit)}>
         <Textarea
-          name="body"
-          defaultValue={state.fields.body?.toString()}
-          placeholder="Comment here."
-          error={state.error?.body}
+          {...register("message")}
+          error={errors.message?.message}
+          placeholder="Message"
         />
-        <input name="documentID" hidden value={documentID} />
-        <input name="documentName" hidden value={documentName} />
 
-        <div className="flex justify-end">
-          <button
-            type="submit"
-            disabled={isPending}
-            className="text-white bg-turquoise rounded-sm px-8 py-0.5 text-lg"
-          >
-            Post
-          </button>
-        </div>
-
-        {state.error?.form && (
-          <p className="text-red-600 text-sm font-light">{state.error.form}</p>
-        )}
-      </Form>
+        <Button type="submit" disable={isSubmitting}>
+          Post
+        </Button>
+      </form>
     </div>
   );
 }
+
