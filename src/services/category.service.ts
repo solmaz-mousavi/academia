@@ -1,4 +1,4 @@
-import connectToDB from "./db";
+import connectToDB from "../utils/db";
 import CategoryModel from "@/models/category";
 import { CategoryDataType } from "@/types/category.type";
 

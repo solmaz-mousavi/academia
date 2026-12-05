@@ -1,9 +1,9 @@
-import { FaLaptopCode } from "react-icons/fa6";
+import { BsCamera } from "react-icons/bs";
 
 export default function NoCourseImage({ width = 15 }: { width?: number }) {
   return (
-    <FaLaptopCode
-      className={`text-turquoise font-extralight w-${width} h-${width}`}
+    <BsCamera
+      className={`text-grayBackground font-extralight w-${width} h-${width} my-auto`}
     />
   );
 }

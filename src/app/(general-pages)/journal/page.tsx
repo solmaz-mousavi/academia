@@ -3,9 +3,9 @@ import ArticleFiltering from "@/components/templates/article/articleFiltering/ar
 import FilteredArticles from "@/components/templates/article/articleFiltering/FilteredArticles";
 import { ArticleDataType } from "@/types/article.type";
 import { SearchParams } from "next/dist/server/request/search-params";
-import { getArticles } from "@/utils/getArticles";
 import { CategoryDataType } from "@/types/category.type";
-import { getCategories } from "@/utils/getCategories";
+import { getCategories } from "@/services/category.service";
+import { getArticles } from "@/services/article.service";
 
 export default async function Journal({
   searchParams,

@@ -1,16 +1,16 @@
 import { ArticleDataType } from "@/types/article.type";
-import connectToDB from "./db";
 import ArticleModel from "@/models/article";
 import CategoryModel from "@/models/category";
 import UserModel from "@/models/user";
+import connectToDB from "@/utils/db";
 
 export const getArticles = async () => {
   try {
-    connectToDB();
+    await connectToDB();
 
     const articles: ArticleDataType[] = await ArticleModel.find(
       {},
-      "title image desc score createdAt commentIDs"
+      "title image desc score createdAt commentIDs",
     )
       .populate({
         path: "categoryID",
@@ -35,11 +35,11 @@ export const getArticles = async () => {
 
 export const getArticleInfo = async (id: string) => {
   try {
-    connectToDB();
+    await connectToDB();
 
     const article: ArticleDataType = await ArticleModel.findOne(
       { _id: id },
-      "title image desc score createdAt"
+      "title image desc score createdAt",
     )
       .populate({
         path: "categoryID",
@@ -57,6 +57,29 @@ export const getArticleInfo = async (id: string) => {
       return null;
     }
     return article;
+  } catch {
+    return null;
+  }
+};
+
+export const getLimitedArticles = async (limit = 3) => {
+  try {
+    await connectToDB();
+
+    const articles: ArticleDataType[] = await ArticleModel.find(
+      {},
+      "title image desc score commentIDs createdAt",
+    )
+      .sort({ _id: -1 })
+      .limit(limit)
+      .populate("categoryID", "title")
+      .populate("authorID", "name")
+      .lean();
+
+    if (!articles) {
+      return null;
+    }
+    return articles;
   } catch {
     return null;
   }

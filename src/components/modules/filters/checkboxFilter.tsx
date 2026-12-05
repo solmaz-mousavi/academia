@@ -23,11 +23,11 @@ export default function CheckboxFilter({
         onChange={(event) =>
           filterHandler(paramName, event.target.checked.toString())
         }
-        className="w-5 h-5 rounded-sm shadow accent-turquoise"
+        className="w-5 h-5 rounded-sm shadow accent-primary"
       />
       <label
         htmlFor={paramName}
-        className="text-gray-dark text-sm"
+        className="text-foreground/70 text-sm"
       >
         {label}
       </label>

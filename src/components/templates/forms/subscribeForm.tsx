@@ -21,7 +21,7 @@ export default function SubscribeForm() {
 
   return (
     <div>
-      <div className="flex border-b-2 border-b-white/80 px-1 pt-5">
+      <div className="flex border-b-2 border-b-background/50 px-1 pt-5">
         <Form action={formAction}>
           <input
             type="text"

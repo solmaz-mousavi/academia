@@ -24,11 +24,58 @@
   }
 
   .error-text {
-    @apply text-error text-sm font-light
+    @apply text-error text-sm font-light;
   }
 
   .icon {
     @apply size-6 font-bold cursor-pointer text-primary;
   }
 
+  .description {
+    @apply text-foreground/50 text-sm/snug text-wrap;
+  }
+
+  .navbar-link {
+    @apply text-sm md:text-base font-medium leading-12.5 text-foreground/80 hover:text-foreground cursor-pointer flex items-center gap-1;
+  }
+
+  .student-background {
+    background-image:
+      url("/images/home/student_close.png"),
+      radial-gradient(
+        ellipse at 72% 65%,
+        rgba(40, 85, 90, 0.35),
+        transparent 42%
+      ),
+      linear-gradient(180deg, #a9ccd3 0%, #a5c8cf 55%, #96bdc4 100%);
+
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    background-position:
+      right bottom,
+      center,
+      center;
+    background-size: contain, cover, cover;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .student-background {
+      background-image:
+        url("/images/home/student_close.png"),
+        radial-gradient(
+          ellipse at 72% 65%,
+          rgba(0, 0, 0, 0.4),
+          transparent 45%
+        ),
+        linear-gradient(180deg, #293d42 0%, #26383d 55%, #202f34 100%);
+    }
+  }
+
+  .blur-background {
+    @apply relative isolate;
+
+    &::after {
+      content: "";
+      @apply absolute inset-0 -z-1 bg-background/45 backdrop-blur-lg pointer-events-none;
+    }
+  }
 }

@@ -22,7 +22,7 @@ export default function TeacherSmThumb({
         <NoProfile width={8} />
       )}
 
-      <p className="text-gray-dark text-sm text-wrap font-light tracking-tight">
+      <p className="text-foreground/70 text-sm text-wrap font-light tracking-tight">
         {username}
       </p>
     </div>

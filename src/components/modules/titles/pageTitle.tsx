@@ -9,15 +9,15 @@ export default function PageTitle({
   breadCrumpReplace?: BreadCrumpReplace[];
 }) {
   return (
-    <div className="bg-[url(/images/home/bg_2.png)] bg-top-right bg-cover">
+    <div className="student-background pt-20 h-50">
       <div
-        className="flex justify-center items-center flex-col bg-black/60 sm:bg-transparent h-80 pt-15"
+        className="container bg-black/60 sm:bg-transparent"
         data-aos="fade-up"
         data-aos-easing="ease-out"
         data-aos-duration="800"
       >
         <h1
-          className={`${hexco.className} text-white/70 text-3xl md:text-5xl lg:text-7xl font-bold tracking-tight text-wrap`}
+          className={`${hexco.className} text-foreground/80 text-3xl md:text-5xl lg:text-5xl font-bold tracking-tight text-wrap`}
         >
           {title}
         </h1>
@@ -26,3 +26,6 @@ export default function PageTitle({
     </div>
   );
 }
+
+
+//bg-[url(/images/home/bg_2.png)] bg-top-right bg-cover

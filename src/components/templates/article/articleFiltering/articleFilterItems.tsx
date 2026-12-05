@@ -24,7 +24,7 @@ export default function ArticleFilterItems({
           filterHandler={filterHandler}
           resetFilterHandler={resetFilterHandler}
           paramName="perPage"
-          values={["3", "6", "9", "12"]}
+          values={["4", "8", "12"]}
           defaultValue={DEFAULT_PERPAGE.toString()}
           label="items per page"
         />

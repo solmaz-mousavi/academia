@@ -20,7 +20,7 @@ export default async function Status() {
   return (
     <section className="bg-[url(/images/home/status.jpg)] bg-center bg-cover ">
       <div className="bg-black/50">
-        <div className="container-lg flex justify-center items-center flex-wrap py-20">
+        <div className="container flex justify-center items-center flex-wrap py-20">
           {status.map((item) => (
             <StatusThumb
               title={item.title}

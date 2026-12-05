@@ -13,13 +13,13 @@ async function Team() {
   return (
     <div>
       <PageTitle title="Our Team" />
-      <div className="bg-bg py-10">
+      <div className="bg-background py-10">
         <SectionTitle
           topTitle="Meet Our Professional Team"
           mainTitle="Know more about each teacher and the courses."
         />
 
-        <div className="container-lg">
+        <div className="container">
           <div className="flex flex-wrap justify-center gap-2">
             {teachers.map((item) => (
               <TeacherThumb teacher={item} key={item._id.toString()} />
@@ -29,7 +29,7 @@ async function Team() {
             mainTitle="We try to attract the best Professional Team"
             className="mt-20"
           />
-          <p className="desc text-justify mt-4 px-4">
+          <p className="description text-justify mt-4 px-1">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus
             eleifend, leo nec blandit sagittis, velit velit ultrices dui, eu
             pretium arcu enim vel ligula. Mauris dolor nisl, luctus at auctor

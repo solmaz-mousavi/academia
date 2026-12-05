@@ -31,10 +31,10 @@ export default function SelectFilter({
   };
 
   return (
-    <div className={`flex-center gap-2 ${className}`}>
+    <div className={`flex items-center gap-2 ${className}`}>
       <label
         htmlFor="perPage"
-        className="text-gray-dark text-sm w-20 text-right"
+        className="text-foreground/70 text-sm w-20 text-right"
       >
         {label}:
       </label>
@@ -44,7 +44,7 @@ export default function SelectFilter({
         id={paramName}
         defaultValue={defaultValue}
         onChange={(event) => filterHandler(paramName, event.target.value)}
-        className="w-30 h-7 text-gray-dark border rounded-sm border-gray outline-0"
+        className="w-30 h-7 text-foreground/70 border rounded-sm border-foreground/30 outline-0"
       >
         {values.map((item) => (
           <option key={item} value={item}>
@@ -59,7 +59,7 @@ export default function SelectFilter({
           resetHandler();
         }}
       >
-        <CiFilter className="cursor-pointer text-2xl text-turquoise" />
+        <CiFilter className="cursor-pointer text-2xl text-primary" />
       </button>
     </div>
   );

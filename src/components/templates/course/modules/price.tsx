@@ -11,12 +11,12 @@ export default function Price({
 }) {
   return (
     <div
-      className={`bg-turquoise rounded-sm flex justify-center items-center gap-5 ${className}`}
+      className={`bg-primary rounded-sm flex justify-center items-center gap-5 ${className}`}
     >
       {purchased ? (
-        <p className="text-white text-sm/snug font-bold uppercase">Purchased</p>
+        <p className="text-foreground text-sm/snug font-bold uppercase">Purchased</p>
       ) : discountPercent ? (
-        <p className="text-[#ccc] text-sm/snug line-through font-bold">
+        <p className="text-foreground text-sm/snug line-through">
           {price} $
         </p>
       ) : (
@@ -24,7 +24,7 @@ export default function Price({
       )}
 
       {!purchased && (
-        <p className="text-white text-base/snug font-bold">
+        <p className="text-foreground text-base/snug font-bold">
           {(price * (100 - discountPercent)) / 100} $
         </p>
       )}

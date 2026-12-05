@@ -7,14 +7,14 @@ export default function Score({ score }: { score: number }) {
     <div className="flex items-center">
       {stars.map((item, index) => {
         if (item <= score) {
-          return <FaStar className="text-turquoise text-sm" key={index} />;
+          return <FaStar className="text-primary text-sm" key={index} />;
         } else if (item < score + 1) {
-          return <FaStarHalfAlt className="text-turquoise text-sm" key={index} />;
+          return <FaStarHalfAlt className="text-primary text-sm" key={index} />;
         } else {
-          return <FaRegStar className="text-turquoise text-sm" key={index} />;
+          return <FaRegStar className="text-primary text-sm" key={index} />;
         }
       })}
-			<p className="text-turquoise text-sm ml-1">{"("} {score} {")"}</p>
+			<p className="text-primary text-sm ml-1">{"("} {score} {")"}</p>
     </div>
   );
 }

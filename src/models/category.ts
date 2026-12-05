@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import { unique } from "next/dist/build/utils";
 
 const schema = new mongoose.Schema(
   {
@@ -15,4 +14,3 @@ const schema = new mongoose.Schema(
 
 const model = mongoose.models.Category || mongoose.model("Category", schema);
 export default model;
-

@@ -2,10 +2,10 @@ import PageTitle from "@/components/modules/titles/pageTitle";
 import CourseFiltering from "@/components/templates/course/courseFiltering/courseFiltering";
 import FilteredCourses from "@/components/templates/course/courseFiltering/filteredCourses";
 import { SearchParams } from "next/dist/server/request/search-params";
-import { getCourses } from "@/utils/getCourses";
 import { CourseDataType } from "@/types/course.type";
 import { CategoryDataType } from "@/types/category.type";
-import { getCategories } from "@/utils/getCategories";
+import { getCategories } from "@/services/category.service";
+import { getCourses } from "@/services/course.service";
 
 async function Courses({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;

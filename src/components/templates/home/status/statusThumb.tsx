@@ -23,7 +23,7 @@ export default function StatusThumb({
       )}
       <div>
         <CounterUp number={number} className="text-white text-5xl font-bold" />
-        <h4 className="uppercase font-normal text-base/snug text-gray-dark text-wrap">
+        <h4 className="uppercase font-normal text-base/snug text-white/70 text-wrap">
           {title}
         </h4>
       </div>

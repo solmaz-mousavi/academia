@@ -21,14 +21,14 @@ export default function CourseFilterItems({
     <div
       className={`${
         showFilter ? "h-auto opacity-100 py-5 mb-5" : "h-0 opacity-0 py-0 mb-0"
-      } px-2 border border-turquoise rounded-sm transition-all`}
+      } px-4 border border-primary rounded-sm transition-all`}
     >
-      <div className="flex flex-wrap gap-3 pb-4 border-b border-b-gray/30">
+      <div className="flex flex-wrap gap-3 pb-4 border-b border-b-gray/50">
         <SelectFilter
           filterHandler={filterHandler}
           resetFilterHandler={resetFilterHandler}
           paramName="perPage"
-          values={["3", "6", "9", "12"]}
+          values={["4", "8", "12"]}
           defaultValue={DEFAULT_PERPAGE.toString()}
           label="per page"
         />

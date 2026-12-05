@@ -31,8 +31,8 @@ export default function CourseFiltering({
   }
 
   return (
-    <div className="bg-bg py-10 px-4">
-      <div className="container-lg">
+    <div className="bg-background py-10 px-4">
+      <div className="container">
         <FilterTop
           filterHandler={filterHandler}
           resetFilterHandler={resetFilterHandler}

@@ -3,15 +3,15 @@ import Social from "../../../modules/social/social";
 
 export default function FooterLogo() {
   return (
-    <div className="w-full sm:w-1/2 xl:-w-75 p-5">
-      <p className="uppercase tracking-tight text-2xl font-bold leading-none text-black/80">
+    <div className="w-full sm:w-1/2 xl:w-1/4 p-3">
+      <p className="uppercase tracking-tight text-2xl font-bold leading-none text-foreground/80">
         <Link href="/">academia</Link>
       </p>
-      <p className="uppercase tracking-tight text-[11px] font-medium text-turquoise">
+      <p className="uppercase tracking-tight text-[11px] font-medium text-primary">
         online education & learning
       </p>
 
-      <p className="desc my-4">
+      <p className="description my-4">
         A small river named Duden flows by their place and supplies it with the
         necessary regelialia.
       </p>

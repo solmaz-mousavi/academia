@@ -1,7 +1,8 @@
+import { IconType } from "react-icons/lib";
 
 export type NavbarDataType = {
   _id: string;
   title: string;
-  route?: string;
-  pages?: NavbarDataType[];
+  icon: IconType;
+  route: string;
 };

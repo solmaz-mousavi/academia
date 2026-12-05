@@ -17,13 +17,13 @@ export default function ArticleSmallThumb({
         {image ? (
           <Image src={image} alt={title} fill={true} className="object-cover" sizes="60px"/>
         ) : (
-          <NoPhoto />
+          <NoPhoto className="size-7"/>
         )}
       </div>
 
       <div className="flex flex-col items-start">
         <Info infoType="date" value={createdAt.toString().slice(0,10)} />
-        <h3 className="desc">{title}</h3>
+        <h3 className="description">{title}</h3>
       </div>
     </div>
   );

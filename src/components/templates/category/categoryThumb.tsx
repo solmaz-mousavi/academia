@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Category as CategoryDataType } from "@/types/category.type";
+import { CategoryDataType } from "@/types/category.type";
 import NoCourseImage from "@/components/modules/image/noCourseImage";
 import SmTitle from "@/components/modules/titles/smTitle";
 
@@ -8,10 +8,10 @@ export default function CategoryThumb({
 }: {
   category: CategoryDataType;
 }) {
-  const { title, image, courseIDs } = category;
+  const { title, image, courses } = category;
 
   return (
-    <div className="flex-center flex-col rounded-sm bg-white shadow py-12 min-w-40">
+    <div className="flex-center flex-col rounded-sm bg-pureBackground shadow py-12 min-w-40">
       {image ? (
         <Image
           src={image}
@@ -24,7 +24,7 @@ export default function CategoryThumb({
         <NoCourseImage />
       )}
       <SmTitle title={title} />
-      <p className="desc">{courseIDs?.length} courses</p>
+      <p className="description text-base font-semibold">{courses?.length} courses</p>
     </div>
   );
 }

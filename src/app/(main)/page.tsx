@@ -9,13 +9,13 @@ import Welcome from "@/components/templates/home/welcome";
 export default function Home() {
   return (
     <>
-			<Welcome/>
-			<Intro />
-			<Status />
-			<Category />
-			<Course />
-			<Teacher />
-			<Article /> 
+      <Welcome />
+      <Intro />
+      <Status />
+      <Category />
+      <Course />
+      <Teacher />
+      <Article />
     </>
   );
 }

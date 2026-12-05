@@ -21,7 +21,7 @@ export default function BreadCrump({
   const pathnameValueArray = pathnameValue.split("/");
 
   return (
-    <div className="text-sm md:text-base font-medium text-white/80 flex-center flex-wrap gap-2 uppercase">
+    <div className="text-sm md:text-base font-medium text-foreground/80 flex items-center flex-wrap gap-2 uppercase">
       <Link href="/">home</Link>
       <BsArrowRight />
       {pathnameArray.map(

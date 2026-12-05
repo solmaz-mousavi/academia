@@ -8,7 +8,7 @@ export default async function RecentArticles() {
   const filteredArticles = articles.reverse().slice(0, 3);
 
   return (
-    <div className="w-full sm:w-1/2 p-5 xl:w-80">
+    <div className="w-full sm:w-1/2 xl:w-1/4 p-3">
       <SmTitle title="Recent Articles" />
 
       {filteredArticles.map((item) => (

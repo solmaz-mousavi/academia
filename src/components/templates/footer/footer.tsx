@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <div>
       <Subscribe />
-      <div className="container-lg py-7">
+      <div className="container py-7">
         <div className="flex justify-between flex-wrap xl:flex-nowrap">
           <FooterLogo />
           <Contact />

@@ -11,7 +11,7 @@ export default function View({
   const paramName: ParamName = "view";
 
   return (
-    <div className="flex gap-3 text-4xl text-turquoise font-bold">
+    <div className="flex gap-3 text-4xl text-foreground/70 font-bold">
       <CiGrid2H
         className="cursor-pointer"
         onClick={() => filterHandler(paramName, "list")}

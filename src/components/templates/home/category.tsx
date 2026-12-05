@@ -1,15 +1,24 @@
 import CategoryModel from "@/models/category";
-import { CategoryDataType } from "@/types/category.type";
 import Link from "next/link";
 import CategoryThumb from "../category/categoryThumb";
 import SectionTitle from "@/components/modules/titles/sectionTitle";
 
 export default async function Category() {
-  const categories: CategoryDataType[] = await CategoryModel.find({}).lean();
+
+  const categories = await CategoryModel.aggregate([
+  {
+    $lookup: {
+      from: "courses",
+      localField: "_id",
+      foreignField: "categoryID",
+      as: "courses",
+    },
+  },
+]);
 
   return (
-    <section className="py-10 bg-bg">
-      <div className="container-lg">
+    <section className="py-10 bg-background">
+      <div className="container">
         <SectionTitle
           topTitle="Our Categories"
           mainTitle="Browse Our Online Courses"

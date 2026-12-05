@@ -1,20 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import NavbarLink from "./navbarLink";
-import { NavbarDataType } from "../../../../types/navbar.type";
-import { FaArrowRight } from "react-icons/fa";
+import { FaBars } from "react-icons/fa";
 
 type DropDownProps = {
-  links: (NavbarDataType | null)[];
   className?: string;
   children: React.ReactNode;
 };
 
-export default function DropDown({
-  links,
-  className = "",
-  children,
-}: DropDownProps) {
+export default function DropDown({ className = "", children }: DropDownProps) {
   const [showMenu, setShowMenu] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -33,42 +26,28 @@ export default function DropDown({
   }, []);
 
   return (
-    <div className="relative" ref={menuRef}>
+    <div className={`relative ${className}`} ref={menuRef}>
       <button
         type="button"
         className="navbar-link flex items-center px-4"
         onClick={() => setShowMenu((prev) => !prev)}
         aria-expanded={showMenu}
       >
-        {children}
+        <FaBars className="h-12.5 text-xl text-white/80 hover:text-white cursor-pointer" />
       </button>
 
       {showMenu && (
         <div
-          className={`bg-black/15 backdrop-blur-md border border-gray absolute -z-1 ${className}`}
+          className="blur-background absolute -z-1 rounded-b-sm"
           data-aos="fade-down"
           data-aos-distance="30"
+          onClick={(event) => {
+            if ((event.target as HTMLElement).closest("a")) {
+              setShowMenu(false);
+            }
+          }}
         >
-          {links.map((link) =>
-            link?.route ? (
-              <NavbarLink
-                key={link._id}
-                href={link.route}
-                closeMenuHandler={() => setShowMenu(false)}
-                className="border border-white/10"
-              >
-                {link.title}
-              </NavbarLink>
-            ) : link?.pages ? (
-              <DropDown
-                key={link._id}
-                links={link.pages}
-                className="w-full rounded-b-md rounded-tr-md left-50 top-0"
-              >
-                {link.title} <FaArrowRight />
-              </DropDown>
-            ) : null,
-          )}
+          {children}
         </div>
       )}
     </div>

@@ -1,16 +1,43 @@
 import { NavbarDataType } from "@/types/navbar.type";
+import {
+  LuHouse,
+  LuGraduationCap,
+  LuNotebookPen,
+  LuInfo,
+  LuMail,
+  LuUsersRound,
+} from "react-icons/lu";
 
 export const navbarData: NavbarDataType[] = [
-  { _id: "695e75ec89092c6d0a89", title: "Home", route: "/" },
-  { _id: "695e760189092c6d0a89", title: "Courses", route: "/courses" },
-  { _id: "695e82be53590557492e", title: "Team", route: "/team" },
+  { _id: "695e75ec89092c6d0a89", title: "Home", icon: LuHouse, route: "/" },
   {
-    _id: "695f0b4351003557492e",
-    title: "General Pages",
-    pages: [
-      { _id: "695e82c053590557492e", title: "Journal", route: "/journal" },
-      { _id: "69591f0b4351003a8066", title: "About", route: "/about" },
-      { _id: "6939cc170abd9cfb36bf", title: "Contact", route: "/contact" },
-    ],
+    _id: "695e760189092c6d0a89",
+    title: "Courses",
+    icon: LuGraduationCap,
+    route: "/courses",
+  },
+  {
+    _id: "695e82be53590557492e",
+    title: "Team",
+    icon: LuUsersRound,
+    route: "/team",
+  },
+  {
+    _id: "695e82c053590557492e",
+    title: "Journal",
+    icon: LuNotebookPen,
+    route: "/journal",
+  },
+  {
+    _id: "69591f0b4351003a8066",
+    title: "About",
+    icon: LuInfo,
+    route: "/about",
+  },
+  {
+    _id: "6939cc170abd9cfb36bf",
+    title: "Contact",
+    icon: LuMail,
+    route: "/contact",
   },
 ];

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import {
   FilterHandlerType,
   ParamName,
@@ -21,15 +21,17 @@ export default function RangeFilter({
 }) {
   const inputref = useRef<HTMLInputElement>(null);
   const defaultValue = maxRange;
+  const [value, setValue] = useState(defaultValue);
   const resetHandler = () => {
     if (inputref.current) {
       inputref.current.value = defaultValue.toString();
+      setValue(defaultValue);
     }
   };
 
   return (
     <div className="flex gap-2 items-center">
-      <label htmlFor="perPage" className="text-gray-dark text-sm w-20 text-right">
+      <label htmlFor="perPage" className="text-foreground/70 text-sm w-20 text-right">
         {label}:
       </label>
       <input
@@ -41,17 +43,21 @@ export default function RangeFilter({
         max={maxRange}
         defaultValue={defaultValue}
         onClick={(event) =>
-          filterHandler(paramName, event.currentTarget.value.toString())
+          {
+            filterHandler(paramName, event.currentTarget.value.toString());
+            setValue(Number(event.currentTarget.value));
+          }
         }
-        className="accent-turquoise w-30"
+        className="accent-primary w-30"
       />
+      <span className="description">{value}</span>
       <button
         onClick={() => {
           resetFilterHandler(paramName);
           resetHandler();
         }}
       >
-        <CiFilter className="cursor-pointer text-2xl text-turquoise font-bold" />
+        <CiFilter className="cursor-pointer text-2xl text-primary font-bold" />
       </button>
     </div>
   );

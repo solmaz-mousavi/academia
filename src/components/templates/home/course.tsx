@@ -1,14 +1,14 @@
 import SectionTitle from "@/components/modules/titles/sectionTitle";
 import { CourseDataType } from "../../../types/course.type";
 import CourseThumb from "../course/templates/courseThumb";
-import { getLimitedCoursesOnSale } from "@/utils/getCourses";
+import { getDiscountCourses } from "@/services/course.service";
 
 export default async function Course() {
-  const courses: CourseDataType[] = await getLimitedCoursesOnSale()
+  const courses: CourseDataType[] = await getDiscountCourses()
 
   return (
-    <section className="py-20 bg-bg">
-      <div className="container-lg">
+    <section className="py-20 bg-background">
+      <div className="container">
         <SectionTitle
           topTitle="Courses On Sale"
           mainTitle="Explore Our Popular Online Courses Cheaper"

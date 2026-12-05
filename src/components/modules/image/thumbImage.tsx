@@ -14,7 +14,7 @@ export default function ThumbImage({
 }) {
   return (
     <div
-      className={`flex justify-center items-start overflow-hidden relative bg-[#333] ${className}`}
+      className={`flex justify-center items-start overflow-hidden relative bg-pureBackground ${className}`}
     >
       {image ? (
         <Image
@@ -25,7 +25,7 @@ export default function ThumbImage({
           className={`object-cover ${position === "top" ? "object-top" : ""}`}
         />
       ) : (
-        <NoCourseImage width={20} />
+        <NoCourseImage />
       )}
     </div>
   );

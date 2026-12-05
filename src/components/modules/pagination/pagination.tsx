@@ -29,8 +29,8 @@ export default function Pagination({ dataLength }: PaginationPropsType) {
         pages.map((item) => (
           <div
             key={item}
-            className={`flex justify-center items-center bg-gray text-white p-2 rounded-sm cursor-pointer ${
-              item + 1 === page ? "bg-turquoise" : ""
+            className={`flex justify-center items-center bg-gray text-background p-2 rounded-sm cursor-pointer ${
+              item + 1 === page ? "bg-primary" : ""
             }`}
             onClick={() => pageHandler((item + 1).toString())}
           >

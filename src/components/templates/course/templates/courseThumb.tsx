@@ -7,7 +7,8 @@ import ThumbImage from "../../../modules/image/thumbImage";
 import TeacherSmThumb from "../../teacher/teacherSmThumb";
 import CourseLectures from "../modules/courseLectures";
 import Price from "../modules/price";
-import { getUserInfo } from "@/utils/getUserInfo";
+import mongoose from "mongoose";
+import { getUserInfo } from "@/services/user.service";
 
 export default async function CourseThumb({
   _id,
@@ -20,20 +21,20 @@ export default async function CourseThumb({
   topicIDs,
   score,
 }: CourseDataType) {
-  const purchasedCourses = (await getUserInfo())?.purchasedCourseIDs;
+  const purchasedCourses:mongoose.Types.ObjectId[] = (await getUserInfo())?.purchasedCourseIDs;
   const purchased =
     purchasedCourses &&
     purchasedCourses.some((item) => item.toString() === _id.toString());
 
   return (
-    <div className="relative rounded-sm bg-white shadow w-75 max-w-75 h-112 min-w-40">
+    <div className="relative rounded-sm bg-pureBackground shadow w-75 max-w-75 h-112 min-w-40">
       {discountPercent > 0 && <Badge title={`${discountPercent}%`} />}
 
       <ThumbImage image={image} sizes="300px" className="h-30 rounded-t-sm" />
 
       <div className="px-6 py-3">
         <SmTitle title={title} />
-        <p className="desc">{categoryID.title}</p>
+        <p className="description">{categoryID.title}</p>
         <Score score={score} />
         <TeacherSmThumb {...teacherID} />
         <CourseLectures topicIDs={topicIDs} />
@@ -49,7 +50,7 @@ export default async function CourseThumb({
       <LinkToDetails
         title="enroll now!"
         route={`/courses/${_id}`}
-        className="absolute bottom-4 right-4 text-turquoise"
+        className="absolute bottom-4 right-4 text-primary"
       />
     </div>
   );

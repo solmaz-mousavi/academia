@@ -1,7 +1,7 @@
-import connectToDB from "./db";
 import { cookies } from "next/headers";
 import UserModel from "@/models/user";
-import { verifyToken } from "./auth";
+import connectToDB from "@/utils/db";
+import { verifyToken } from "@/utils/auth";
 
 export const getUserInfo = async () => {
   try {

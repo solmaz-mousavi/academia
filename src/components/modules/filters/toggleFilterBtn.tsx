@@ -12,7 +12,7 @@ export default function ToggleFilterBtn({
       onClick={() => {
         setShowFilter((prev) => !prev);
       }}
-      className="text-gray cursor-pointer mt-5"
+      className="text-primary cursor-pointer mt-5"
     >
       {showFilter ? "hide" : "show other"} filters
     </button>

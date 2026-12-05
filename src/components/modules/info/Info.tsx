@@ -38,10 +38,10 @@ export default function Info({
 
   return (
     <div className="flex items-center gap-1">
-      <span className="text-turquoise text-sm">
+      <span className="text-foreground/50 text-sm">
         <Icon />
       </span>
-      <p className="text-gray text-xs"> {value} </p>
+      <p className="description text-foreground/50"> {value} </p>
     </div>
   );
 }

@@ -20,7 +20,7 @@ export default function CourseLectures({
 
   return (
     <>
-      <p className="text-turquoise text-sm/snug">{lectures || "no"} lectures</p>
+      <p className="text-primary text-sm/snug">{lectures || "no"} lectures</p>
 
       {lectures ? (
         <Info infoType="duration" value={`${hour} hours and ${min} minutes`} />

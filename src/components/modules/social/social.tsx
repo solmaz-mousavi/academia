@@ -6,8 +6,8 @@ export default function Social() {
     <>
       {social &&
         social.map((item) => (
-          <div key={item.id} className="bg-turquoise rounded-full p-2.5">
-            <Link href={item.href} className="text-base font-bold text-white">
+          <div key={item.id} className="bg-primary rounded-full p-2.5">
+            <Link href={item.href} className="text-base font-bold text-background">
               <item.icon />
             </Link>
           </div>

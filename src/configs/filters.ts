@@ -1,1 +1,1 @@
-export const DEFAULT_PERPAGE = 6;
+export const DEFAULT_PERPAGE = 4;

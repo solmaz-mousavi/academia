@@ -10,8 +10,8 @@ export default async function Teacher() {
   ).lean();
 	
   return (
-    <section className="py-20 bg-bg">
-      <div className="container-lg">
+    <section className="py-20 bg-background">
+      <div className="container">
         <SectionTitle
           topTitle="Our Professional Team"
           mainTitle="Learn Easier and Become Professional"
@@ -19,7 +19,7 @@ export default async function Teacher() {
 
         <div className="flex-center flex-wrap gap-5" data-aos="fade-up">
           {teachers.map((item) => (
-            <TeacherThumb teacher={item} key={item._id} />
+            <TeacherThumb teacher={item} key={item._id.toString()} />
           ))}
         </div>
       </div>
