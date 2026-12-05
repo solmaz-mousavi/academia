@@ -13,7 +13,9 @@ export default function FilteredCourses({
   allData: CourseDataType[];
   searchParams: SearchParams;
 }) {
+
   const filteredCourses = courseFiltering(allData, searchParams);
+
   const view = searchParams.view;
   return (
     <div className="bg-background pb-10">

@@ -1,7 +1,7 @@
 import { forwardRef, useState } from "react";
 import { BsEye, BsEyeSlash } from "react-icons/bs";
 
-type InputProps = {
+ type InputProps = {
   name: string;
   type?: "text" | "password";
   defaultValue?: string;

@@ -2,7 +2,7 @@
 import connectToDB from "@/utils/db";
 import { emailValidator, requiredValidator } from "@/validators/rules";
 import validator from "@/validators/validator";
-import SubscribeModel from "@/models/subscribe";
+import SubscribeModel from "@/models/subscribe.model";
 
 type SubscribeStateType = {
   message: string;

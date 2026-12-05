@@ -8,9 +8,9 @@
  
  export const createCourseSchema = z.object({
    title: requiredStringSchema,
-   image: optionalStringSchema,
-   description: optionalStringSchema,
    price:positiveNumberSchema,
+   description: optionalStringSchema,
+   image: optionalStringSchema,
    categoryID: objectIdSchema,
    teacherID: objectIdSchema,
  });

@@ -1,9 +1,9 @@
 import connectToDB from "@/utils/db";
 import { NextRequest } from "next/server";
-import CourseModel from "@/models/course";
-import CategoryModel from "@/models/category";
-import UserModel from "@/models/user";
-import CommentModel from "@/models/comment";
+import CourseModel from "@/models/course.model";
+import CategoryModel from "@/models/category.model";
+import UserModel from "@/models/user.model";
+import CommentModel from "@/models/comment.model";
 import { createCourseSchema } from "@/schemas/course.schema";
 import { validate } from "@/utils/validations";
 

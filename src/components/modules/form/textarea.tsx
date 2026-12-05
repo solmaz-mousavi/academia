@@ -1,23 +1,33 @@
-export default function Textarea({
-	name,
-	defaultValue = "",
-	error,
-	placeholder,
-}: {
-	name: string;
-	defaultValue: string | undefined;
-	error?: string;
-	placeholder?: string;
-}) {
-	return (
-		<div className="relative pb-4">
-			<textarea
-				placeholder={placeholder}
-				name={name}
-				defaultValue={defaultValue}
-				className="w-full h-20 outline-0 border border-turquoise rounded-sm py-2.5 px-5 bg-[#e6e6e6]/90 transition focus:border-[#e6e6e6] text-sm text-[#555]"
-			/>
-			{error && <p className="text-red-600 text-sm font-light">{error}</p>}
-		</div>
-	);
-}
+import { forwardRef } from "react";
+
+type TextareaProps = {
+  name: string;
+  defaultValue?: string;
+  error?: string;
+  placeholder?: string;
+  onChange?: React.ChangeEventHandler<HTMLTextAreaElement>;
+  onBlur?: React.FocusEventHandler<HTMLTextAreaElement>;
+};
+
+const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
+  ({ name, defaultValue = "", error, placeholder, onChange, onBlur }, ref) => {
+    return (
+      <div className="relative pb-4">
+        <textarea
+          ref={ref}
+          name={name}
+          placeholder={placeholder}
+          defaultValue={defaultValue}
+          onChange={onChange}
+          onBlur={onBlur}
+          className="w-full h-30 outline-0 border border-grayForeground rounded-sm py-2.5 px-2 bg-grayBackground/50 focus:border-primary text-sm text-foreground"
+        />
+        {error && <p className="text-red-600 text-sm font-light">{error}</p>}
+      </div>
+    );
+  },
+);
+
+Textarea.displayName = "Textarea";
+
+export default Textarea;

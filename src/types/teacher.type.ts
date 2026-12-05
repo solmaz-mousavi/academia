@@ -7,28 +7,23 @@ export type TopicIDsDataType = {
       duration: number;
     }[];
 };
+
 export type TeachingCourseDataType = {
   _id: mongoose.Types.ObjectId;
   title: string;
   image?: string;
+  score:number;
   price: number;
   discountPercent: number;
-  score: number;
-  categoryID: {
-    title: string;
-  };
-  topicIDs: TopicIDsDataType[];
+  categoryID:{_id: mongoose.Types.ObjectId, title:string}
 };
 
 export type TeacherDataType = {
   _id: mongoose.Types.ObjectId;
   username: string;
-  email?: string;
   image?: string;
   education?: string;
   bio?: string;
   score: number;
-  createdAt: Date;
-  teachingCourseIDs: TeachingCourseDataType[];
-  commentIDs: mongoose.Types.ObjectId[];
+  teachingCoursesCount: number;
 };

@@ -4,6 +4,8 @@ export const objectIdSchema = z
   .string()
   .regex(/^[0-9a-fA-F]{24}$/, "Invalid ID");
 
+export const optionalObjectIdSchema = objectIdSchema.optional();
+
 export const passwordSchema = z
   .string()
   .min(8, "Password must be at least 8 characters")
@@ -90,3 +92,15 @@ export const roleSchema = enumSchema([
   "TEACHER",
   "SUPPORT",
 ]);
+
+export const commentDocumentSchema = enumSchema([
+  "ARTICLE",
+  "COURSE",
+]);
+
+export const likeDocumentSchema = enumSchema([
+  "ARTICLE",
+  "COURSE",
+  "COMMENT"
+]);
+

@@ -1,7 +1,7 @@
 import StatusThumb from "./statusThumb";
-import UserModel from "@/models/user";
-import CourseModel from "@/models/course";
-import ArticleModel from "@/models/article";
+import UserModel from "@/models/user.model";
+import CourseModel from "@/models/course.model";
+import ArticleModel from "@/models/article.model";
 import { statusData } from "@/data/status";
 
 export default async function Status() {

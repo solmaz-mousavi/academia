@@ -1,5 +1,5 @@
 import SmTitle from "@/components/modules/titles/smTitle";
-import LessonModel from "@/models/lesson";
+import LessonModel from "@/models/lesson.model";
 import { Lesson } from "@/types/lesson.type";
 import { isValidObjectId } from "mongoose";
 import { CourseTopicsType } from "@/types/course.type";

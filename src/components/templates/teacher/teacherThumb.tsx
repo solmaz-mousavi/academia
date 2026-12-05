@@ -10,11 +10,11 @@ export default function TeacherThumb({
 }: {
   teacher: TeacherDataType;
 }) {
-  const { _id, username, image, education, score, teachingCourseIDs } = teacher;
+  const { _id, username, image, education, score, teachingCoursesCount } = teacher;
 
   return (
-    <div className="relative flex flex-col justify-start items-center rounded-sm bg-pureBackground shadow pb-15 h-122 min-w-60 w-60 text-center">
-      <div className="flex-center w-full min-h-80 rounded-t-sm overflow-hidden mb-2.5 relative">
+    <div className="relative flex flex-col justify-start items-center rounded-sm bg-pureBackground shadow pb-15 h-120 min-w-60 w-60 text-center">
+      <div className="flex-center w-full h-70 rounded-t-sm overflow-hidden mb-2.5 relative">
         {image ? (
           <Image
             src={image}
@@ -30,7 +30,7 @@ export default function TeacherThumb({
       <SmTitle title={username} />
       <Score score={score} />
       {education && <p className="desc mb-2">{education}</p>}
-      <p className="description text-base">{teachingCourseIDs?.length || "no "} courses</p>
+      <p className="description text-base">{teachingCoursesCount || "no "} courses</p>
       <div className="absolute bottom-4 right-4">
         <LinkToDetails
           route={`/team/${_id}`}

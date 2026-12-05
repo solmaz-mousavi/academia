@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import UserModel from "@/models/user";
+import UserModel from "@/models/user.model";
 import connectToDB from "@/utils/db";
 import { generateToken, hashPassword } from "@/utils/auth";
 import { signupSchema } from "@/schemas/auth/signup.schema";

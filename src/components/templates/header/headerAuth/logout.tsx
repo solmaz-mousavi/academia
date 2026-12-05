@@ -24,7 +24,7 @@ export default function Logout() {
   return (
     <div>
       <MdLogout
-        className="text-2xl text-foreground/70 ml-2 xl:ml-0 cursor-pointer"
+        className="text-2xl text-white/70 ml-2 xl:ml-0 cursor-pointer"
         title="logout"
         onClick={signout}
       />

@@ -6,6 +6,8 @@ const schema = new mongoose.Schema(
     email: { type: String, required: true },
     phone: { type: String },
     message: { type: String, required: true },
+    read:{type: Boolean },
+    replied:{type: Boolean },
   },
   { timestamps: true },
 );

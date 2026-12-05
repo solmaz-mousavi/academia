@@ -1,6 +1,6 @@
 import connectToDB from "@/utils/db";
 import { NextRequest } from "next/server";
-import SubscribeModel from "@/models/subscribe";
+import SubscribeModel from "@/models/subscribe.model";
 import { subscribeSchema } from "@/schemas/subscribe.schema";
 import { validate } from "@/utils/validations";
 

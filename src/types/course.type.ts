@@ -12,7 +12,7 @@ export type ParamName =
 
 export type FilterHandlerType<T extends string> = (
   paramName: ParamName,
-  value: T
+  value: T,
 ) => void;
 
 export type ResetFilterHandlerType = (paramName: ParamName) => void;
@@ -39,9 +39,23 @@ export type CourseDataType = {
   price: number;
   discountPercent: number;
   score: number;
-  desc?: string;
-  categoryID: { title: string };
-  teacherID: { _id: mongoose.Types.ObjectId; username: string; image?: string };
-  topicIDs: CourseTopicsType[];
-  commentIDs: string[];
+  likeCount : number;
+  dislikeCount: number;
+  description?: string;
+  categoryID: { _id: mongoose.Types.ObjectId; title: string };
+  teacherID: {
+    _id: mongoose.Types.ObjectId;
+    username: string;
+    image?: string;
+  };
+  topics: {
+    _id: mongoose.Types.ObjectId;
+    title: string;
+    lessons: {
+      _id: mongoose.Types.ObjectId;
+      title: string;
+      duration: number;
+    }[];
+  }[];
+  commentsCount: number;
 };

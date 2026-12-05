@@ -1,15 +1,12 @@
 import PageTitle from "@/components/modules/titles/pageTitle";
-import UserModel from "@/models/user";
-import { TeacherDataType } from "@/types/teacher.type";
 import TeacherThumb from "@/components/templates/teacher/teacherThumb";
 import SectionTitle from "@/components/modules/titles/sectionTitle";
+import { getTeachers } from "@/services/user.service";
 
 async function Team() {
-  const teachers: TeacherDataType[] = await UserModel.find(
-    { role: "TEACHER" },
-    "username image education bio score teachingCourseIDs"
-  ).lean();
+const teachers = await getTeachers();
 
+console.log(teachers)
   return (
     <div>
       <PageTitle title="Our Team" />
@@ -21,7 +18,7 @@ async function Team() {
 
         <div className="container">
           <div className="flex flex-wrap justify-center gap-2">
-            {teachers.map((item) => (
+            {teachers && teachers.map((item) => (
               <TeacherThumb teacher={item} key={item._id.toString()} />
             ))}
           </div>

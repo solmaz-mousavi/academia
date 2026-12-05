@@ -9,6 +9,7 @@ import CourseLectures from "../modules/courseLectures";
 import Price from "../modules/price";
 import mongoose from "mongoose";
 import { getUserInfo } from "@/services/user.service";
+import Info from "@/components/modules/info/Info";
 
 export default async function CourseList({
   _id,
@@ -18,8 +19,11 @@ export default async function CourseList({
   discountPercent,
   categoryID,
   teacherID,
-  topicIDs,
-  score,
+  topics,
+  score = 0,
+  likeCount = 0,
+  dislikeCount = 0,
+  commentsCount = 0,
 }: CourseDataType) {
   const purchasedCourses:mongoose.Types.ObjectId[] = (await getUserInfo())?.purchasedCourseIDs;
   const purchased =
@@ -31,13 +35,20 @@ export default async function CourseList({
       {discountPercent > 0 && <Badge title={`${discountPercent}%`} />}
 
       <ThumbImage image={image} sizes="160px" className="h-40 w-60 rounded-l-sm" />
+      <div className="absolute top-0 left-0 bottom-0 w-60 bg-linear-to-b from-transparent via-black/20 to-black/40" />
 
+      <div className="flex items-center gap-4 absolute left-2 bottom-2 z-20">
+        <Info value={likeCount} infoType="like" className="*:text-white"/>
+        <Info value={dislikeCount} infoType="dislike" className="*:text-white"/>
+        <Info value={commentsCount} infoType="comment" className="*:text-white"/>
+      </div>
+      
       <div className="p-3">
         <SmTitle title={title} />
         <p className="description">{categoryID.title}</p>
         <Score score={score} />
         <TeacherSmThumb {...teacherID} />
-        <CourseLectures topicIDs={topicIDs} />
+        <CourseLectures topics={topics} />
       </div>
 
       <Price

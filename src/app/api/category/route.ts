@@ -1,6 +1,6 @@
 import connectToDB from "@/utils/db";
 import { NextRequest } from "next/server";
-import CategoryModel from "@/models/category";
+import CategoryModel from "@/models/category.model";
 import { createCategorySchema } from "@/schemas/category.schema";
 import { validate } from "@/utils/validations";
 

@@ -8,10 +8,10 @@ export default function CategoryThumb({
 }: {
   category: CategoryDataType;
 }) {
-  const { title, image, courses } = category;
+  const { title, image, coursesCount } = category;
 
   return (
-    <div className="flex-center flex-col rounded-sm bg-pureBackground shadow py-12 min-w-40">
+    <div className="flex-center flex-col rounded-sm bg-pureBackground shadow py-12 w-50">
       {image ? (
         <Image
           src={image}
@@ -24,7 +24,9 @@ export default function CategoryThumb({
         <NoCourseImage />
       )}
       <SmTitle title={title} />
-      <p className="description text-base font-semibold">{courses?.length} courses</p>
+      <p className="description text-base font-semibold">
+        {coursesCount} courses
+      </p>
     </div>
   );
 }

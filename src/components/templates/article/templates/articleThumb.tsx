@@ -10,31 +10,35 @@ export default function ArticleThumb({
   _id,
   title,
   image,
-  desc,
+  description,
   categoryID,
   authorID,
-  score,
-  commentIDs,
+  score = 0,
+  likeCount = 0,
+  dislikeCount = 0,
+  commentsCount = 0,
   createdAt,
 }: ArticleDataType) {
   return (
-    <div className="relative rounded-sm bg-pureBackground shadow w-80 pb-3 h-108">
+    <div className="relative rounded-sm bg-pureBackground shadow w-80 pb-3 h-105">
       <Badge title={categoryID.title} color="primary" />
 
-      <ThumbImage image={image} sizes="320px" className="min-h-40 h-40 rounded-t-sm" />
+      <ThumbImage image={image} sizes="320px" className="h-40 rounded-t-sm" />
       <div className="mt-3 px-5">
         <Info value={authorID.username} infoType="user" />
       </div>
-      <div className="flex gap-3 flex-wrap mb-3 px-5">
+      <div className="flex gap-4 flex-wrap mb-3 px-5">
         <Info value={createdAt.toString().slice(0, 10)} infoType="date" />
-        <Info value={commentIDs.length} infoType="comment" />
+        <Info value={commentsCount} infoType="comment" />
+        <Info value={likeCount} infoType="like" />
+        <Info value={dislikeCount} infoType="dislike" />
       </div>
 
       <div className="px-5">
         <SmTitle title={title} />
         <Score score={score} />
         <p className="description text-justify h-10 my-5 text-ellipsis overflow-hidden">
-          {desc}
+          {description}
         </p>
       </div>
       <LinkToDetails

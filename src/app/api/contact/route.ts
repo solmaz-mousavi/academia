@@ -1,6 +1,6 @@
 import connectToDB from "@/utils/db";
 import { NextRequest } from "next/server";
-import ContactModel from "@/models/contact";
+import ContactModel from "@/models/contact.model";
 import { validate } from "@/utils/validations";
 import { contactSchema } from "@/schemas/contact.schema";
 

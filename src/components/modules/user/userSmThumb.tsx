@@ -19,7 +19,7 @@ export default async function UserSmThumb({
       className={`flex items-center gap-2.5 py-2 ${className}`}
     >
       <div
-        className={`relative flex-center rounded-full h-8 w-8 border overflow-hidden bg-foreground/20 border-foreground text-foreground/70`}
+        className={`relative flex-center rounded-full h-8 w-8 border overflow-hidden bg-white/20 border-white text-white/70`}
       >
         {image ? (
           <Image
@@ -35,7 +35,7 @@ export default async function UserSmThumb({
       </div>
 
       <p
-        className={`text-sm text-wrap font-light tracking-tight text-foreground/70 hover:text-foreground`}
+        className={`text-sm text-wrap font-light tracking-tight text-white/70 hover:text-white`}
       >
         {username}
       </p>

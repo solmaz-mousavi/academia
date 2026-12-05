@@ -1,4 +1,4 @@
-import ArticleModel from "@/models/article";
+import ArticleModel from "@/models/article.model";
 import Link from "next/link";
 import SmTitle from "../../../modules/titles/smTitle";
 import ArticleSmallThumb from "../../article/templates/articleSmallThumb";

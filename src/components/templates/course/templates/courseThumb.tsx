@@ -9,6 +9,7 @@ import CourseLectures from "../modules/courseLectures";
 import Price from "../modules/price";
 import mongoose from "mongoose";
 import { getUserInfo } from "@/services/user.service";
+import Info from "@/components/modules/info/Info";
 
 export default async function CourseThumb({
   _id,
@@ -18,8 +19,11 @@ export default async function CourseThumb({
   discountPercent,
   categoryID,
   teacherID,
-  topicIDs,
-  score,
+  topics,
+  score = 0,
+  likeCount = 0,
+  dislikeCount = 0,
+  commentsCount = 0,
 }: CourseDataType) {
   const purchasedCourses:mongoose.Types.ObjectId[] = (await getUserInfo())?.purchasedCourseIDs;
   const purchased =
@@ -27,17 +31,24 @@ export default async function CourseThumb({
     purchasedCourses.some((item) => item.toString() === _id.toString());
 
   return (
-    <div className="relative rounded-sm bg-pureBackground shadow w-75 max-w-75 h-112 min-w-40">
+    <div className="relative rounded-sm bg-pureBackground shadow w-75 max-w-75 h-105 min-w-40">
       {discountPercent > 0 && <Badge title={`${discountPercent}%`} />}
 
       <ThumbImage image={image} sizes="300px" className="h-30 rounded-t-sm" />
+      <div className="absolute top-0 left-0 right-0 h-30 bg-linear-to-b from-transparent via-black/20 to-black/40" />
+
+      <div className="px-3 flex items-center gap-4 absolute top-24 z-20">
+        <Info value={likeCount} infoType="like" className="*:text-white"/>
+        <Info value={dislikeCount} infoType="dislike" className="*:text-white"/>
+        <Info value={commentsCount} infoType="comment" className="*:text-white"/>
+      </div>
 
       <div className="px-6 py-3">
         <SmTitle title={title} />
         <p className="description">{categoryID.title}</p>
         <Score score={score} />
         <TeacherSmThumb {...teacherID} />
-        <CourseLectures topicIDs={topicIDs} />
+        <CourseLectures topics={topics} />
       </div>
 
       <Price

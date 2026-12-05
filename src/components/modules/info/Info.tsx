@@ -1,19 +1,16 @@
 import { CiClock1 } from "react-icons/ci";
-import {
-  FaCalendarAlt,
-  FaComment,
-  FaHeart,
-  FaQuestion,
-  FaUser,
-} from "react-icons/fa";
+import { FaCalendarAlt, FaComment, FaQuestion, FaUser } from "react-icons/fa";
 import { IconType } from "react-icons/lib";
+import { LuThumbsDown, LuThumbsUp } from "react-icons/lu";
 
 export default function Info({
   infoType,
   value,
+  className,
 }: {
-  infoType: "user" | "comment" | "heart" | "date" | "duration";
+  infoType: "user" | "comment" | "like" | "dislike" | "date" | "duration";
   value: string | number;
+  className?:string;
 }) {
   let Icon: IconType = FaQuestion;
   switch (infoType) {
@@ -23,13 +20,16 @@ export default function Info({
     case "comment":
       Icon = FaComment;
       break;
-    case "heart":
-      Icon = FaHeart;
+    case "like":
+      Icon = LuThumbsUp;
+      break;
+    case "dislike":
+      Icon = LuThumbsDown;
       break;
     case "date":
       Icon = FaCalendarAlt;
       break;
-			    case "duration":
+    case "duration":
       Icon = CiClock1;
       break;
     default:
@@ -37,11 +37,11 @@ export default function Info({
   }
 
   return (
-    <div className="flex items-center gap-1">
-      <span className="text-foreground/50 text-sm">
+    <div className={`flex items-center gap-1 text-foreground/50 ${className}`}>
+      <span className="text-sm">
         <Icon />
       </span>
-      <p className="description text-foreground/50"> {value} </p>
+      <p className="description"> {value} </p>
     </div>
   );
 }

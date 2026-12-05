@@ -1,48 +1,17 @@
 import connectToDB from "@/utils/db";
-import CourseModel from "@/models/course";
-import TopicModel from "@/models/topic";
-import LessonModel from "@/models/lesson";
-import CategoryModel from "@/models/category";
-import UserModel from "@/models/user";
-import { CourseDataType } from "@/types";
+import CourseModel from "@/models/course.model";
 
 export const getDiscountCourses = async (limit = 4) => {
-  try {
-    connectToDB();
-
-    const courses: CourseDataType[] = await CourseModel.find(
-      { discountPercent: { $gt: 0 } },
-      "title image price discountPercent score",
-    )
+    try {
+    await connectToDB();
+    return await CourseModel.find({ discountPercent: { $gt: 0 } })
+      .select("title price score discountPercent image")
       .sort({ discountPercent: -1 })
       .limit(limit)
-      .populate({
-        path: "categoryID",
-        select: "-_id title",
-        model: CategoryModel,
-      })
-      .populate({
-        path: "teacherID",
-        select: "username image",
-        model: UserModel,
-      })
-      .populate({
-        path: "topicIDs",
-        select: "-_id title order",
-        model: TopicModel,
-        populate: {
-          path: "lessonIDs",
-          model: LessonModel,
-          select: "-_id title order video duration attachment desc",
-        },
-      })
-      .lean();
-
-    if (!courses) {
-      return [];
-    }
-    return courses;
-  } catch {
+      .populate("categoryID", "title")
+      .lean({ virtuals: true });
+  } catch (error) {
+    console.error("Get courses error:", error);
     return [];
   }
 };
@@ -50,39 +19,23 @@ export const getDiscountCourses = async (limit = 4) => {
 export const getCourses = async () => {
   try {
     await connectToDB();
-
-    const courses: CourseDataType[] = await CourseModel.find(
-      {},
-      "title price discountPercent image score desc"
-    )
+    return await CourseModel.find({})
+      .select("title price discountPercent description image score likeCount dislikeCount")
       .sort({ _id: -1 })
+      .populate("categoryID", "title")
+      .populate("teacherID", "username image")
+      .populate("commentsCount")
       .populate({
-        path: "categoryID",
+        path: "topics",
         select: "-_id title",
-        model: CategoryModel,
-      })
-      .populate({
-        path: "teacherID",
-        select: "username image",
-        model: UserModel,
-      })
-      .populate({
-        path: "topicIDs",
-        select: "-_id title order",
-        model: TopicModel,
         populate: {
-          path: "lessonIDs",
-          model: LessonModel,
-          select: "-_id title order video duration attachment desc",
+          path: "lessons",
+          select: "-_id title duration",
         },
       })
-      .lean();
-
-    if (!courses) {
-      return [];
-    }
-    return courses;
-  } catch {
+      .lean({ virtuals: true });
+  } catch (error) {
+    console.error("Get courses error:", error);
     return [];
   }
 };
@@ -91,37 +44,143 @@ export const getCourseInfo = async (id: string) => {
   try {
     await connectToDB();
 
-    const course: CourseDataType = await CourseModel.findOne(
-      { _id: id },
-      "title price discountPercent image score desc"
-    )
+    return await CourseModel.findOne({ _id: id })
+      .select("title price discountPercent description image score likeCount dislikeCount")
+      .sort({ _id: -1 })
+      .populate("categoryID", "title")
+      .populate("teacherID", "username image")
+      .populate("comments")
       .populate({
-        path: "categoryID",
-        select: "-_id title",
-        model: CategoryModel,
-      })
-      .populate({
-        path: "teacherID",
-        select: "username image",
-        model: UserModel,
-      })
-      .populate({
-        path: "topicIDs",
-        select: "title order",
-        model: TopicModel,
+        path: "topics",
+        select: "-_id title order description",
         populate: {
-          path: "lessonIDs",
-          model: LessonModel,
-          select: "title order video duration attachment desc",
+          path: "lessons",
+          select: "-_id title order description video duration attachment",
         },
       })
-      .lean();
-
-    if (!course) {
-      return null;
-    }
-    return course;
+      .lean({ virtuals: true });
   } catch {
     return null;
   }
 };
+
+// export const getCourses = async () => {
+//   try {
+//     await connectToDB();
+
+//     return await CourseModel.aggregate([
+//       {
+//         $lookup: {
+//           from: "categories",
+//           localField: "categoryID",
+//           foreignField: "_id",
+//           pipeline: [{ $project: { title: 1 } }],
+//           as: "categoryID",
+//         },
+//       },
+//       {
+//         $lookup: {
+//           from: "users",
+//           localField: "teacherID",
+//           foreignField: "_id",
+//           pipeline: [{ $project: { username: 1, image: 1 } }],
+//           as: "teacherID",
+//         },
+//       },
+//       {
+//         $lookup: {
+//           from: "topics",
+//           let: { courseID: "$_id" },
+//           pipeline: [
+//             {
+//               $match: {
+//                 $expr: { $eq: ["$courseID", "$$courseID"] },
+//               },
+//             },
+//             {
+//               $lookup: {
+//                 from: "lessons",
+//                 let: { topicID: "$_id" },
+//                 pipeline: [
+//                   {
+//                     $match: {
+//                       $expr: { $eq: ["$topicID", "$$topicID"] },
+//                     },
+//                   },
+//                   {
+//                     $sort: { order: 1 },
+//                   },
+//                   {
+//                     $project: {
+//                       _id: 0,
+//                       title: 1,
+//                       order: 1,
+//                       video: 1,
+//                       duration: 1,
+//                       attachment: 1,
+//                       description: "$desc",
+//                     },
+//                   },
+//                 ],
+//                 as: "lessons",
+//               },
+//             },
+//             {
+//               $sort: { order: 1 },
+//             },
+//             {
+//               $project: {
+//                 _id: 0,
+//                 title: 1,
+//                 order: 1,
+//                 lessons: 1,
+//               },
+//             },
+//           ],
+//           as: "topics",
+//         },
+//       },
+//       {
+//         $addFields: {
+//           lessonsCount: {
+//             $sum: {
+//               $map: {
+//                 input: "$topics",
+//                 as: "topic",
+//                 in: { $size: "$$topic.lessons" },
+//               },
+//             },
+//           },
+//           totalDuration: {
+//             $sum: {
+//               $map: {
+//                 input: "$topics",
+//                 as: "topic",
+//                 in: { $sum: "$$topic.lessons.duration" },
+//               },
+//             },
+//           },
+//         },
+//       },
+//       {
+//         $project: {
+//           title: 1,
+//           price: 1,
+//           discountPercent: 1,
+//           image: 1,
+//           score: 1,
+//           description: 1,
+//           categoryID: { $arrayElemAt: ["$categoryID", 0] },
+//           teacherID: { $arrayElemAt: ["$teacherID", 0] },
+//           topics: 1,
+//           lessonsCount: 1,
+//           totalDuration: 1,
+//         },
+//       },
+//       { $sort: { _id: -1 } },
+//     ]);
+//   } catch (error) {
+//     console.error("Get courses error:", error);
+//     return [];
+//   }
+// };

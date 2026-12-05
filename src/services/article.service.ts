@@ -1,86 +1,77 @@
-import { ArticleDataType } from "@/types/article.type";
-import ArticleModel from "@/models/article";
-import CategoryModel from "@/models/category";
-import UserModel from "@/models/user";
+import ArticleModel from "@/models/article.model";
 import connectToDB from "@/utils/db";
+
+export const getLimitedArticles = async (limit = 3) => {
+  try {
+    await connectToDB();
+
+    return await ArticleModel.find({})
+      .select("title image description score likeCount dislikeCount createdAt")
+      .sort({ _id: -1 })
+      .limit(limit)
+      .populate("categoryID", "title")
+      .populate("authorID", "username image")
+      .populate("commentsCount")
+      .lean({ virtuals: true });
+
+  } catch (error) {
+    console.error("Get limited articles error:", error);
+    return null;
+  }
+
+  // .populate({
+  //   path: "categoryID",
+  //   select: "-_id title",
+  //   model: CategoryModel,
+  // })
+  // .populate({
+  //   path: "authorID",
+  //   select: "username image",
+  //   model: UserModel,
+  // })
+};
 
 export const getArticles = async () => {
   try {
     await connectToDB();
 
-    const articles: ArticleDataType[] = await ArticleModel.find(
-      {},
-      "title image desc score createdAt commentIDs",
-    )
-      .populate({
-        path: "categoryID",
-        select: "-_id title",
-        model: CategoryModel,
-      })
-      .populate({
-        path: "authorID",
-        select: "username image",
-        model: UserModel,
-      })
-      .lean();
+    return await ArticleModel.find({})
+      .select("title image description score likeCount dislikeCount createdAt")
+      .sort({ _id: -1 })
+      .populate("categoryID", "title")
+      .populate("authorID", "username image")
+      .populate("commentsCount")
+      .lean({ virtuals: true });
 
-    if (!articles) {
-      return [];
-    }
-    return articles;
-  } catch {
-    return [];
+  } catch (error) {
+    console.error("Get limited articles error:", error);
+    return null;
   }
+
+  // .populate({
+  //   path: "categoryID",
+  //   select: "-_id title",
+  //   model: CategoryModel,
+  // })
+  // .populate({
+  //   path: "authorID",
+  //   select: "username image",
+  //   model: UserModel,
+  // })
 };
 
 export const getArticleInfo = async (id: string) => {
   try {
     await connectToDB();
 
-    const article: ArticleDataType = await ArticleModel.findOne(
-      { _id: id },
-      "title image desc score createdAt",
-    )
-      .populate({
-        path: "categoryID",
-        select: "-_id title",
-        model: CategoryModel,
-      })
-      .populate({
-        path: "authorID",
-        select: "username image",
-        model: UserModel,
-      })
-      .lean();
-
-    if (!article) {
-      return null;
-    }
-    return article;
-  } catch {
-    return null;
-  }
-};
-
-export const getLimitedArticles = async (limit = 3) => {
-  try {
-    await connectToDB();
-
-    const articles: ArticleDataType[] = await ArticleModel.find(
-      {},
-      "title image desc score commentIDs createdAt",
-    )
-      .sort({ _id: -1 })
-      .limit(limit)
+    return await ArticleModel.findOne({ _id: id })
+      .select("title image description score likeCount dislikeCount createdAt")
       .populate("categoryID", "title")
       .populate("authorID", "name")
-      .lean();
-
-    if (!articles) {
-      return null;
-    }
-    return articles;
-  } catch {
+      .populate("comments")
+      .lean({ virtuals: true });
+  } catch (error) {
+    console.error("Get article error:", error);
     return null;
   }
 };

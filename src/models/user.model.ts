@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import CourseModel from "@/models/course.model";
 
 const schema = new mongoose.Schema(
   {
@@ -26,13 +27,28 @@ const schema = new mongoose.Schema(
       type: [{ type: mongoose.Schema.Types.ObjectId, ref: "Course" }],
       default: [],
     },
-    teachingCourseIDs: {
-      type: [{ type: mongoose.Schema.Types.ObjectId, ref: "Course" }],
-      default: [],
-    },
   },
-  { timestamps: true },
+  {
+    timestamps: true,
+    toJSON: { virtuals: true },
+    toObject: { virtuals: true },
+  },
 );
+
+schema.virtual("teachingCoursesCount", {
+  ref: "Course",
+  model: CourseModel,
+  localField: "_id",
+  foreignField: "teacherID",
+  count: true,
+});
+
+schema.virtual("teachingCourses", {
+  ref: "Course",
+  model: CourseModel,
+  localField: "_id",
+  foreignField: "teacherID",
+});
 
 const model = mongoose.models.User || mongoose.model("User", schema);
 export default model;
