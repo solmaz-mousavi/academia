@@ -5,6 +5,8 @@ import LessonDetails from "./lessonDetails";
 import SectionTitle from "@/components/modules/titles/sectionTitle";
 import { Comment } from "@/types/comment.type";
 import Comments from "../../comment/comments";
+import Rate from "@/components/modules/score/Rate";
+
 
 export default async function Lessons({
   courseID,
@@ -57,6 +59,7 @@ export default async function Lessons({
           )}
 
           <Comments comments={comments} courseID={courseID} />
+          <Rate documentID={courseID} documentName="COURSE" />
         </div>
       </div>
     </div>

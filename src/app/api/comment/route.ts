@@ -1,6 +1,4 @@
-
 import { NextRequest, NextResponse } from "next/server";
-
 import connectToDB from "@/utils/db";
 import CommentModel from "@/models/comment.model";
 import { validate } from "@/utils/validations";

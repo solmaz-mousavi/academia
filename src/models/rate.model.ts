@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 
+// Server-side validation
 const schema = new mongoose.Schema(
   {
     userID: {
@@ -11,8 +12,8 @@ const schema = new mongoose.Schema(
     documentID: { type: mongoose.Types.ObjectId, required: true },
     documentName: { type: String, required: true },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
-
+schema.index({ userID: 1, documentID: 1, documentName: 1 }, { unique: true });
 const model = mongoose.models.Rate || mongoose.model("Rate", schema);
 export default model;

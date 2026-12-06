@@ -12,7 +12,7 @@ export default function Comments({
   courseID: string;
 }) {
   return (
-    <div className="container pt-10">
+    <div className="pt-10">
       <SmTitle title="Last Comments:" />
 
       {comments.length > 0 ? (
@@ -40,11 +40,10 @@ export default function Comments({
       ) : (
         <p className="desc pb-5">No comments yet. Be the first one.</p>
       )}
-<div id="addComment">
-
-      <SmTitle title="Add Comment:"  />
-      <AddCommentForm documentName="COURSE" documentID={courseID} />
-</div>
+      <div id="addComment">
+        <SmTitle title="Add Comment:" />
+        <AddCommentForm documentName="COURSE" documentID={courseID} />
+      </div>
     </div>
   );
 }
