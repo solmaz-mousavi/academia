@@ -13,9 +13,13 @@ const schema = new mongoose.Schema(
       required: true,
       enum: ["COURSE", "ARTICLE", "COMMENT"],
     },
+    reaction: {
+      type: String,
+      enum: ["LIKE", "DISLIKE"],
+    },
   },
   { timestamps: true },
 );
 schema.index({ userID: 1, documentID: 1, documentName: 1 }, { unique: true });
-const model = mongoose.models.Rate || mongoose.model("Like", schema);
+const model = mongoose.models.Reaction || mongoose.model("Reaction", schema);
 export default model;

@@ -36,7 +36,7 @@ export const getArticles = async () => {
     await connectToDB();
 
     return await ArticleModel.find({})
-      .select("title image description score likeCount dislikeCount createdAt")
+      .select("title image description score reaction createdAt")
       .sort({ _id: -1 })
       .populate("categoryID", "title")
       .populate("authorID", "username image")

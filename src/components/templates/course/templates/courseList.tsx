@@ -21,8 +21,7 @@ export default async function CourseList({
   teacherID,
   topics,
   score = 0,
-  likeCount = 0,
-  dislikeCount = 0,
+  reaction,
   commentsCount = 0,
 }: CourseDataType) {
   const purchasedCourses:mongoose.Types.ObjectId[] = (await getUserInfo())?.purchasedCourseIDs;
@@ -38,8 +37,8 @@ export default async function CourseList({
       <div className="absolute top-0 left-0 bottom-0 w-60 bg-linear-to-b from-transparent via-black/20 to-black/40" />
 
       <div className="flex items-center gap-4 absolute left-2 bottom-2 z-20">
-        <Info value={likeCount} infoType="like" className="*:text-white"/>
-        <Info value={dislikeCount} infoType="dislike" className="*:text-white"/>
+        <Info value={reaction?.likeCount || 0} infoType="like" className="*:text-white"/>
+        <Info value={reaction?.dislikeCount || 0} infoType="dislike" className="*:text-white"/>
         <Info value={commentsCount} infoType="comment" className="*:text-white"/>
       </div>
       

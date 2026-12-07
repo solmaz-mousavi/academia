@@ -1,4 +1,4 @@
-import TopicModel from '@/models/topic.model';
+import TopicModel from "@/models/topic.model";
 import mongoose from "mongoose";
 import CommentModel from "@/models/comment.model";
 
@@ -10,8 +10,10 @@ const schema = new mongoose.Schema(
     description: { type: String },
     image: { type: String },
     score: { type: Number, default: 0, min: 0, max: 5 },
-    likeCount: { type: Number, default: 0, min: 0 },
-    dislikeCount: { type: Number, default: 0, min: 0 },
+    reaction: {
+      likeCount: { type: Number, default: 0 },
+      dislikeCount: { type: Number, default: 0 },
+    },
     categoryID: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Category",
@@ -32,7 +34,7 @@ const schema = new mongoose.Schema(
 
 schema.virtual("commentsCount", {
   ref: "Comment",
-  model:CommentModel,
+  model: CommentModel,
   localField: "_id",
   foreignField: "documentID",
   count: true,
@@ -41,7 +43,7 @@ schema.virtual("commentsCount", {
 
 schema.virtual("comments", {
   ref: "Comment",
-    model:CommentModel,
+  model: CommentModel,
   localField: "_id",
   foreignField: "documentID",
   match: { documentName: "COURSE", replyTo: null },
@@ -49,7 +51,7 @@ schema.virtual("comments", {
 
 schema.virtual("topics", {
   ref: "Topic",
-  model:TopicModel,
+  model: TopicModel,
   localField: "_id",
   foreignField: "courseID",
 });

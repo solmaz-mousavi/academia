@@ -8,8 +8,10 @@ const schema = new mongoose.Schema(
       required: true,
     },
     message: { type: String, required: true, trim: true },
-    likeCount: { type: Number, default: 0, min: 0 },
-    dislikeCount: { type: Number, default: 0, min: 0 },
+    reaction: {
+      likeCount: { type: Number, default: 0 },
+      dislikeCount: { type: Number, default: 0 },
+    },
     documentID: { type: mongoose.Schema.Types.ObjectId, required: true },
     documentName: { type: String, required: true, enum: ["COURSE", "ARTICLE"] },
     replyTo: {

@@ -21,7 +21,7 @@ export default function FilteredCourses({
     <div className="bg-background pb-10">
       <div className="container">
         <div className="flex justify-center md:justify-between gap-5 flex-wrap">
-          {filteredCourses.data.length ? (
+          {filteredCourses?.data.length ? (
             filteredCourses.data.map((item) =>
               view === "grid" ? (
                 <CourseThumb key={item._id.toString()} {...item} />

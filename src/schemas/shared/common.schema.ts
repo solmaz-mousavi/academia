@@ -104,3 +104,7 @@ export const likeDocumentSchema = enumSchema([
   "COMMENT"
 ]);
 
+export const likeDislikeSchema = enumSchema([
+  "LIKE",
+  "DISLIKE",
+]).optional();

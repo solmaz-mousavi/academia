@@ -26,14 +26,12 @@ export default function CourseLectures({
   const min = Math.floor((duration - hour * 60 * 60) / 60);
 
   return (
-    <>
+    <div className="flex items-center flex-wrap gap-2">
       <p className="text-foreground/60 text-sm/snug">{lectures || "no"} lectures</p>
 
-      {lectures ? (
+      {lectures && (
         <Info infoType="duration" value={`${hour} hours and ${min} minutes`} />
-      ) : (
-        <></>
       )}
-    </>
+    </div>
   );
 }

@@ -8,7 +8,7 @@ export default async function LessonVideo({
   purchased?: boolean;
 }) {
   return (
-    <div className="w-full">
+    <div className="w-full mb-10">
       {!purchased ? (
         <div className="bg-foreground flex-center p-10 rounded-sm text-background text-wrap">
           You haven{"'"}t purchased this course.

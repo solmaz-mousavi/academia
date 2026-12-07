@@ -21,8 +21,7 @@ export default async function CourseThumb({
   teacherID,
   topics,
   score = 0,
-  likeCount = 0,
-  dislikeCount = 0,
+  reaction,
   commentsCount = 0,
 }: CourseDataType) {
   const purchasedCourses:mongoose.Types.ObjectId[] = (await getUserInfo())?.purchasedCourseIDs;
@@ -38,8 +37,8 @@ export default async function CourseThumb({
       <div className="absolute top-0 left-0 right-0 h-30 bg-linear-to-b from-transparent via-black/20 to-black/40" />
 
       <div className="px-3 flex items-center gap-4 absolute top-24 z-20">
-        <Info value={likeCount} infoType="like" className="*:text-white"/>
-        <Info value={dislikeCount} infoType="dislike" className="*:text-white"/>
+        <Info value={reaction?.likeCount || 0} infoType="like" className="*:text-white"/>
+        <Info value={reaction?.dislikeCount || 0} infoType="dislike" className="*:text-white"/>
         <Info value={commentsCount} infoType="comment" className="*:text-white"/>
       </div>
 

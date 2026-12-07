@@ -11,14 +11,17 @@ export default async function Rate({
   documentID: string;
   documentName: "COURSE" | "ARTICLE";
 }) {
+
   const user = await getUserInfo();
-  const rate = await RateModel.findOne({
+
+  const rate = user && await RateModel.findOne({
     userID: user._id.toString(),
     documentID,
     documentName,
   })
   .select("score")
 .lean();
+
 const initialScore = rate?.score ?? 0;
 
   return (

@@ -21,7 +21,7 @@ export const getCourses = async () => {
     await connectToDB();
     return await CourseModel.find({})
       .select(
-        "title price discountPercent description image score likeCount dislikeCount",
+        "title price discountPercent description image score reaction",
       )
       .sort({ _id: -1 })
       .populate("categoryID", "title")
@@ -48,7 +48,7 @@ export const getCourseInfo = async (id: string) => {
 
     return await CourseModel.findOne({ _id: id })
       .select(
-        "title price discountPercent description image score likeCount dislikeCount",
+        "title price discountPercent description image score reaction",
       )
       .populate("categoryID", "title")
       .populate("teacherID", "username image")

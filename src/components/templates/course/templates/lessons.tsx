@@ -6,7 +6,7 @@ import SectionTitle from "@/components/modules/titles/sectionTitle";
 import { Comment } from "@/types/comment.type";
 import Comments from "../../comment/comments";
 import Rate from "@/components/modules/score/Rate";
-
+import Reaction from "@/components/modules/reaction/Reaction";
 
 export default async function Lessons({
   courseID,
@@ -15,7 +15,7 @@ export default async function Lessons({
   purchased = false,
   comments,
 }: {
-  courseID:string;
+  courseID: string;
   lessonID?: string;
   topics: CourseTopicType[];
   purchased?: boolean;
@@ -34,15 +34,11 @@ export default async function Lessons({
         mainTitle={`Course title: ${lesson ? lesson.title : "Select a Lesson to see the video:"}`}
       />
 
-      <div className="flex flex-col xl:flex-row gap-10 pt-4">
+      <div className="flex flex-col xl:flex-row gap-10">
         <div className="w-full xl:w-3/4">
           {lesson && <LessonVideo lesson={lesson} purchased={purchased} />}
 
-          <SmTitle
-            title="Choose a lesson to see the video:"
-            className="mt-10 mb-2"
-          />
-
+          <SmTitle title="Choose a lesson to see the video:" />
           <LessonDetails topics={topics} />
         </div>
         <div className="w-full xl:w-1/4 bg-pureBackground border border-gray/40 rounded-sm p-4">

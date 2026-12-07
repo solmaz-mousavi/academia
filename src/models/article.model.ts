@@ -7,8 +7,10 @@ const schema = new mongoose.Schema(
     image: { type: String },
     description: { type: String },
     score: { type: Number, default: 0, min: 0, max: 5 },
-    likeCount: { type: Number, default: 0, min: 0 },
-    dislikeCount: { type: Number, default: 0, min: 0 },
+    reaction: {
+      likeCount: { type: Number, default: 0 },
+      dislikeCount: { type: Number, default: 0 },
+    },
     categoryID: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Category",

@@ -3,7 +3,7 @@ import { minLengthValidator, requiredValidator } from "@/validators/rules";
 import validator from "@/validators/validator";
 import CommentModel from "@/models/comment.model";
 import connectToDB from "@/utils/db";
-import { getUserInfo } from "@/utils/getUserInfo";
+import { getUserInfo } from "@/services/user.service";
 
 type SubscribeStateType = {
   message: string;

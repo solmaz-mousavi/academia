@@ -32,8 +32,7 @@ export type CourseDataType = {
   price: number;
   discountPercent: number;
   score: number;
-  likeCount: number;
-  dislikeCount: number;
+  reaction: {likeCount:number, dislikeCount:number};
   description?: string;
   categoryID: { _id: mongoose.Types.ObjectId; title: string };
   teacherID: {
@@ -59,8 +58,7 @@ export type DetailedCourseDataType = Omit<CourseDataType, "topics"> & {
     _id: mongoose.Types.ObjectId;
     userID: mongoose.Types.ObjectId;
     message: string;
-    likeCount: number;
-    dislikeCount: number;
+    reaction: {likeCount:number, dislikeCount:number};
     documentID: mongoose.Types.ObjectId;
     documentName: "COURSE" | "ARTICLE";
     replyTo: mongoose.Types.ObjectId;

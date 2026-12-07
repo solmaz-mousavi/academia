@@ -68,7 +68,7 @@ export default function AddCommentForm({
 
   return (
     <div className="w-full py-4 bg-pureBackground rounded-sm shadow">
-      <form   onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)}>
         <Textarea
           {...register("message")}
           error={errors.message?.message}
