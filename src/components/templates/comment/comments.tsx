@@ -1,5 +1,5 @@
 import SmTitle from "@/components/modules/titles/smTitle";
-import { Comment } from "@/types/comment.type";
+import { CommentType } from "@/types/comment.type";
 import CommentThumb from "./commentThumb";
 import LinkToDetails from "@/components/modules/links/linkToDetails";
 import AddCommentForm from "../forms/addCommentForm";
@@ -7,26 +7,24 @@ import AddCommentForm from "../forms/addCommentForm";
 export default function Comments({
   comments,
   courseID,
+  className="",
 }: {
-  comments: Comment[];
+  comments: CommentType[];
   courseID: string;
+  className?:string;
 }) {
   return (
-    <div className="pt-10">
+    <div className={`pt-10 ${className}`}>
       <SmTitle title="Last Comments:" />
 
       {comments.length > 0 ? (
         <>
           {comments.slice(0, 2).map((item) => {
-            const replyCount = comments.filter(
-              (i) => i.replyTo === item._id,
-            ).length;
             return (
-              !item.replyTo && (
+              (
                 <CommentThumb
                   key={item._id.toString()}
                   comment={item}
-                  replyCount={replyCount}
                 />
               )
             );

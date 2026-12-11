@@ -1,5 +1,5 @@
-import LikeModel from "@/models/reaction.model";
-import { getUserInfo } from "@/services/user.service";
+import LikeModel from "@/models/activity/reaction.model";
+import { getUserInfo } from "@/services/user/user.service";
 import SmTitle from "../titles/smTitle";
 import Link from "next/link";
 import AddReactionForm from "@/components/templates/forms/addReactionForm";
@@ -13,8 +13,8 @@ export default async function Reaction({
   documentName: DocumentName | "COMMENT";
 }) {
   const user = await getUserInfo();
-  const like = await LikeModel.findOne({
-    userID: user._id.toString(),
+  const like = user && await LikeModel.findOne({
+    userID: user?._id.toString(),
     documentID,
     documentName,
   })

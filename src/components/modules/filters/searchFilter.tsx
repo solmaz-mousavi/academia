@@ -1,8 +1,4 @@
-import {
-  FilterHandlerType,
-  ParamName,
-  ResetFilterHandlerType,
-} from "@/types/course.type";
+import { FilterHandlerType, ParamName } from "@/types/course/course.type";
 import { CiSearch } from "react-icons/ci";
 
 export default function SearchFilter({
@@ -11,11 +7,9 @@ export default function SearchFilter({
   defaultValue,
 }: {
   filterHandler: FilterHandlerType<string>;
-  resetFilterHandler: ResetFilterHandlerType;
   paramName: ParamName;
   defaultValue: string;
 }) {
-
   return (
     <div className="flex justify-between gap-2 items-center border border-foreground/30 rounded-sm px-2">
       <input
@@ -25,7 +19,7 @@ export default function SearchFilter({
         onChange={(event) => filterHandler(paramName, event.target.value)}
         className="w-35 md:w-40 h-7 text-gray-dark border-0 outline-0"
       />
-      <CiSearch  className="cursor-pointer text-3xl text-foreground/70 font-bold" />
+      <CiSearch className="cursor-pointer text-3xl text-foreground/70 font-bold" />
     </div>
   );
 }

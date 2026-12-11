@@ -1,22 +1,43 @@
-export type { NavbarDataType } from "../../src2/types/navbar.type";
+export type { DocumentName, CommentType } from "@/types/activity/comment.type";
 export type {
-    CourseDataType,
-    CourseTopicsType,
-    ParamName,
-    FilterHandlerType,
-    ResetFilterHandlerType,
-} from "../../src2/types/course.type";
-export type { CategoryDataType } from "../../src2/types/category.type";
-export type { ArticleDataType } from "../../src2/types/article.type";
-export type { LessonDataType } from "../../src2/types/lesson.type";
-export type { DocumentName, Comment } from "../../src2/types/comment.type";
-export type { FilterHandler, ResetFilterHandler } from "../../src2/types/filter.type";
-export type { RateDataType } from "../../src2/types/rate.type";
-export type { ColorType } from "./shared/shared.type";
+  ReactionType,
+  ReactionDataType,
+} from "@/types/activity/reaction.type";
+export type { ArticlesType, ArticleType } from "@/types/article/article.type";
 export type {
-    TopicIDsDataType,
-    TeachingCourseDataType,
-    TeacherDataType
-} from "../../src2/types/teacher.type";
-export type { TopicDataType } from "../../src2/types/topic.type";
-export type { UserDataType } from "../../src2/types/user.type";
+  CategoriesType,
+  CategoryBasicType,
+} from "@/types/course/category.type";
+export type {
+  ParamName,
+  CourseStatus,
+  FilterHandlerType,
+  ResetFilterHandlerType,
+  LessonType,
+  TopicType,
+  TopicBasicType,
+  CoursesType,
+  CourseType,
+  CourseProgress,
+} from "@/types/course/course.type";
+export type {
+  FilterHandler,
+  ResetFilterHandler,
+} from "@/types/shared/filter.type";
+export type { NavbarType } from "@/types/shared/navbar.type";
+export type { ColorType } from "@/types/shared/shared.type";
+export type {
+  ResourceType,
+  UploadFolder,
+  UploadResult,
+  UploadValue,
+  UploadFieldProps,
+} from "@/types/shared/upload.type";
+export type { ContactsType } from "@/types/user/contact.type";
+export type {
+  RoleType,
+  UserType,
+  avatarType,
+  TeachersType,
+  TeacherType,
+} from "@/types/user/user.type";

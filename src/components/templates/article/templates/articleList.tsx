@@ -3,8 +3,8 @@ import Info from "@/components/modules/info/Info";
 import LinkToDetails from "@/components/modules/links/linkToDetails";
 import Score from "@/components/modules/score/Score";
 import SmTitle from "@/components/modules/titles/smTitle";
-import { ArticleDataType } from "@/types/article.type";
-import ThumbImage from "@/components/modules/image/thumbImage";
+import { ArticlesType } from "@/types/article.type";
+import ImageWrapper from "@/components/modules/image/ImageWrapper";
 
 export default function ArticleList({
   _id,
@@ -14,35 +14,21 @@ export default function ArticleList({
   categoryID,
   authorID,
   score = 0,
-  likeCount = 0,
-  dislikeCount = 0,
+  reaction,
   commentsCount = 0,
   createdAt,
-}: ArticleDataType) {
+}: ArticlesType) {
   return (
     <div className="relative rounded-sm bg-pureBackground shadow w-full xl:w-[calc(50%-20px)] h-40 flex">
       <Badge title={categoryID.title} color="primary" />
 
-      <ThumbImage
-        image={image}
-        sizes="160px"
-        className="h-40 w-40 rounded-l-sm"
-      />
-      <div className="absolute top-0 left-0 bottom-0 w-40 bg-linear-to-b from-transparent via-black/20 to-black/40" />
-
+      <ImageWrapper image={image} sizes="160px" className="h-40 w-40 rounded-l-sm">
       <div className="flex items-center gap-4 absolute left-2 bottom-2 z-20">
-        <Info value={likeCount} infoType="like" className="*:text-white" />
-        <Info
-          value={dislikeCount}
-          infoType="dislike"
-          className="*:text-white"
-        />
-        <Info
-          value={commentsCount}
-          infoType="comment"
-          className="*:text-white"
-        />
+        <Info value={reaction?.likeCount || 0} infoType="like" className="*:text-white" />
+        <Info value={reaction?.dislikeCount || 0} infoType="dislike" className="*:text-white" />
+        <Info value={commentsCount} infoType="comment" className="*:text-white" />
       </div>
+      </ImageWrapper>
 
       <div className="p-3 flex-1">
         <div className="flex gap-3 flex-wrap mb-2">

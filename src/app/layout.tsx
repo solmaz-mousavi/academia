@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { inter } from "@/configs/fonts";
 import AOSInit from "@/utils/aos";
 import "./globals.css";
-import Header from "@/components/templates/header/header";
-import Footer from "@/components/templates/footer/footer";
 import { ToastContainer } from "react-toastify";
 
 export const metadata: Metadata = {
@@ -21,9 +19,9 @@ export default function RootLayout({
     <html lang="en" dir="ltr">
       <body className={`${inter.className} min-w-85 min-h-screen`}>
         <AOSInit />
-        <Header />
+
         <main id="main-wrapper">{children}</main>
-        <Footer />
+
         <ToastContainer
           position="bottom-right"
           autoClose={5000}

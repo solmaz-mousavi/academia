@@ -1,12 +1,12 @@
 import SmTitle from "@/components/modules/titles/smTitle";
-import { CourseTopicType } from "@/types/course.type";
+import { TopicType } from "@/types/course/course.type";
 import LessonVideo from "./lessonVideo";
 import LessonDetails from "./lessonDetails";
 import SectionTitle from "@/components/modules/titles/sectionTitle";
-import { Comment } from "@/types/comment.type";
+import { CommentType } from "@/types/comment.type";
 import Comments from "../../comment/comments";
 import Rate from "@/components/modules/score/Rate";
-import Reaction from "@/components/modules/reaction/Reaction";
+import NoData from "@/components/modules/noData/noData";
 
 export default async function Lessons({
   courseID,
@@ -17,9 +17,9 @@ export default async function Lessons({
 }: {
   courseID: string;
   lessonID?: string;
-  topics: CourseTopicType[];
+  topics: TopicType[];
   purchased?: boolean;
-  comments: Comment[];
+  comments: CommentType[];
 }) {
   let lesson;
   for (const topic of topics) {
@@ -36,10 +36,18 @@ export default async function Lessons({
 
       <div className="flex flex-col xl:flex-row gap-10">
         <div className="w-full xl:w-3/4">
-          {lesson && <LessonVideo lesson={lesson} purchased={purchased} />}
+          {lesson && <LessonVideo lesson={lesson} purchased={purchased} courseID={courseID} />}
 
           <SmTitle title="Choose a lesson to see the video:" />
-          <LessonDetails topics={topics} />
+          {topics.length > 0 ? (
+            <LessonDetails topics={topics} />
+          ) : (
+            <NoData
+              title="There is not any lessons yet."
+              className="bg-pureBackground rounded-sm border border-gray/40"
+            />
+          )}
+          <Comments comments={comments} courseID={courseID} />
         </div>
         <div className="w-full xl:w-1/4 bg-pureBackground border border-gray/40 rounded-sm p-4">
           <SmTitle title="Description:" />
@@ -53,8 +61,6 @@ export default async function Lessons({
               Click To Download Attachments
             </a>
           )}
-
-          <Comments comments={comments} courseID={courseID} />
           <Rate documentID={courseID} documentName="COURSE" />
         </div>
       </div>

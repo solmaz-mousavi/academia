@@ -31,7 +31,7 @@ export default function SignupForm() {
 
   const onSubmit = async (data: SignupFormData) => {
     try {
-      await axios.post("/api/auth/signup", data);
+      await axios.post("/api/user/auth/signup", data);
 
       router.push("/");
       router.refresh();

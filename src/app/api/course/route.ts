@@ -1,44 +1,15 @@
 import connectToDB from "@/utils/db";
 import { NextRequest } from "next/server";
-import CourseModel from "@/models/course.model";
-import CategoryModel from "@/models/category.model";
-import UserModel from "@/models/user.model";
-import CommentModel from "@/models/comment.model";
-import { createCourseSchema } from "@/schemas/course.schema";
+import CourseModel from "@/models/course/course.model";
+import CategoryModel from "@/models/course/category.model";
+import UserModel from "@/models/user/user.model";
+import { CreateCourseInput, createCourseSchema } from "@/schemas/course/course.schema";
 import { validate } from "@/utils/validations";
-
-export async function GET() {
-  try {
-    // connect to database -------------------------------------------------
-    await connectToDB();
-
-    // get all course info -----------------------------------------------
-    const [courses, comments] = await Promise.all([
-      CourseModel.find({}).lean(),
-
-      CommentModel.find({ documentName: "COURSE", replyTo: null })
-        .select("documentID")
-        .lean(),
-    ]);
-
-    // add comments count to data -----------------------------------------------
-    const data = courses.map((course) => ({
-      ...course,
-      commentsCount: comments.filter(
-        (comment) => comment.documentID.toString() === course._id.toString(),
-      ).length,
-    }));
-
-    return Response.json({ data }, { status: 200 });
-  } catch {
-    return Response.json({ message: "Internal server error" }, { status: 500 });
-  }
-}
 
 export async function POST(req: NextRequest) {
   try {
     // get category info ---------------------------------------------------
-    const body = await req.json();
+    const body: CreateCourseInput = await req.json();
 
     // data validation -----------------------------------------------------
     const result = validate(createCourseSchema, body);
@@ -49,7 +20,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { title, price, desc, image, categoryID, teacherID } = body;
+    const { title, price, description, image, categoryID, teacherID } = body;
 
     // connect to database -------------------------------------------------
     await connectToDB();
@@ -83,7 +54,7 @@ export async function POST(req: NextRequest) {
       title,
       price,
       discountPercent: 0,
-      desc,
+      description,
       image,
       score: 0,
       categoryID,

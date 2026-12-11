@@ -8,7 +8,7 @@ import Button from "@/components/modules/form/button";
 import axios from "axios";
 import Textarea from "@/components/modules/form/textarea";
 import { DocumentName } from "@/types";
-import { addCommentSchema } from "@/schemas/comment.schema";
+import { addCommentSchema } from "@/schemas/activity/comment.schema";
 
 type CommentFormData = z.infer<typeof addCommentSchema>;
 
@@ -36,7 +36,7 @@ export default function AddCommentForm({
 
   const onSubmit = async (data: CommentFormData) => {
     try {
-      await axios.post("/api/comment", {
+      await axios.post("/api/activity/comment", {
         ...data,
         documentName,
         documentID,
@@ -67,7 +67,7 @@ export default function AddCommentForm({
   };
 
   return (
-    <div className="w-full py-4 bg-pureBackground rounded-sm shadow">
+    <div className="w-full py-4">
       <form onSubmit={handleSubmit(onSubmit)}>
         <Textarea
           {...register("message")}

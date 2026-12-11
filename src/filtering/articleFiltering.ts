@@ -1,9 +1,9 @@
-import { ArticleDataType } from "@/types/article.type";
+import { ArticlesType } from "@/types/article.type";
 import { DEFAULT_PERPAGE } from "@/configs/filters";
 import { SearchParams } from "next/dist/server/request/search-params";
 
 export function articleFiltering(
-  data: ArticleDataType[],
+  data: ArticlesType[],
   searchParams: SearchParams
 ) {
   const search = searchParams.search?.toString().trim().toLowerCase();

@@ -2,7 +2,7 @@ import {
   FilterHandlerType,
   ParamName,
   ResetFilterHandlerType,
-} from "@/types/course.type";
+} from "@/types/course/course.type";
 import { useRef } from "react";
 import { CiFilter } from "react-icons/ci";
 

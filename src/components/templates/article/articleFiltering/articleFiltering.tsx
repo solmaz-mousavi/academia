@@ -1,7 +1,7 @@
 "use client";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { ParamName } from "@/types/course.type";
+import { ParamName } from "@/types/course/course.type";
 import FilterTop from "@/components/modules/filters/filterTop";
 import ToggleFilterBtn from "@/components/modules/filters/toggleFilterBtn";
 import ArticleFilterItems from "./articleFilterItems";

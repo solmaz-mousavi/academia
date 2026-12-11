@@ -30,7 +30,7 @@ export default function SigninForm() {
 
   const onSubmit = async (data: SigninFormData) => {
     try {
-      await axios.post("/api/auth/signin", data, {
+      await axios.post("/api/user/auth/signin", data, {
         withCredentials: true,
       });
       router.push("/");

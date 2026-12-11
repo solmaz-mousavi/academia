@@ -16,7 +16,7 @@
   }
 
   .container {
-    @apply w-full md:w-4/5 max-w-300 mx-auto;
+    @apply w-full md:px-20 max-w-300;
   }
 
   .flex-center {
@@ -25,5 +25,9 @@
 
   .dropdown {
     @apply opacity-0 invisible group-hover:opacity-100 group-hover:visible absolute;
+  }
+
+  .card {
+    @apply bg-background/15 border border-background/50 rounded-lg p-4;
   }
 }

@@ -3,7 +3,7 @@ import Info from "@/components/modules/info/Info";
 import LinkToDetails from "@/components/modules/links/linkToDetails";
 import Score from "@/components/modules/score/Score";
 import SmTitle from "@/components/modules/titles/smTitle";
-import { ArticleDataType } from "@/types/article.type";
+import { ArticlesType } from "@/types/article.type";
 import ThumbImage from "@/components/modules/image/thumbImage";
 
 export default function ArticleSmThumb({
@@ -13,11 +13,10 @@ export default function ArticleSmThumb({
   categoryID,
   authorID,
   score = 0,
-  likeCount = 0,
-  dislikeCount = 0,
+  reaction,
   commentsCount = 0,
   createdAt,
-}: ArticleDataType) {
+}: ArticlesType) {
   return (
     <div className="relative rounded-sm bg-pureBackground shadow w-50 pb-3 h-90">
       <Badge title={categoryID.title} color="primary" />
@@ -26,9 +25,9 @@ export default function ArticleSmThumb({
       <div className="absolute top-0 left-0 right-0 h-35 bg-linear-to-b from-transparent via-black/15 to-black/60" />
 
       <div className="flex items-center gap-3 absolute left-2 top-29 z-20">
-        <Info value={likeCount} infoType="like" className="*:text-white" />
+        <Info value={reaction?.likeCount || 0} infoType="like" className="*:text-white" />
         <Info
-          value={dislikeCount}
+          value={reaction?.dislikeCount || 0}
           infoType="dislike"
           className="*:text-white"
         />

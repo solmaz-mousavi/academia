@@ -1,7 +1,7 @@
 import HeaderUserInfo from "./headerUserInfo";
 import NavbarLink from "../navbar/navbarLink";
 import { MdLogin } from "react-icons/md";
-import { getUserInfo } from "@/services/user.service";
+import { getUserInfo } from "@/services/user/user.service";
 
 export default async function HeaderAuth() {
   const user = await getUserInfo();

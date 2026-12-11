@@ -1,44 +1,79 @@
 "use client";
-import Form from "next/form";
-import { FaPaperPlane } from "react-icons/fa6";
-import { subscribe } from "@/formActions/subscribe";
-import { useActionState, useEffect } from "react";
-import { toast } from "react-toastify";
 
-const initialState = { message: "", error: undefined, fields: { email: "" } };
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "react-toastify";
+import { FaPaperPlane } from "react-icons/fa6";
+import { z } from "zod";
+import { subscribeSchema } from "@/schemas/user/subscribe.schema";
+import axios from "axios";
+import { useRouter } from "next/navigation";
+import Input from "@/components/modules/form/input";
+
+type SubscribeFormData = z.infer<typeof subscribeSchema>;
 
 export default function SubscribeForm() {
-  const [state, formAction, isPending] = useActionState(
-    subscribe,
-    initialState
-  );
+  const router = useRouter();
+  const {
+    register,
+    handleSubmit,
+    setError,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<SubscribeFormData>({
+    resolver: zodResolver(subscribeSchema),
+    defaultValues: { email: "" },
+  });
 
-  useEffect(() => {
-    if (state.message === "success") {
-      toast.success("You have subscribed successfuly.");
+  const onSubmit = async (data: SubscribeFormData) => {
+    try {
+      await axios.post("/api/user/subscribe", {
+        ...data,
+      });
+      reset();
+      toast.success("You have subscribed successfully.");
+      router.refresh();
+    } catch (error) {
+      if (!axios.isAxiosError(error)) {
+        toast.error("Something went wrong. Please try again.");
+        return;
+      }
+
+      const result = error.response?.data;
+
+      if (result?.errors?.email?.[0]) {
+        setError("email", {
+          type: "server",
+          message: result.errors.email[0],
+        });
+        return;
+      }
+
+      toast.error(result?.message || "Subscribe failed. Please try again.");
     }
-  }, [state.message]);
+  };
 
   return (
     <div>
-      <div className="flex border-b-2 border-b-background/50 px-1 pt-5">
-        <Form action={formAction}>
-          <input
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <div className="flex border-b-2 border-b-background/50 px-1 pt-5">
+          <Input
+            {...register("email")}
+            name="email"
             type="text"
             placeholder="Enter Email Address"
-            name="email"
-            defaultValue={state.fields.email?.toString()}
-            className="bg-transparent outline-0 w-60"
+            className="w-60 bg-transparent outline-0 border-0 text-background!"
           />
-
-          <button type="submit" disabled={isPending}>
+          <button type="submit" disabled={isSubmitting} className="cursor-pointer">
             <FaPaperPlane />
           </button>
-        </Form>
-      </div>
+        </div>
+      </form>
 
-      {state.error?.email && (
-        <p className="text-amber-200 text-sm font-light">{state.error.email}</p>
+      {errors.email && (
+        <p className="text-amber-200 text-sm font-light">
+          {errors.email.message}
+        </p>
       )}
     </div>
   );

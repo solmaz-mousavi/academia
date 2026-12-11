@@ -1,6 +1,6 @@
 import { navbarData } from "@/data/navbar";
 import NavbarLink from "./navbarLink";
-import { getUserInfo } from "@/services/user.service";
+import { getUserInfo } from "@/services/user/user.service";
 
 export default async function Navbar({ className }: { className?: string }) {
   const user = await getUserInfo();

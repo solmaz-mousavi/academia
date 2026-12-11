@@ -22,7 +22,7 @@ export default function Logout() {
       });
   };
   return (
-    <div>
+    <div title="logout">
       <MdLogout
         className="text-2xl text-white/70 ml-2 xl:ml-0 cursor-pointer"
         title="logout"

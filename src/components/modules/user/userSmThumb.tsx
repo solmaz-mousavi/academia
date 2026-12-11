@@ -1,44 +1,30 @@
+import NoProfile from "@/components/modules/image/noProfile";
 import Image from "next/image";
-import Link from "next/link";
-import { FaUser } from "react-icons/fa";
 
-export default async function UserSmThumb({
+export default function UserSmThumb({
   image,
   username,
-  route,
-  className,
 }: {
   image?: string;
   username: string;
-  route: string;
-  className?: string;
 }) {
   return (
-    <Link
-      href={route}
-      className={`flex items-center gap-2.5 py-2 ${className}`}
-    >
-      <div
-        className={`relative flex-center rounded-full h-8 w-8 border overflow-hidden bg-white/20 border-white text-white/70`}
-      >
-        {image ? (
-          <Image
-            src={image}
-            alt={username}
-            fill={true}
-            sizes="32px"
-            className="object-cover"
-          />
-        ) : (
-          <FaUser className="w-7 h-7.5" />
-        )}
-      </div>
+    <div className="flex items-center gap-2.5 py-2">
+      {image ? (
+        <Image
+          src={image}
+          alt={username}
+          width={60}
+          height={60}
+          className="rounded-full w-8 h-8"
+        />
+      ) : (
+        <NoProfile />
+      )}
 
-      <p
-        className={`text-sm text-wrap font-light tracking-tight text-white/70 hover:text-white`}
-      >
+      <p className="text-foreground/70 text-sm text-wrap font-light tracking-tight">
         {username}
       </p>
-    </Link>
+    </div>
   );
 }

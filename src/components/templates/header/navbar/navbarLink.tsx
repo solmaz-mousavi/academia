@@ -1,5 +1,6 @@
-"use clinet"
+"use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 type NavbarLinkProps = {
   href: string;
@@ -14,10 +15,12 @@ export default function NavbarLink({
   children,
 	className = "",
 }: NavbarLinkProps) {
+    const pathname = usePathname();
+    const active = pathname === href || pathname.startsWith(`${href}/`);
   return (
     <Link
       href={href}
-      className={`navbar-link px-4 ${className}`}
+      className={`navbar-link relative px-4 h-8 my-auto ${active ? "active" : ""} ${className}`}
 			onClick={closeMenuHandler}
     >
       {children}

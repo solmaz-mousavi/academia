@@ -1,44 +1,18 @@
 import connectToDB from "@/utils/db";
 import { NextRequest } from "next/server";
-import ArticleModel from "@/models/article.model";
-import CategoryModel from "@/models/category.model";
-import UserModel from "@/models/user.model";
-import CommentModel from "@/models/comment.model";
+import ArticleModel from "@/models/article/article.model";
+import CategoryModel from "@/models/course/category.model";
+import UserModel from "@/models/user/user.model";
 import { validate } from "@/utils/validations";
-import { createArticleSchema } from "@/schemas/article.schema";
-
-export async function GET() {
-  try {
-    // connect to database -------------------------------------------------
-    await connectToDB();
-
-    // get all articles info -----------------------------------------------
-    const [articles, comments] = await Promise.all([
-      ArticleModel.find({}).lean(),
-
-      CommentModel.find({ documentName: "ARTICLE", replyTo: null })
-        .select("documentID")
-        .lean(),
-    ]);
-
-    // add comments count to data -----------------------------------------------
-    const data = articles.map((article) => ({
-      ...article,
-      commentsCount: comments.filter(
-        (comment) => comment.documentID.toString() === article._id.toString(),
-      ).length,
-    }));
-    // response -----------------------------------------------
-    return Response.json({ data }, { status: 200 });
-  } catch {
-    return Response.json({ message: "Internal server error" }, { status: 500 });
-  }
-}
+import {
+  CreateArticleInput,
+  createArticleSchema,
+} from "@/schemas/article/article.schema";
 
 export async function POST(req: NextRequest) {
   try {
     // get category info ---------------------------------------------------
-    const body = await req.json();
+    const body: CreateArticleInput = await req.json();
 
     // data validation -----------------------------------------------------
     const result = validate(createArticleSchema, body);
@@ -73,6 +47,7 @@ export async function POST(req: NextRequest) {
       image,
       description,
       score: 0,
+      reaction: { likeCount: 0, dislikeCount: 0 },
       categoryID,
       authorID,
     });

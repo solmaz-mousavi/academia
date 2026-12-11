@@ -32,12 +32,17 @@
   }
 
   .description {
-    @apply text-foreground/50 text-sm/snug text-wrap;
+    @apply text-foreground/60 text-sm text-wrap;
   }
 
   .navbar-link {
-    @apply text-sm md:text-base font-medium leading-12.5 text-white/80 hover:text-white cursor-pointer flex items-center gap-1;
+    @apply text-sm md:text-base font-medium leading-0 text-white/80 hover:text-white cursor-pointer flex items-center gap-1 transition-colors;
   }
+
+.active-navbar-link {
+  @apply font-bold rounded-md shadow-sm;
+  @apply bg-white/15 border border-white/80!;
+}
 
   .student-background {
     background-image:
@@ -75,7 +80,7 @@
 
     &::after {
       content: "";
-      @apply absolute inset-0 -z-1 bg-black/15 backdrop-blur-lg pointer-events-none;
+      @apply absolute inset-0 -z-1 bg-black/15 backdrop-blur-md pointer-events-none;
     }
   }
 }

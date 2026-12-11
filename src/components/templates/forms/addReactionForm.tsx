@@ -5,9 +5,10 @@ import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { toast } from "react-toastify";
 import { DocumentName } from "@/types";
-import { addReactionSchema } from "@/schemas/reaction.schema";
+import { addReactionSchema } from "@/schemas/activity/reaction.schema";
 import { LuThumbsDown, LuThumbsUp } from "react-icons/lu";
 import { useRouter } from "next/navigation";
+import { ReactionType } from "@/types/activity/reaction.type";
 
 type LikeFormData = z.infer<typeof addReactionSchema>;
 
@@ -19,14 +20,13 @@ export default function AddReactionForm({
   documentID,
   className,
 }: {
-  initialLike?: "LIKE" | "DISLIKE";
-  likeCount?:number;
-  dislikeCount?:number;
+  initialLike?: ReactionType;
+  likeCount?: number;
+  dislikeCount?: number;
   documentName: DocumentName | "COMMENT";
   documentID: string;
-  className?:string;
+  className?: string;
 }) {
-
   const router = useRouter();
   const {
     control,
@@ -37,7 +37,7 @@ export default function AddReactionForm({
   } = useForm<LikeFormData>({
     resolver: zodResolver(addReactionSchema),
     defaultValues: {
-    reaction: initialLike,
+      reaction: initialLike,
     },
   });
 
@@ -48,7 +48,7 @@ export default function AddReactionForm({
 
   const onSubmit = async () => {
     try {
-      await axios.post("/api/reaction", {
+      await axios.post("/api/activity/reaction", {
         documentName,
         documentID,
         reaction,
@@ -56,7 +56,6 @@ export default function AddReactionForm({
 
       toast.success("Your reaction saved successfully.");
       router.refresh();
-
     } catch (error) {
       if (!axios.isAxiosError(error)) {
         toast.error("Something went wrong. Please try again.");
@@ -78,44 +77,49 @@ export default function AddReactionForm({
   };
 
   return (
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className={`"flex items-center gap-2" ${className}`}
+    >
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        onClick={() =>
+          setValue("reaction", "LIKE", {
+            shouldValidate: true,
+            shouldDirty: true,
+          })
+        }
+        aria-label="like"
+        className="pe-1"
+      >
+        {reaction === "LIKE" ? (
+          <LuThumbsUp fill="currentColor" className="cursor-pointer" />
+        ) : (
+          <LuThumbsUp className="cursor-pointer" />
+        )}
+      </button>
+      {likeCount && <span>{likeCount}</span>}
 
-      <form onSubmit={handleSubmit(onSubmit)} className={`"flex items-center gap-2" ${className}`}>
-   
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            onClick={() =>
-              setValue("reaction", "LIKE", {
-                shouldValidate: true,
-                shouldDirty: true,
-              })
-            }
-            aria-label="like"
-            className="pe-1"
-          >
-            {reaction==="LIKE" ? <LuThumbsUp fill="currentColor" className="cursor-pointer" /> : <LuThumbsUp className="cursor-pointer" />}
-
-          </button>
-          {likeCount && <span>{likeCount}</span>}
-   
-             <button
-            type="submit"
-            disabled={isSubmitting}
-            onClick={() =>
-              setValue("reaction", "DISLIKE", {
-                shouldValidate: true,
-                shouldDirty: true,
-              })
-            }
-            aria-label="dislike"
-            className="ps-4 pe-1"
-          >
-            {reaction==="DISLIKE" ? <LuThumbsDown fill="currentColor" className="cursor-pointer" /> : <LuThumbsDown className="cursor-pointer" />}
-
-          </button>
-{dislikeCount && <span>{dislikeCount}</span>}
-
-      </form>
-  
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        onClick={() =>
+          setValue("reaction", "DISLIKE", {
+            shouldValidate: true,
+            shouldDirty: true,
+          })
+        }
+        aria-label="dislike"
+        className="ps-4 pe-1"
+      >
+        {reaction === "DISLIKE" ? (
+          <LuThumbsDown fill="currentColor" className="cursor-pointer" />
+        ) : (
+          <LuThumbsDown className="cursor-pointer" />
+        )}
+      </button>
+      {dislikeCount && <span>{dislikeCount}</span>}
+    </form>
   );
 }

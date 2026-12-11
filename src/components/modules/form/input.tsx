@@ -9,6 +9,7 @@ import { BsEye, BsEyeSlash } from "react-icons/bs";
   placeholder?: string;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   onBlur?: React.FocusEventHandler<HTMLInputElement>;
+  className?:string;
 };
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
@@ -21,6 +22,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       placeholder,
       onChange,
       onBlur,
+      className="",
     },
     ref,
   ) => {
@@ -36,7 +38,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           defaultValue={defaultValue}
           onChange={onChange}
           onBlur={onBlur}
-          className="w-full outline-0 border border-grayForeground rounded-sm py-2.5 px-5 bg-grayBackground/50 focus:border-primary text-sm text-foreground"
+          className={`w-full outline-0 border border-grayForeground rounded-sm py-2.5 px-5 bg-grayBackground/50 focus:border-primary text-sm text-foreground ${className}`}
         />
 
         {error && <p className="text-red-600 text-sm font-light">{error}</p>}

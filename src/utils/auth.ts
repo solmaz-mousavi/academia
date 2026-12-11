@@ -8,13 +8,16 @@ export const hashPassword = async (password: string) => {
 };
 
 // generate token
-export const generateToken = (data: { userId: string }) => {
-  const token = sign(data, process.env.JWT_SECRET!, {
+export const generateToken = (data: {
+  userId: string;
+  tokenVersion: number;
+}) => {
+  return sign(data, process.env.JWT_SECRET!, {
     algorithm: "HS256",
     expiresIn: "24h",
   });
-  return token;
 };
+
 
 // verify password
 export const verifyPassword = async (

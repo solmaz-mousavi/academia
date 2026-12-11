@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function Badge({
   title,
   color = "red",
@@ -15,7 +13,7 @@ export default function Badge({
   }
   return (
     <div
-      className={`absolute top-2 right-2 ${colorMap[color]} rounded-sm p-1.5 text-white text-xs z-10 ${className}`}
+      className={`absolute top-2 right-2 ${colorMap[color]} rounded-sm p-1.5 text-white text-xs z-5 ${className}`}
     >
       <span>{title}</span>
     </div>

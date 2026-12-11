@@ -4,6 +4,10 @@ export const objectIdSchema = z
   .string()
   .regex(/^[0-9a-fA-F]{24}$/, "Invalid ID");
 
+export const arrayOfObjectIdSchema = z.array(
+  z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid ID"),
+);
+
 export const optionalObjectIdSchema = objectIdSchema.optional();
 
 export const passwordSchema = z
@@ -82,6 +86,15 @@ export const urlSchema = z.string().trim().pipe(z.url("Invalid URL"));
 
 export const dateSchema = z.coerce.date();
 
+export const imageSchema = z
+  .object({
+    secure_url: z.string().url(),
+    public_id: z.string().min(1),
+    resource_type: z.literal("image"),
+  })
+  .nullable()
+  .optional();
+
 // Enum helper
 export const enumSchema = <T extends [string, ...string[]]>(values: T) =>
   z.enum(values);
@@ -93,18 +106,8 @@ export const roleSchema = enumSchema([
   "SUPPORT",
 ]);
 
-export const commentDocumentSchema = enumSchema([
-  "ARTICLE",
-  "COURSE",
-]);
+export const commentDocumentSchema = enumSchema(["ARTICLE", "COURSE"]);
 
-export const likeDocumentSchema = enumSchema([
-  "ARTICLE",
-  "COURSE",
-  "COMMENT"
-]);
+export const likeDocumentSchema = enumSchema(["ARTICLE", "COURSE", "COMMENT"]);
 
-export const likeDislikeSchema = enumSchema([
-  "LIKE",
-  "DISLIKE",
-]).optional();
+export const likeDislikeSchema = enumSchema(["LIKE", "DISLIKE"]).optional();

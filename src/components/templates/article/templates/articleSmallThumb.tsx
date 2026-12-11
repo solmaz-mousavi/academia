@@ -1,6 +1,6 @@
 import Info from "@/components/modules/info/Info";
-import NoPhoto from "@/components/modules/image/noPhoto";
 import Image from "next/image";
+import NoImage from "@/components/modules/image/noImage";
 
 export default function ArticleSmallThumb({
   image,
@@ -17,7 +17,7 @@ export default function ArticleSmallThumb({
         {image ? (
           <Image src={image} alt={title} fill={true} className="object-cover" sizes="60px"/>
         ) : (
-          <NoPhoto className="size-7"/>
+          <NoImage className="size-7"/>
         )}
       </div>
 

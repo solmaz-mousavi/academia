@@ -1,0 +1,14 @@
+export { default as CommentModel } from '@/models/activity/comment.model';
+export { default as RateModel } from '@/models/activity/rate.model';
+export { default as ReactionModel } from '@/models/activity/reaction.model';
+export { default as ArticleModel } from '@/models/article/article.model';
+export { default as CategoryModel } from '@/models/course/category.model';
+export { default as CourseModel } from '@/models/course/course.model';
+export { default as CourseProgressModel } from '@/models/course/courseProgress.model';
+export { default as LessonModel } from '@/models/course/lesson.model';
+export { default as TopicModel } from '@/models/course/topic.model';
+export { default as ContactModel } from '@/models/user/contact.model';
+export { default as MessageModel } from '@/models/user/message.model';
+export { default as SubscribeModel } from '@/models/user/subscribe.model';
+export { default as TicketModel } from '@/models/user/ticket.model';
+export { default as UserModel } from '@/models/user/user.model';

@@ -1,18 +1,12 @@
 import Info from "@/components/modules/info/Info";
-import mongoose from "mongoose";
+import { TopicBasicType } from "@/types/course/course.type";
 
 export default function CourseLectures({
   topics,
+  className,
 }: {
-  topics: {
-    _id: mongoose.Types.ObjectId;
-    title: string;
-    lessons: {
-      _id: mongoose.Types.ObjectId;
-      title: string;
-      duration: number;
-    }[];
-  }[];
+  topics: TopicBasicType[];
+  className?:string;
 }) {
   let duration = 0;
   let lectures = 0;
@@ -26,11 +20,15 @@ export default function CourseLectures({
   const min = Math.floor((duration - hour * 60 * 60) / 60);
 
   return (
-    <div className="flex items-center flex-wrap gap-2">
-      <p className="text-foreground/60 text-sm/snug">{lectures || "no"} lectures</p>
+    <div className={`flex items-center flex-wrap gap-x-2 ${className}`}>
+      <p className="text-foreground/60 text-sm/snug">
+        {lectures || "no"} lectures
+      </p>
 
-      {lectures && (
+      {lectures ? (
         <Info infoType="duration" value={`${hour} hours and ${min} minutes`} />
+      ) : (
+        <></>
       )}
     </div>
   );

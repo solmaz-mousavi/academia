@@ -1,7 +1,7 @@
 import {
   FilterHandlerType,
   ParamName,
-} from "@/types/course.type";
+} from "@/types/course/course.type";
 
 export default function CheckboxFilter({
   filterHandler,

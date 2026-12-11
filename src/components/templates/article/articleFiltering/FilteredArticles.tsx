@@ -1,16 +1,16 @@
-import NoData from "@/components/modules/noData/noData";
 import Pagination from "@/components/modules/pagination/pagination";
 import { articleFiltering } from "@/filtering/articleFiltering";
-import { ArticleDataType } from "@/types/article.type";
+import { ArticlesType } from "@/types/article.type";
 import { SearchParams } from "next/dist/server/request/search-params";
 import ArticleThumb from "../templates/articleThumb";
 import ArticleList from "../templates/articleList";
+import NoData from "@/components/modules/noData/noData";
 
 export default function FilteredArticles({
   allData,
   searchParams,
 }: {
-  allData: ArticleDataType[];
+  allData: ArticlesType[];
   searchParams: SearchParams;
 }) {
   const filteredArticles = articleFiltering(allData, searchParams);

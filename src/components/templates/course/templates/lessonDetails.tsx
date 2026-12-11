@@ -1,10 +1,10 @@
 import CourseDropDown from "./courseDropDown";
-import { CourseTopicType } from "@/types/course.type";
+import { TopicType } from "@/types/course/course.type";
 
 export default function LessonDetails({
   topics,
 }: {
-  topics: CourseTopicType[];
+  topics: TopicType[];
 }) {
   const orderedTopics = topics.sort((a, b) => a.order - b.order);
   return (

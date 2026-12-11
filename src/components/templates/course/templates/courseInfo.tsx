@@ -2,13 +2,14 @@ import Badge from "@/components/modules/badge/badge";
 import SmTitle from "@/components/modules/titles/smTitle";
 import CourseLectures from "../modules/courseLectures";
 import Price from "../modules/price";
-import { DetailedCourseDataType } from "@/types/course.type";
-import ThumbImage from "../../../modules/image/thumbImage";
+import { CourseType } from "@/types/course/course.type";
 import Info from "@/components/modules/info/Info";
 import Score from "@/components/modules/score/Score";
 import Link from "next/link";
-import TeacherSmThumb from "../../teacher/teacherSmThumb";
+import UserSmThumb from "../../../modules/user/userSmThumb";
 import AddReactionForm from "../../forms/addReactionForm";
+import { ReactionType } from "@/types/activity/reaction.type";
+import ImageWrapper from "@/components/modules/image/ImageWrapper";
 
 export default async function CourseInfo({
   course,
@@ -16,9 +17,9 @@ export default async function CourseInfo({
   initialLike,
   className,
 }: {
-  course: DetailedCourseDataType;
+  course: CourseType;
   purchased?: boolean;
-  initialLike?: "LIKE" | "DISLIKE";
+  initialLike?: ReactionType;
   className?: string;
 }) {
   const {
@@ -34,32 +35,33 @@ export default async function CourseInfo({
     teacherID,
     topics,
     comments = [],
+    studentsCount = 0,
   } = course;
 
   return (
     <div className="container">
       <div className="flex gap-5 flex-col items-center md:flex-row md:items-start">
         <div className="relative w-full md:w-3/5 lg:w-1/2">
-          <ThumbImage image={image} sizes="500px" className="h-60 rounded-sm" />
-          <div className="absolute inset-0 bg-linear-to-b from-transparent via-black/20 to-black/40" />
-          <div className="absolute left-2 bottom-2 flex items-center gap-4 flex-wrap pt-2">
-            <AddReactionForm
-              initialLike={initialLike}
-              documentID={_id.toString()}
-              documentName="COURSE"
-              likeCount={reaction?.likeCount || 0}
-              dislikeCount={reaction?.dislikeCount || 0}
-              className="text-white text-base"
-            />
-            <Link href="#addComment">
-              <Info
-                infoType="comment"
-                value={comments?.length}
-                className="*:text-white"
+          <ImageWrapper image={image} sizes="500px" className="h-60 rounded-sm">
+            <div className="absolute left-2 bottom-2 flex items-center gap-4 flex-wrap pt-2">
+              <AddReactionForm
+                initialLike={initialLike}
+                documentID={_id.toString()}
+                documentName="COURSE"
+                likeCount={reaction?.likeCount || 0}
+                dislikeCount={reaction?.dislikeCount || 0}
+                className="text-white text-base"
               />
-            </Link>
-            <Score score={score} />
-          </div>
+              <Link href="#addComment">
+                <Info
+                  infoType="comment"
+                  value={comments?.length}
+                  className="*:text-white"
+                />
+              </Link>
+              <Score score={score} />
+            </div>
+          </ImageWrapper>
         </div>
 
         <div className="w-full md:w-2/5 lg:w-1/2">
@@ -71,9 +73,9 @@ export default async function CourseInfo({
             <SmTitle title={title} />
             <p className="description">{categoryID.title}</p>
             <Link href={`/courses/team/${teacherID._id}`}>
-              <TeacherSmThumb {...teacherID} />
+              <UserSmThumb {...teacherID} />
             </Link>
-
+            <Info value={`${studentsCount} students`} infoType="user" />
             <CourseLectures topics={topics} />
             <Price
               purchased={purchased}

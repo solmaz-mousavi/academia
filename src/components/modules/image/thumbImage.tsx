@@ -1,4 +1,4 @@
-import NoCourseImage from "@/components/modules/image/noCourseImage";
+import NoImage from "@/components/modules/image/noImage";
 import Image from "next/image";
 
 export default function ThumbImage({
@@ -25,7 +25,7 @@ export default function ThumbImage({
           className={`object-cover ${position === "top" ? "object-top" : ""}`}
         />
       ) : (
-        <NoCourseImage />
+        <NoImage />
       )}
     </div>
   );

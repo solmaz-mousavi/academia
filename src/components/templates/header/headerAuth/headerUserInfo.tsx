@@ -1,4 +1,4 @@
-import UserSmThumb from "@/components/modules/user/userSmThumb";
+import HeaderUserSmThumb from "@/components/modules/user/headerUserSmThumb";
 import Logout from "./logout";
 
 export default function HeaderUserInfo({
@@ -10,7 +10,7 @@ export default function HeaderUserInfo({
 }) {
   return (
     <div className="flex items-center gap-2">
-      <UserSmThumb username={username} image={image} route="/userpanel" />
+      <HeaderUserSmThumb username={username} image={image} route="/userpanel" />
       <Logout />
     </div>
   );

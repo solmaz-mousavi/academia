@@ -1,4 +1,4 @@
-import { NavbarDataType } from "@/types/navbar.type";
+import { NavbarType } from "@/types/shared/navbar.type";
 import {
   LuHouse,
   LuGraduationCap,
@@ -8,7 +8,7 @@ import {
   LuUsersRound,
 } from "react-icons/lu";
 
-export const navbarData: NavbarDataType[] = [
+export const navbarData: NavbarType[] = [
   { _id: "695e75ec89092c6d0a89", title: "Home", icon: LuHouse, route: "/" },
   {
     _id: "695e760189092c6d0a89",

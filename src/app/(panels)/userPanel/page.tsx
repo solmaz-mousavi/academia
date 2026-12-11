@@ -1,9 +1,5 @@
-import React from 'react'
+import { redirect } from "next/navigation";
 
-function UserPanel() {
-	return (
-		<div>UserPanel</div>
-	)
+export default function UserPanelPage() {
+  redirect("/userpanel/dashboard");
 }
-
-export default UserPanel

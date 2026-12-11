@@ -1,19 +1,17 @@
-import { courseFiltering } from "@/filtering/courseFiltering";
-import NoData from "@/components/modules/noData/noData";
+import { courseFiltering, SearchParams } from "@/filtering/courseFiltering";
 import Pagination from "@/components/modules/pagination/pagination";
-import { SearchParams } from "next/dist/server/request/search-params";
-import { CourseDataType } from "@/types/course.type";
+import { CoursesType } from "@/types/course/course.type";
 import CourseThumb from "../templates/courseThumb";
 import CourseList from "../templates/courseList";
+import NoData from "@/components/modules/noData/noData";
 
 export default function FilteredCourses({
   allData,
   searchParams,
 }: {
-  allData: CourseDataType[];
+  allData: CoursesType[];
   searchParams: SearchParams;
 }) {
-
   const filteredCourses = courseFiltering(allData, searchParams);
 
   const view = searchParams.view;
@@ -23,10 +21,10 @@ export default function FilteredCourses({
         <div className="flex justify-center md:justify-between gap-5 flex-wrap">
           {filteredCourses?.data.length ? (
             filteredCourses.data.map((item) =>
-              view === "grid" ? (
-                <CourseThumb key={item._id.toString()} {...item} />
-              ) : (
+              view === "list" ? (
                 <CourseList key={item._id.toString()} {...item} />
+              ) : (
+                <CourseThumb key={item._id.toString()} {...item} />
               ),
             )
           ) : (

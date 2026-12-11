@@ -3,7 +3,7 @@ import {
   FilterHandlerType,
   ParamName,
   ResetFilterHandlerType,
-} from "../../../types/course.type";
+} from "../../../types/course/course.type";
 import { CiFilter } from "react-icons/ci";
 
 export default function RangeFilter({

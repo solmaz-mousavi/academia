@@ -1,9 +1,9 @@
 import Score from "@/components/modules/score/Score";
-import { TeachingCourseDataType } from "@/types/teacher.type";
 import Badge from "@/components/modules/badge/badge";
 import ThumbImage from "@/components/modules/image/thumbImage";
 import Price from "../modules/price";
 import LinkToDetails from "@/components/modules/links/linkToDetails";
+import { CoursesType } from "@/types/course/course.type";
 
 export default async function CourseSmThumb({
   _id,
@@ -13,7 +13,7 @@ export default async function CourseSmThumb({
   score = 0,
   discountPercent,
   categoryID,
-}: TeachingCourseDataType) {
+}: CoursesType) {
   return (
     <div className="relative rounded-sm bg-pureBackground shadow w-60 max-w-60 h-75 min-w-40">
       {discountPercent > 0 && <Badge title={`${discountPercent}%`} />}

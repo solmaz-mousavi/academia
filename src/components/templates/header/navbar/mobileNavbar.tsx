@@ -1,7 +1,7 @@
 import { navbarData } from "@/data/navbar";
 import { LuSettings } from "react-icons/lu";
 import NavbarLink from "./navbarLink";
-import { getUserInfo } from "@/services/user.service";
+import { getUserInfo } from "@/services/user/user.service";
 
 export default async function MobileNavbar({
   className,

@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import Button from "@/components/modules/form/button";
 import axios from "axios";
-import { contactSchema } from "@/schemas/contact.schema";
+import { contactSchema } from "@/schemas/user/contact.schema";
 import Textarea from "@/components/modules/form/textarea";
 
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -32,7 +32,7 @@ export default function ContactForm() {
 
   const onSubmit = async (data: ContactFormData) => {
     try {
-      await axios.post("/api/contact", data, {
+      await axios.post("/api/user/contact", data, {
         withCredentials: true,
       });
       router.push("/");
@@ -67,9 +67,26 @@ export default function ContactForm() {
   return (
     <div className="w-full mx-auto p-10 px-10 bg-pureBackground rounded-sm shadow">
       <form onSubmit={handleSubmit(onSubmit)}>
+        <Input
+          {...register("name")}
+          name="name"
+          error={errors.name?.message}
+          placeholder="Name"
+        />
+        <Input
+          {...register("email")}
+          name="email"
+          error={errors.email?.message}
+          placeholder="Email"
+        />
+        <Input
+          {...register("phone")}
+          name="phone"
+          error={errors.phone?.message}
+          placeholder="Phone"
+        />
         <Textarea
           {...register("message")}
-          name="message"
           error={errors.message?.message}
           placeholder="Message"
         />

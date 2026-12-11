@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { CategoryDataType } from "@/types/category.type";
-import NoCourseImage from "@/components/modules/image/noCourseImage";
+import NoImage from "@/components/modules/image/noImage";
 import SmTitle from "@/components/modules/titles/smTitle";
+import { CategoriesType } from "@/types/course/category.type";
 
 export default function CategoryThumb({
   category,
 }: {
-  category: CategoryDataType;
+  category: CategoriesType;
 }) {
   const { title, image, coursesCount } = category;
 
@@ -21,7 +21,7 @@ export default function CategoryThumb({
           className="w-15 h-15"
         />
       ) : (
-        <NoCourseImage />
+        <NoImage />
       )}
       <SmTitle title={title} />
       <p className="description text-base font-semibold">

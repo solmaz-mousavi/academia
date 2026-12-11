@@ -1,11 +1,11 @@
 import SectionTitle from "@/components/modules/titles/sectionTitle";
 import ArticleSmThumb from "../article/templates/articleSmThumb";
-import { getLimitedArticles } from "@/services/article.service";
+import { getLimitedArticles } from "@/services/article/article.service";
 
 
 export default async function Article() {
   const articles = await getLimitedArticles(3);
-console.log(articles)
+
   return (
     <section className="py-20 bg-background">
       <div className="container">

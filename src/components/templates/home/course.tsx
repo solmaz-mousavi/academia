@@ -1,10 +1,10 @@
 import SectionTitle from "@/components/modules/titles/sectionTitle";
-import { getDiscountCourses } from "@/services/course.service";
+import { getDiscountCourses } from "@/services";
 import CourseSmThumb from "../course/templates/courseSmThumb";
-import { TeachingCourseDataType } from "@/types";
+import NoData from "@/components/modules/noData/noData";
 
 export default async function Course() {
-  const courses: TeachingCourseDataType[] = await getDiscountCourses();
+  const courses = await getDiscountCourses();
 
   return (
     <section className="py-20 bg-background">
@@ -15,9 +15,13 @@ export default async function Course() {
         />
 
         <div className="flex flex-wrap justify-center gap-4" data-aos="fade-up">
-          {courses.map((item) => (
-            <CourseSmThumb {...item} key={item._id.toString()} />
-          ))}
+          {courses.length > 0 ? (
+            courses.map((item) => (
+              <CourseSmThumb {...item} key={item._id.toString()} />
+            ))
+          ) : (
+            <NoData />
+          )}
         </div>
       </div>
     </section>
