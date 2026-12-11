@@ -1,14 +1,14 @@
-import Score from "@/components/modules/score/Score";
-import LinkToDetails from "@/components/modules/links/linkToDetails";
-import SmTitle from "@/components/modules/titles/smTitle";
-import TeacherSmThumb from "../../../modules/user/userSmThumb";
+import { Score } from "@/components/modules/score";
+import { LinkToDetails } from "@/components/modules/links";
+import { SmTitle } from "@/components/modules/titles";
 import CourseLectures from "../modules/courseLectures";
-import { getUserInfo } from "@/services/user/user.service";
-import Info from "@/components/modules/info/Info";
-import ImageWrapper from "@/components/modules/image/ImageWrapper";
-import { CourseProgress } from "@/services/course.service";
+import { getUserInfo } from "@/services";
+import { Info } from "@/components/modules/info";
+import { ImageWrapper } from "@/components/modules/image";
 import Progress from "../modules/progress";
 import { redirect } from "next/navigation";
+import { CourseProgress } from "@/types";
+import { UserSmThumb } from "@/components/modules/user";
 
 export default async function CourseProgressThumb({
   _id,
@@ -35,7 +35,6 @@ export default async function CourseProgressThumb({
   }
   return (
     <div className="relative rounded-sm bg-pureBackground shadow w-75 max-w-75 h-110 min-w-40">
-
       <ImageWrapper image={image} className="h-30 rounded-t-sm">
         <div className="px-3 flex items-center gap-4 absolute top-24 z-20">
           <Info
@@ -60,13 +59,13 @@ export default async function CourseProgressThumb({
         <SmTitle title={title} />
         <p className="description">{categoryID.title}</p>
         <Score score={score} />
-        <TeacherSmThumb {...teacherID} />
+        <UserSmThumb {...teacherID} />
         <Info
           value={`${studentsCount} students`}
           infoType="user"
           className="mb-2"
         />
-        <CourseLectures topics={topics} className="flex-col items-start"/>
+        <CourseLectures topics={topics} className="flex-col items-start" />
       </div>
 
       <Progress

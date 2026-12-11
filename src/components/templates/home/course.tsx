@@ -1,5 +1,5 @@
 import SectionTitle from "@/components/modules/titles/sectionTitle";
-import { getDiscountCourses } from "@/services";
+import { getDiscountCourses } from "@/services/course/course.service";
 import CourseSmThumb from "../course/templates/courseSmThumb";
 import NoData from "@/components/modules/noData/noData";
 

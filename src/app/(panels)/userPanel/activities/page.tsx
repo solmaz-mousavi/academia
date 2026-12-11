@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import ReactionThumb from "@/components/templates/userpanel/reaction/ReactionThumb";
 import RateThumb from "@/components/templates/userpanel/reaction/RateThumb";
 
-export default async function page() {
+export default async function Activities() {
   const user = await getUserInfo();
   if (!user) {
     redirect("/403");

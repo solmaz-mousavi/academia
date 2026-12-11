@@ -1,16 +1,17 @@
 "use client";
-import Input from "@/components/modules/form/input";
-import Textarea from "@/components/modules/form/textarea";
-import UploadField from "@/components/modules/upload/UploadField";
-import Button from "@/components/modules/form/button";
-import { UploadValue } from "@/types/shared/upload.type";
+import { Input, Textarea, Button } from "@/components/modules/form";
+import { UploadField } from "@/components/modules/upload";
+import { UploadValue } from "@/types";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import { useState } from "react";
-import { UpdateProfileInput, updateProfileSchema } from "@/schemas/user/updateProfile.schema";
+import {
+  UpdateProfileInput,
+  updateProfileSchema,
+} from "@/schemas/user/updateProfile.schema";
 
 type Props = {
   defaultValue: {
@@ -149,17 +150,16 @@ export default function UpdateProfileForm({ defaultValue, userID }: Props) {
             error={errors.education?.message}
             placeholder="Education"
           />
-        <div className="w-full flex justify-end">
-          <Button
-            type="submit"
-            disable={isSubmitting}
-            className="w-fit! px-6 mx-5"
-          >
-            Update Profile
-          </Button>
+          <div className="w-full flex justify-end">
+            <Button
+              type="submit"
+              disable={isSubmitting}
+              className="w-fit! px-6 mx-5"
+            >
+              Update Profile
+            </Button>
+          </div>
         </div>
-        </div>
-
       </form>
     </div>
   );

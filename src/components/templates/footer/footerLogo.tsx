@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Social from "../../../modules/social/social";
+import { Social } from "@/components/modules/social";
 
 export default function FooterLogo() {
   return (

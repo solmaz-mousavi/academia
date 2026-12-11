@@ -1,9 +1,9 @@
-import Score from "@/components/modules/score/Score";
-import Badge from "@/components/modules/badge/badge";
-import ThumbImage from "@/components/modules/image/thumbImage";
+import { Score } from "@/components/modules/score";
+import { Badge } from "@/components/modules/badge";
+import { ThumbImage } from "@/components/modules/image";
 import Price from "../modules/price";
-import LinkToDetails from "@/components/modules/links/linkToDetails";
-import { CoursesType } from "@/types/course/course.type";
+import { LinkToDetails } from "@/components/modules/links";
+import { CoursesType } from "@/types";
 
 export default async function CourseSmThumb({
   _id,
@@ -16,7 +16,7 @@ export default async function CourseSmThumb({
 }: CoursesType) {
   return (
     <div className="relative rounded-sm bg-pureBackground shadow w-60 max-w-60 h-75 min-w-40">
-      {discountPercent > 0 && <Badge title={`${discountPercent}%`} />}
+      {discountPercent > 0 && <Badge>{`${discountPercent}%`}</Badge>}
 
       <ThumbImage image={image} sizes="300px" className="h-20 rounded-t-sm" />
 

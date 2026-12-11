@@ -1,5 +1,5 @@
-import NoImage from "@/components/modules/image/noImage";
 import Image from "next/image";
+import NoImage from "./noImage";
 
 export default function ImageWrapper({
   image,

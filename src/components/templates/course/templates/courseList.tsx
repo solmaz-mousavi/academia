@@ -1,14 +1,14 @@
-import Score from "@/components/modules/score/Score";
-import LinkToDetails from "@/components/modules/links/linkToDetails";
-import SmTitle from "@/components/modules/titles/smTitle";
-import { CoursesType } from "@/types/course/course.type";
-import Badge from "@/components/modules/badge/badge";
-import TeacherSmThumb from "../../../modules/user/userSmThumb";
+import { Score } from "@/components/modules/score";
+import { LinkToDetails } from "@/components/modules/links";
+import { SmTitle } from "@/components/modules/titles";
+import { CoursesType } from "@/types";
+import { Badge } from "@/components/modules/badge";
 import CourseLectures from "../modules/courseLectures";
 import Price from "../modules/price";
-import { getUserInfo } from "@/services/user/user.service";
-import Info from "@/components/modules/info/Info";
-import ImageWrapper from "@/components/modules/image/ImageWrapper";
+import { getUserInfo } from "@/services";
+import { Info } from "@/components/modules/info";
+import { ImageWrapper } from "@/components/modules/image";
+import { UserSmThumb } from "@/components/modules/user";
 
 export default async function CourseList({
   _id,
@@ -31,7 +31,7 @@ export default async function CourseList({
 
   return (
     <div className="relative rounded-sm bg-pureBackground shadow w-full xl:w-[calc(50%-20px)] h-40 flex">
-      {discountPercent > 0 && <Badge title={`${discountPercent}%`} />}
+      {discountPercent > 0 && <Badge>{`${discountPercent}%`}</Badge>}
 
       <ImageWrapper image={image} className="h-40 w-60 rounded-l-sm">
         <div className="flex items-center gap-4 absolute left-2 bottom-2 z-20">
@@ -65,7 +65,7 @@ export default async function CourseList({
           />
         </div>
         <Score score={score} />
-        <TeacherSmThumb {...teacherID} />
+        <UserSmThumb {...teacherID} />
         <CourseLectures topics={topics} />
       </div>
 

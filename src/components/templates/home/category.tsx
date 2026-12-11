@@ -1,7 +1,7 @@
 import Link from "next/link";
 import CategoryThumb from "../category/categoryThumb";
 import SectionTitle from "@/components/modules/titles/sectionTitle";
-import { getCategories } from "@/services";
+import { getCategories } from "@/services/course/category.service";
 import NoData from "@/components/modules/noData/noData";
 
 export default async function Category() {

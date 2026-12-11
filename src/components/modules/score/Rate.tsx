@@ -1,9 +1,9 @@
-import RateForm from "@/components/templates/forms/rateForm";
-import RateModel from "@/models/activity/rate.model";
+import { RateForm } from "@/components/templates/forms";
+import { RateModel } from "@/models";
 import { getUserInfo } from "@/services/user/user.service";
-import SmTitle from "../titles/smTitle";
+import { DocumentName } from "@/types";
+import { SmTitle } from "../titles";
 import Link from "next/link";
-import { DocumentName } from "@/types/comment.type";
 
 export default async function Rate({
   documentID,

@@ -7,7 +7,7 @@ import TeacherCourses from "@/components/templates/teacher/teacherCourses";
 import SmTitle from "@/components/modules/titles/smTitle";
 import { getTeachingCourses, getTeacherInfo } from "@/services";
 
-export default async function TeacherDetail({ params }: { params: Params }) {
+export default async function TeacherDetails({ params }: { params: Params }) {
   const teacherID = (await params).teacherID?.toString();
   if (!teacherID || !isValidObjectId(teacherID)) {
     return <InvalidData />;

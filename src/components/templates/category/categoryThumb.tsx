@@ -1,7 +1,7 @@
 import Image from "next/image";
-import NoImage from "@/components/modules/image/noImage";
-import SmTitle from "@/components/modules/titles/smTitle";
-import { CategoriesType } from "@/types/course/category.type";
+import { NoImage } from "@/components/modules/image";
+import { SmTitle } from "@/components/modules/titles";
+import { CategoriesType } from "@/types";
 
 export default function CategoryThumb({
   category,

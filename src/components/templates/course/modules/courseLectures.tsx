@@ -1,12 +1,12 @@
-import Info from "@/components/modules/info/Info";
-import { TopicBasicType } from "@/types/course/course.type";
+import { Info } from "@/components/modules/info";
+import { TopicBasicType } from "@/types";
 
 export default function CourseLectures({
   topics,
   className,
 }: {
   topics: TopicBasicType[];
-  className?:string;
+  className?: string;
 }) {
   let duration = 0;
   let lectures = 0;

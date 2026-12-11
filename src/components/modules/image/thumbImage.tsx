@@ -1,4 +1,4 @@
-import NoImage from "@/components/modules/image/noImage";
+import NoImage from "./noImage";
 import Image from "next/image";
 
 export default function ThumbImage({

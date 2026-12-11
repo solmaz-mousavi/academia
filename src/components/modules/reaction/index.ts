@@ -1,0 +1,1 @@
+export {default as Reaction} from "@/components/modules/reaction/Reaction";

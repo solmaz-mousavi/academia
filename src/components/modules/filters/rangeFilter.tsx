@@ -1,9 +1,6 @@
+"use client";
 import { useRef, useState } from "react";
-import {
-  FilterHandlerType,
-  ParamName,
-  ResetFilterHandlerType,
-} from "../../../types/course/course.type";
+import { FilterHandlerType, ParamName, ResetFilterHandlerType } from "@/types";
 import { CiFilter } from "react-icons/ci";
 
 export default function RangeFilter({
@@ -31,7 +28,10 @@ export default function RangeFilter({
 
   return (
     <div className="flex gap-2 items-center">
-      <label htmlFor="perPage" className="text-foreground/70 text-sm w-20 text-right">
+      <label
+        htmlFor="perPage"
+        className="text-foreground/70 text-sm w-20 text-right"
+      >
         {label}:
       </label>
       <input
@@ -42,12 +42,10 @@ export default function RangeFilter({
         min={0}
         max={maxRange}
         defaultValue={defaultValue}
-        onClick={(event) =>
-          {
-            filterHandler(paramName, event.currentTarget.value.toString());
-            setValue(Number(event.currentTarget.value));
-          }
-        }
+        onClick={(event) => {
+          filterHandler(paramName, event.currentTarget.value.toString());
+          setValue(Number(event.currentTarget.value));
+        }}
         className="accent-primary w-30"
       />
       <span className="description">{value}</span>

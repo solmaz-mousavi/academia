@@ -1,5 +1,5 @@
 "use client";
-import Input from "@/components/modules/form/input";
+import {Input, Button} from "@/components/modules/form";
 import { signinSchema } from "@/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -7,7 +7,6 @@ import { z } from "zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import Button from "@/components/modules/form/button";
 import axios from "axios";
 
 type SigninFormData = z.infer<typeof signinSchema>;

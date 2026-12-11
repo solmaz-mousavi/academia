@@ -6,7 +6,7 @@ import { SearchParams } from "next/dist/server/request/search-params";
 import { getArticles, getCategories } from "@/services";
 import NoData from "@/components/modules/noData/noData";
 
-export default async function Journal({
+export default async function Articles({
   searchParams,
 }: {
   searchParams: SearchParams;

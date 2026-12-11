@@ -1,48 +1,19 @@
 @layer components {
-  .filter {
-    @apply flex items-center gap-2;
-
-    .range {
-      @apply accent-primary w-30;
+  .carousel {
+    --swiper-navigation-color: var(--pureBackgroundColor);
+    --swiper-pagination-color: var(--pureBackgroundColor);
+    --swiper-navigation-size: 40px;
+    .swiper-button-prev,
+    .swiper-button-next {
+      background: transparent;
     }
-
-    .input {
-      @apply w-30 h-7 text-grayForeground border rounded-sm border-gray outline-0;
+    .swiper-pagination-bullet {
+      @apply w-6! rounded-sm!;
+    }
+    .parallax-bg {
+      @apply absolute inset-0 w-[130%] bg-cover;
     }
   }
-
-  .input {
-    @apply w-full outline-0 border border-primary rounded-sm py-2.5 px-5 bg-grayForeground/90 transition focus:border-grayForeground text-sm text-foreground;
-  }
-
-  .label {
-    @apply text-grayForeground text-sm;
-  }
-
-  .checkbox {
-    @apply w-5 h-5 rounded-sm shadow accent-primary;
-  }
-
-  .error-text {
-    @apply text-error text-sm font-light;
-  }
-
-  .icon {
-    @apply size-6 font-bold cursor-pointer text-primary;
-  }
-
-  .description {
-    @apply text-foreground/60 text-sm text-wrap;
-  }
-
-  .navbar-link {
-    @apply text-sm md:text-base font-medium leading-0 text-white/80 hover:text-white cursor-pointer flex items-center gap-1 transition-colors;
-  }
-
-.active-navbar-link {
-  @apply font-bold rounded-md shadow-sm;
-  @apply bg-white/15 border border-white/80!;
-}
 
   .student-background {
     background-image:

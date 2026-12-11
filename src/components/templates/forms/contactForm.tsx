@@ -1,14 +1,12 @@
 "use client";
-import Input from "@/components/modules/form/input";
+import { Input, Button, Textarea } from "@/components/modules/form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import Button from "@/components/modules/form/button";
 import axios from "axios";
-import { contactSchema } from "@/schemas/user/contact.schema";
-import Textarea from "@/components/modules/form/textarea";
+import { contactSchema } from "@/schemas";
 
 type ContactFormData = z.infer<typeof contactSchema>;
 

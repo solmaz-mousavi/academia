@@ -2,7 +2,7 @@ import EditProfileForm from "@/components/templates/forms/updateProfileForm";
 import { getUserInfo } from "@/services/user/user.service";
 import { redirect } from "next/navigation";
 
-export default async function page() {
+export default async function Profile() {
   const user = await getUserInfo();
   if (!user) {
     redirect("/403");

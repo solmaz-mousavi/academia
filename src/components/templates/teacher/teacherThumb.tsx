@@ -1,14 +1,10 @@
 import Image from "next/image";
-import NoProfile from "@/components/modules/image/noProfile";
-import SmTitle from "@/components/modules/titles/smTitle";
-import LinkToDetails from "@/components/modules/links/linkToDetails";
-import { TeachersType } from "@/types/user/user.type";
+import { NoProfile } from "@/components/modules/image";
+import { SmTitle } from "@/components/modules/titles";
+import { LinkToDetails } from "@/components/modules/links";
+import { TeachersType } from "@/types";
 
-export default function TeacherThumb({
-  teacher,
-}: {
-  teacher: TeachersType;
-}) {
+export default function TeacherThumb({ teacher }: { teacher: TeachersType }) {
   const { _id, username, image, education, teachingCoursesCount } = teacher;
 
   return (
@@ -28,7 +24,9 @@ export default function TeacherThumb({
       </div>
       <SmTitle title={username} />
       {education && <p className="description mb-2">{education}</p>}
-      <p className="description text-base">{teachingCoursesCount || "no "} courses</p>
+      <p className="description text-base">
+        {teachingCoursesCount || "no "} courses
+      </p>
       <div className="absolute bottom-4 right-4">
         <LinkToDetails
           route={`/team/${_id}`}

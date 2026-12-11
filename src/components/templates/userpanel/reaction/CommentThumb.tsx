@@ -1,9 +1,8 @@
 "use client";
-import Info from "@/components/modules/info/Info";
-import SmTitle from "@/components/modules/titles/smTitle";
-import { ConfirmDelete } from "@/components/modules/toast/ConfirmDelete";
-import { DocumentName } from "@/types/comment.type";
-import { ReactionDataType } from "@/types/activity/reaction.type";
+import {Info} from "@/components/modules/info";
+import {SmTitle} from "@/components/modules/titles";
+import { ConfirmDelete } from "@/components/modules/toast";
+import { DocumentName, ReactionDataType} from "@/types";
 import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";

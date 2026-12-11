@@ -1,8 +1,5 @@
-import {
-  FilterHandlerType,
-  ParamName,
-  ResetFilterHandlerType,
-} from "@/types/course/course.type";
+"use client";
+import { FilterHandlerType, ParamName, ResetFilterHandlerType } from "@/types";
 import { useRef } from "react";
 import { CiFilter } from "react-icons/ci";
 

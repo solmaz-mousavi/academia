@@ -1,7 +1,7 @@
-import ArticleModel from "@/models/article/article.model";
+import { SmTitle } from "@/components/modules/titles";
+import {ArticleModel} from "@/models";
 import Link from "next/link";
-import SmTitle from "../../../modules/titles/smTitle";
-import ArticleSmallThumb from "../../article/templates/articleSmallThumb";
+import { ArticleSmallThumb } from "../article";
 
 export default async function RecentArticles() {
   const articles = await ArticleModel.find({}, "title image createdAt").lean();

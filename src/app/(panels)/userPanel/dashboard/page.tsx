@@ -10,7 +10,7 @@ import CommentModel from "@/models/activity/comment.model";
 import SmTitle from "@/components/modules/titles/smTitle";
 import StatusThumb from "@/components/templates/userpanel/reaction/statusThumb";
 
-export default async function page() {
+export default async function Dashboard() {
   const user = await getUserInfo();
   if (!user) {
     redirect("/403");

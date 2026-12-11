@@ -1,10 +1,12 @@
 "use client";
-import { ParamName } from "../../../../types/course/course.type";
+import { ParamName } from "@/types";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import ToggleFilterBtn from "../../../modules/filters/toggleFilterBtn";
+import {
+  ToggleFilterBtn,
+  CourseStatusFilter,
+} from "@/components/modules/filters";
 import CourseFilterItems from "./CourseFilterItems";
-import CourseStatusFilter from "@/components/modules/filters/CourseStatusFilter";
 
 export default function CourseProgressFiltering({
   categories,
@@ -41,7 +43,11 @@ export default function CourseProgressFiltering({
         resetFilterHandler={resetFilterHandler}
       />
 
-      <ToggleFilterBtn showFilter={showFilter} setShowFilter={setShowFilter} className="text-white" />
+      <ToggleFilterBtn
+        showFilter={showFilter}
+        setShowFilter={setShowFilter}
+        className="text-white"
+      />
 
       <CourseFilterItems
         filterHandler={filterHandler}

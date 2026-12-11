@@ -1,6 +1,6 @@
-import Info from "@/components/modules/info/Info";
-import { CommentType } from "@/types/comment.type";
-import UserSmThumb from "../../modules/user/userSmThumb";
+import { Info } from "@/components/modules/info";
+import { CommentType } from "@/types";
+import { UserSmThumb } from "@/components/modules/user";
 
 export default function CommentThumb({ comment }: { comment: CommentType }) {
   const { userID, message, createdAt, reaction } = comment;

@@ -1,7 +1,4 @@
-import {
-  FilterHandlerType,
-  ParamName,
-} from "@/types/course/course.type";
+import { FilterHandlerType, ParamName } from "@/types";
 
 export default function CheckboxFilter({
   filterHandler,
@@ -23,12 +20,9 @@ export default function CheckboxFilter({
         onChange={(event) =>
           filterHandler(paramName, event.target.checked.toString())
         }
-        className="w-5 h-5 rounded-sm shadow accent-primary"
+        className="checkbox"
       />
-      <label
-        htmlFor={paramName}
-        className="text-foreground/70 text-sm"
-      >
+      <label htmlFor={paramName} className="label">
         {label}
       </label>
     </div>

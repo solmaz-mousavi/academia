@@ -1,4 +1,4 @@
-import { FilterHandlerType, ParamName } from "@/types/course/course.type";
+import { FilterHandlerType, ParamName } from "@/types";
 import { CiGrid2H, CiGrid41 } from "react-icons/ci";
 
 type ValueType = "grid" | "list";

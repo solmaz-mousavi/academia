@@ -1,0 +1,1 @@
+export {default as Social} from "@/components/modules/social/social"

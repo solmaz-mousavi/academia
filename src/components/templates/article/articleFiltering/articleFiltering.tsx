@@ -1,9 +1,8 @@
 "use client";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { ParamName } from "@/types/course/course.type";
-import FilterTop from "@/components/modules/filters/filterTop";
-import ToggleFilterBtn from "@/components/modules/filters/toggleFilterBtn";
+import { ParamName } from "@/types";
+import { FilterTop, ToggleFilterBtn } from "@/components/modules/filters";
 import ArticleFilterItems from "./articleFilterItems";
 
 export default function ArticleFiltering({
@@ -20,7 +19,7 @@ export default function ArticleFiltering({
 
   function filterHandler<T extends string>(
     paramName: ParamName,
-    value: T
+    value: T,
   ): void {
     sp.set(paramName, value);
     router.replace(`${pathname}?${sp.toString()}`, { scroll: false });
@@ -36,7 +35,6 @@ export default function ArticleFiltering({
       <div className="container">
         <FilterTop
           filterHandler={filterHandler}
-          resetFilterHandler={resetFilterHandler}
         />
 
         <ToggleFilterBtn

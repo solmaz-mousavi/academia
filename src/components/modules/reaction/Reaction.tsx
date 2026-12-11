@@ -1,9 +1,9 @@
-import LikeModel from "@/models/activity/reaction.model";
-import { getUserInfo } from "@/services/user/user.service";
-import SmTitle from "../titles/smTitle";
+import { ReactionModel } from "@/models";
+import { getUserInfo } from "@/services";
+import { AddReactionForm } from "@/components/templates/forms";
+import { DocumentName } from "@/types";
+import { SmTitle } from "../titles";
 import Link from "next/link";
-import AddReactionForm from "@/components/templates/forms/addReactionForm";
-import { DocumentName } from "@/types/comment.type";
 
 export default async function Reaction({
   documentID,
@@ -13,14 +13,16 @@ export default async function Reaction({
   documentName: DocumentName | "COMMENT";
 }) {
   const user = await getUserInfo();
-  const like = user && await LikeModel.findOne({
-    userID: user?._id.toString(),
-    documentID,
-    documentName,
-  })
-  .select("reaction")
-.lean();
-const initialLike = like?.reaction ?? undefined;
+  const like =
+    user &&
+    (await ReactionModel.findOne({
+      userID: user?._id.toString(),
+      documentID,
+      documentName,
+    })
+      .select("reaction")
+      .lean());
+  const initialLike = like?.reaction ?? undefined;
 
   return (
     <div className="pt-10">
@@ -35,7 +37,9 @@ const initialLike = like?.reaction ?? undefined;
             />
           </>
         ) : (
-          <Link href="/signin" className="text-primary">Login to like this course.</Link>
+          <Link href="/signin" className="text-primary">
+            Login to like this course.
+          </Link>
         )}
       </div>
     </div>

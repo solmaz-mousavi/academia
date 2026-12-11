@@ -1,4 +1,4 @@
-import NoProfile from "@/components/modules/image/noProfile";
+import { NoProfile } from "@/components/modules/image";
 import Image from "next/image";
 
 export default function UserSmThumb({

@@ -1,19 +1,9 @@
-import CounterUp from "@/components/modules/counterUp/CounterUp";
+import { CounterUp } from "@/components/modules/counterUp";
 import { FaComment } from "react-icons/fa";
 import { IconType } from "react-icons/lib";
-import {
-  LuBookOpen,
-  LuStar,
-  LuThumbsDown,
-  LuThumbsUp,
-} from "react-icons/lu";
+import { LuBookOpen, LuStar, LuThumbsDown, LuThumbsUp } from "react-icons/lu";
 
-type StatusType =
-  | "comment"
-  | "like"
-  | "dislike"
-  | "course"
-  | "score";
+type StatusType = "comment" | "like" | "dislike" | "course" | "score";
 export default function StatusThumb({
   statusType,
   value,
@@ -22,7 +12,7 @@ export default function StatusThumb({
 }: {
   statusType: StatusType;
   value: number;
-  title:string;
+  title: string;
   className?: string;
 }) {
   const iconMap: Record<StatusType, IconType> = {
@@ -34,12 +24,17 @@ export default function StatusThumb({
   };
   const Icon = iconMap[statusType];
   return (
-    <div className={`card blur-background shadow-lg after:rounded-lg flex justify-start items-center flex-col py-2 w-30 ${className}`}>
-<Icon className="size-6 text-white"/>
-        <h4 className="uppercase font-normal text-sm/snug text-white/70 text-wrap pt-2">
-          {title}
-        </h4>
-        <CounterUp number={value} className="text-white text-3xl font-bold mt-4" />
+    <div
+      className={`card blur-background shadow-lg after:rounded-lg flex justify-start items-center flex-col py-2 w-30 ${className}`}
+    >
+      <Icon className="size-6 text-white" />
+      <h4 className="uppercase font-normal text-sm/snug text-white/70 text-wrap pt-2">
+        {title}
+      </h4>
+      <CounterUp
+        number={value}
+        className="text-white text-3xl font-bold mt-4"
+      />
     </div>
   );
 }

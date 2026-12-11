@@ -1,5 +1,5 @@
 "use client";
-import { LessonType } from "@/types/course/course.type";
+import { LessonType } from "@/types";
 import { useRef } from "react";
 import axios from "axios";
 

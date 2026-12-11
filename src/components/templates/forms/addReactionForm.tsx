@@ -4,11 +4,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { toast } from "react-toastify";
-import { DocumentName } from "@/types";
-import { addReactionSchema } from "@/schemas/activity/reaction.schema";
+import { DocumentName, ReactionType } from "@/types";
+import { addReactionSchema } from "@/schemas";
 import { LuThumbsDown, LuThumbsUp } from "react-icons/lu";
 import { useRouter } from "next/navigation";
-import { ReactionType } from "@/types/activity/reaction.type";
 
 type LikeFormData = z.infer<typeof addReactionSchema>;
 

@@ -1,8 +1,8 @@
-import { cookies } from "next/headers";
-import UserModel from "@/models/user/user.model";
+import { UserModel } from "@/models";
 import connectToDB from "@/utils/db";
 import { verifyToken } from "@/utils/auth";
-import { TeachersType, TeacherType, UserType } from "@/types/user/user.type";
+import { TeachersType, TeacherType, UserType } from "@/types";
+import { cookies } from "next/headers";
 
 export const getUserInfo = async (): Promise<UserType | null> => {
   try {

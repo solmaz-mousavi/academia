@@ -6,7 +6,7 @@ import { SearchParams } from "@/filtering/courseFiltering";
 import { getUserPurchasedCourses, getCategories, getUserInfo } from "@/services";
 import { redirect } from "next/navigation";
 
-export default async function page({
+export default async function Courses({
   searchParams,
 }: {
   searchParams: SearchParams;

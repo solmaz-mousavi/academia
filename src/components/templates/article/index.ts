@@ -1,0 +1,8 @@
+export {default as ArticleFiltering} from "@/components/templates/article/articleFiltering/articleFiltering"
+export {default as ArticleFilterItems} from "@/components/templates/article/articleFiltering/articleFilterItems"
+export {default as FilteredArticles} from "@/components/templates/article/articleFiltering/FilteredArticles"
+export {default as ArticleInfo} from "@/components/templates/article/templates/articleInfo"
+export {default as ArticleList} from "@/components/templates/article/templates/articleList"
+export {default as ArticleSmallThumb} from "@/components/templates/article/templates/articleSmallThumb"
+export {default as ArticleSmThumb} from "@/components/templates/article/templates/articleSmThumb"
+export {default as ArticleThumb} from "@/components/templates/article/templates/articleThumb"

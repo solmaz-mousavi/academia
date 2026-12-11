@@ -1,10 +1,9 @@
 import Pagination from "@/components/modules/pagination/pagination";
 import { articleFiltering } from "@/filtering/articleFiltering";
-import { ArticlesType } from "@/types/article.type";
+import { ArticlesType } from "@/types";
 import { SearchParams } from "next/dist/server/request/search-params";
-import ArticleThumb from "../templates/articleThumb";
-import ArticleList from "../templates/articleList";
-import NoData from "@/components/modules/noData/noData";
+import { NoData } from "@/components/modules/noData";
+import { ArticleThumb, ArticleList } from "@/components/templates/article";
 
 export default function FilteredArticles({
   allData,

@@ -1,6 +1,5 @@
 "use client";
-import MobileToggle from "@/components/modules/sidebar/MobileToggle";
-import { SidebarContent } from "@/components/modules/sidebar/SidebarContent";
+import { SidebarContent, MobileToggle } from "@/components/modules/sidebar";
 import { useState } from "react";
 import { LuX } from "react-icons/lu";
 

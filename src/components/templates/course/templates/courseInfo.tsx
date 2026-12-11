@@ -1,15 +1,14 @@
-import Badge from "@/components/modules/badge/badge";
-import SmTitle from "@/components/modules/titles/smTitle";
+import { Badge } from "@/components/modules/badge";
+import { SmTitle } from "@/components/modules/titles";
+import { Info } from "@/components/modules/info";
+import { Score } from "@/components/modules/score";
+import { ImageWrapper } from "@/components/modules/image";
+import { UserSmThumb } from "@/components/modules/user";
+import { AddReactionForm } from "@/components/templates/forms";
 import CourseLectures from "../modules/courseLectures";
 import Price from "../modules/price";
-import { CourseType } from "@/types/course/course.type";
-import Info from "@/components/modules/info/Info";
-import Score from "@/components/modules/score/Score";
+import { CourseType, ReactionType } from "@/types";
 import Link from "next/link";
-import UserSmThumb from "../../../modules/user/userSmThumb";
-import AddReactionForm from "../../forms/addReactionForm";
-import { ReactionType } from "@/types/activity/reaction.type";
-import ImageWrapper from "@/components/modules/image/ImageWrapper";
 
 export default async function CourseInfo({
   course,
@@ -67,7 +66,7 @@ export default async function CourseInfo({
         <div className="w-full md:w-2/5 lg:w-1/2">
           <div className={`relative h-full pb-25 ${className}`}>
             {discountPercent > 0 && !purchased && (
-              <Badge title={`${discountPercent}%`} />
+              <Badge>{`${discountPercent}%`}</Badge>
             )}
 
             <SmTitle title={title} />

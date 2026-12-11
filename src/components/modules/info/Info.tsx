@@ -1,5 +1,5 @@
 import { CiClock1 } from "react-icons/ci";
-import { FaCalendarAlt, FaComment, FaQuestion, FaUser } from "react-icons/fa";
+import { FaCalendarAlt, FaComment, FaUser } from "react-icons/fa";
 import { IconType } from "react-icons/lib";
 import {
   LuBookOpen,

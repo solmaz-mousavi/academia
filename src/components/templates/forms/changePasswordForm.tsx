@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import axios from "axios";
 import { useForm } from "react-hook-form";
@@ -7,11 +6,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { LuEye, LuEyeOff } from "react-icons/lu";
-
-import Input from "@/components/modules/form/input";
-import Button from "@/components/modules/form/button";
-import { changePasswordSchema } from "@/schemas/user/changePassword.schema";
-import type { ChangePasswordInput } from "@/schemas/user/changePassword.schema";
+import { Input, Button } from "@/components/modules/form";
+import {
+  changePasswordSchema,
+  ChangePasswordInput,
+} from "@/schemas/user/changePassword.schema";
 
 export default function ChangePasswordForm() {
   const router = useRouter();

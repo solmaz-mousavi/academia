@@ -1,14 +1,14 @@
-import Score from "@/components/modules/score/Score";
-import LinkToDetails from "@/components/modules/links/linkToDetails";
-import SmTitle from "@/components/modules/titles/smTitle";
-import { CoursesType } from "@/types/course/course.type";
-import Badge from "@/components/modules/badge/badge";
-import TeacherSmThumb from "../../../modules/user/userSmThumb";
+import {Score} from "@/components/modules/score";
+import {LinkToDetails} from "@/components/modules/links";
+import {SmTitle} from "@/components/modules/titles";
+import { CoursesType } from "@/types";
+import {Badge} from "@/components/modules/badge";
 import CourseLectures from "../modules/courseLectures";
 import Price from "../modules/price";
-import { getUserInfo } from "@/services/user/user.service";
-import Info from "@/components/modules/info/Info";
-import ImageWrapper from "@/components/modules/image/ImageWrapper";
+import { getUserInfo } from "@/services";
+import {Info} from "@/components/modules/info";
+import {ImageWrapper} from "@/components/modules/image";
+import { UserSmThumb } from "@/components/modules/user";
 
 export default async function CourseThumb({
   _id,
@@ -31,7 +31,7 @@ export default async function CourseThumb({
 
   return (
     <div className="relative rounded-sm bg-pureBackground shadow w-75 max-w-75 h-110 min-w-40">
-      {discountPercent > 0 && <Badge title={`${discountPercent}%`} />}
+      {discountPercent > 0 && <Badge >{`${discountPercent}%`}</Badge>}
 
       <ImageWrapper image={image} className="h-30 rounded-t-sm">
         <div className="px-3 flex items-center gap-4 absolute top-24 z-20">
@@ -57,7 +57,7 @@ export default async function CourseThumb({
         <SmTitle title={title} />
         <p className="description">{categoryID.title}</p>
         <Score score={score} />
-        <TeacherSmThumb {...teacherID} />
+        <UserSmThumb {...teacherID} />
         <Info value={`${studentsCount} students`} infoType="user" className="mb-2"/>
         <CourseLectures topics={topics} />
       </div>

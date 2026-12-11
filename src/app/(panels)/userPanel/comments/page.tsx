@@ -4,7 +4,7 @@ import { getUserInfo, getComments} from "@/services";
 import { redirect } from "next/navigation";
 import CommentThumb from "@/components/templates/userpanel/reaction/CommentThumb";
 
-export default async function page() {
+export default async function Comments() {
   const user = await getUserInfo();
   if (!user) {
     redirect("/403");

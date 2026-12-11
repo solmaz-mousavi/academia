@@ -4,7 +4,7 @@ import axios from "axios";
 import { uploadFile } from "@/services/shared/upload.service";
 import Image from "next/image";
 import { LuX } from "react-icons/lu";
-import { UploadFieldProps } from "@/types/shared/upload.type";
+import { UploadFieldProps } from "@/types";
 
 export default function UploadField({
   folder,

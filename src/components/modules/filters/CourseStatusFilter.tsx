@@ -1,6 +1,6 @@
 "use client";
 import { FilterHandlerType, ResetFilterHandlerType } from "@/types";
-import {  useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 
 const statuses = [
   { label: "All Courses", value: "all" },
@@ -37,11 +37,9 @@ export default function CourseStatusFilter({
           type="button"
           onClick={() => statusHandler(item.value)}
           className={`px-6 py-4 navbar-link ${
-            defaultStatus === item.value
-              ? "active-navbar-link"
-              : ""
+            defaultStatus === item.value ? "active-navbar-link" : ""
           }`}
-          onChange={() => filterHandler(paramName, item)}
+          onChange={() => filterHandler(paramName, item.value)}
         >
           {item.label}
         </button>

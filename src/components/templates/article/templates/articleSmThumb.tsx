@@ -1,10 +1,10 @@
-import Badge from "@/components/modules/badge/badge";
-import Info from "@/components/modules/info/Info";
-import LinkToDetails from "@/components/modules/links/linkToDetails";
-import Score from "@/components/modules/score/Score";
-import SmTitle from "@/components/modules/titles/smTitle";
-import { ArticlesType } from "@/types/article.type";
-import ThumbImage from "@/components/modules/image/thumbImage";
+import { Badge } from "@/components/modules/badge";
+import { Info } from "@/components/modules/info";
+import { LinkToDetails } from "@/components/modules/links";
+import { Score } from "@/components/modules/score";
+import { SmTitle } from "@/components/modules/titles";
+import { ArticlesType } from "@/types";
+import { ThumbImage } from "@/components/modules/image";
 
 export default function ArticleSmThumb({
   _id,
@@ -19,13 +19,17 @@ export default function ArticleSmThumb({
 }: ArticlesType) {
   return (
     <div className="relative rounded-sm bg-pureBackground shadow w-50 pb-3 h-90">
-      <Badge title={categoryID.title} color="primary" />
+      <Badge color="primary">{categoryID.title}</Badge>
 
       <ThumbImage image={image} sizes="320px" className="h-35 rounded-t-sm" />
       <div className="absolute top-0 left-0 right-0 h-35 bg-linear-to-b from-transparent via-black/15 to-black/60" />
 
       <div className="flex items-center gap-3 absolute left-2 top-29 z-20">
-        <Info value={reaction?.likeCount || 0} infoType="like" className="*:text-white" />
+        <Info
+          value={reaction?.likeCount || 0}
+          infoType="like"
+          className="*:text-white"
+        />
         <Info
           value={reaction?.dislikeCount || 0}
           infoType="dislike"

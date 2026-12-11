@@ -1,11 +1,11 @@
 export default function Badge({
-  title,
   color = "red",
   className ="",
+  children,
 }: {
-  title: string;
   color?: "red" | "primary";
   className?:string;
+  children?:React.ReactNode;
 }) {
   const colorMap = {
     red:"bg-red-600",
@@ -15,7 +15,7 @@ export default function Badge({
     <div
       className={`absolute top-2 right-2 ${colorMap[color]} rounded-sm p-1.5 text-white text-xs z-5 ${className}`}
     >
-      <span>{title}</span>
+      {children}
     </div>
   );
 }

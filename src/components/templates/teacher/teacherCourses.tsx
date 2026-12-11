@@ -1,4 +1,4 @@
-import { CoursesType } from "@/types/course/course.type";
+import { CoursesType } from "@/types";
 import CourseSmThumb from "../course/templates/courseSmThumb";
 
 export default function TeacherCourses({

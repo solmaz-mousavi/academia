@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import axios from "axios";
 import { DocumentName } from "@/types";
-import { addRateSchema } from "@/schemas/activity/rate.schema";
+import { addRateSchema } from "@/schemas";
 import { FaRegStar, FaStar } from "react-icons/fa";
 
 type RateFormData = z.infer<typeof addRateSchema>;

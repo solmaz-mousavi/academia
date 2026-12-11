@@ -2,7 +2,7 @@ import connectToDB from "@/utils/db";
 import CourseModel from "@/models/course/course.model";
 import CourseProgressModel from "@/models/course/courseProgress.model";
 import { CourseProgress, CoursesType, CourseType } from "@/types/course/course.type";
-import { getUserInfo } from "@/services";
+import { getUserInfo } from "@/services/user/user.service";
 
 export const getDiscountCourses = async (limit = 4): Promise<CoursesType[]> => {
   try {

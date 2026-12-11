@@ -1,9 +1,9 @@
 import { courseFiltering, SearchParams } from "@/filtering/courseFiltering";
-import Pagination from "@/components/modules/pagination/pagination";
-import { CoursesType } from "@/types/course/course.type";
+import { Pagination } from "@/components/modules/pagination";
+import { CoursesType } from "@/types";
 import CourseThumb from "../templates/courseThumb";
 import CourseList from "../templates/courseList";
-import NoData from "@/components/modules/noData/noData";
+import { NoData } from "@/components/modules/noData";
 
 export default function FilteredCourses({
   allData,

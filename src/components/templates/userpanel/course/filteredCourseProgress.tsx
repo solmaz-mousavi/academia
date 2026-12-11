@@ -2,10 +2,10 @@ import {
   courseStatusFiltering,
   SearchParams,
 } from "@/filtering/courseFiltering";
-import Pagination from "@/components/modules/pagination/pagination";
-import NoData from "@/components/modules/noData/noData";
-import { CourseProgress } from "@/services/course.service";
-import CourseProgressThumb from "../../course/templates/courseProgressThumb";
+import { Pagination } from "@/components/modules/pagination";
+import { NoData } from "@/components/modules/noData";
+import { CourseProgressThumb } from "@/components/templates/course";
+import { CourseProgress } from "@/types";
 
 export default function FilteredCourseProgress({
   allData,

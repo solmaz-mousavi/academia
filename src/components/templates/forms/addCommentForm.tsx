@@ -4,11 +4,10 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import Button from "@/components/modules/form/button";
+import { Button, Textarea } from "@/components/modules/form";
 import axios from "axios";
-import Textarea from "@/components/modules/form/textarea";
 import { DocumentName } from "@/types";
-import { addCommentSchema } from "@/schemas/activity/comment.schema";
+import { addCommentSchema } from "@/schemas";
 
 type CommentFormData = z.infer<typeof addCommentSchema>;
 
@@ -82,4 +81,3 @@ export default function AddCommentForm({
     </div>
   );
 }
-

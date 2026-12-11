@@ -1,8 +1,8 @@
-import Subscribe from "./subscribe/subscribe";
-import Contact from "./contact/contact";
-import QuickLink from "./quickLink/quickLink";
-import FooterLogo from "./footerLogo/footerLogo";
-import RecentArticles from "./recentArticles/recentArticles";
+import Subscribe from "./subscribe";
+import Contact from "./contact";
+import QuickLink from "./quickLink";
+import FooterLogo from "./footerLogo";
+import RecentArticles from "./recentArticles";
 
 export default function Footer() {
   return (

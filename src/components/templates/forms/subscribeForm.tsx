@@ -1,14 +1,13 @@
 "use client";
-
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
 import { FaPaperPlane } from "react-icons/fa6";
 import { z } from "zod";
-import { subscribeSchema } from "@/schemas/user/subscribe.schema";
+import { subscribeSchema } from "@/schemas";
 import axios from "axios";
 import { useRouter } from "next/navigation";
-import Input from "@/components/modules/form/input";
+import {Input} from "@/components/modules/form";
 
 type SubscribeFormData = z.infer<typeof subscribeSchema>;
 

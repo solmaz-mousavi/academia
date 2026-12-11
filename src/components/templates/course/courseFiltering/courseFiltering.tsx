@@ -1,9 +1,8 @@
 "use client";
-import { ParamName } from "../../../../types/course/course.type";
+import { ParamName } from "@/types";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import FilterTop from "../../../modules/filters/filterTop";
-import ToggleFilterBtn from "../../../modules/filters/toggleFilterBtn";
+import { FilterTop, ToggleFilterBtn } from "@/components/modules/filters";
 import CourseFilterItems from "./courseFilterItems";
 
 export default function CourseFiltering({
@@ -41,7 +40,6 @@ export default function CourseFiltering({
       <div className="container">
         <FilterTop
           filterHandler={filterHandler}
-          resetFilterHandler={resetFilterHandler}
         />
 
         <ToggleFilterBtn

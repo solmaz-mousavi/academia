@@ -1,6 +1,6 @@
-import ThumbImage from "@/components/modules/image/thumbImage";
-import SmTitle from "@/components/modules/titles/smTitle";
-import { TeacherType } from "@/types/user/user.type";
+import { ThumbImage } from "@/components/modules/image";
+import { SmTitle } from "@/components/modules/titles";
+import { TeacherType } from "@/types";
 
 export default async function TeacherInfo({
   teacher,

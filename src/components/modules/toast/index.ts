@@ -1,0 +1,1 @@
+export {ConfirmDelete} from "@/components/modules/toast/ConfirmDelete"

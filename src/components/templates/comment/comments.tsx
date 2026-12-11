@@ -1,17 +1,17 @@
-import SmTitle from "@/components/modules/titles/smTitle";
-import { CommentType } from "@/types/comment.type";
+import { SmTitle } from "@/components/modules/titles";
+import { CommentType } from "@/types";
 import CommentThumb from "./commentThumb";
-import LinkToDetails from "@/components/modules/links/linkToDetails";
-import AddCommentForm from "../forms/addCommentForm";
+import { LinkToDetails } from "@/components/modules/links";
+import { AddCommentForm } from "../forms";
 
 export default function Comments({
   comments,
   courseID,
-  className="",
+  className = "",
 }: {
   comments: CommentType[];
   courseID: string;
-  className?:string;
+  className?: string;
 }) {
   return (
     <div className={`pt-10 ${className}`}>
@@ -20,14 +20,7 @@ export default function Comments({
       {comments.length > 0 ? (
         <>
           {comments.slice(0, 2).map((item) => {
-            return (
-              (
-                <CommentThumb
-                  key={item._id.toString()}
-                  comment={item}
-                />
-              )
-            );
+            return <CommentThumb key={item._id.toString()} comment={item} />;
           })}
           <LinkToDetails
             title="see all comments"

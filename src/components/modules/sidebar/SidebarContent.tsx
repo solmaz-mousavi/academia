@@ -1,11 +1,11 @@
 import { LuChevronLeft } from "react-icons/lu";
-import { MenuGroup } from "./MenuGroup";
 import { accountItems, menuItems } from "@/data/userPanel";
 import { usePathname } from "next/navigation";
 import { Dispatch, SetStateAction } from "react";
 import SidebarLogout from "./SidebarLogout";
+import MenuGroup from "./MenuGroup";
 
-export const SidebarContent = ({
+export default function SidebarContent ({
   collapsed,
   setCollapsed,
   setMobileOpen,
@@ -13,7 +13,7 @@ export const SidebarContent = ({
   collapsed: boolean;
   setCollapsed: Dispatch<SetStateAction<boolean>>;
   setMobileOpen: Dispatch<SetStateAction<boolean>>;
-}) => {
+}) {
   const pathname = usePathname();
   return (
     <>

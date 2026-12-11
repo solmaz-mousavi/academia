@@ -1,0 +1,1 @@
+export {default as CategoryThumb} from "@/components/templates/category/categoryThumb"

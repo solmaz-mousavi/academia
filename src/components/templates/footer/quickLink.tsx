@@ -1,7 +1,7 @@
 import { navbarData } from "@/data/navbar";
 import { MdArrowRightAlt } from "react-icons/md";
 import Link from "next/link";
-import SmTitle from "../../../modules/titles/smTitle";
+import { SmTitle } from "@/components/modules/titles";
 
 export default function QuickLink() {
   return (

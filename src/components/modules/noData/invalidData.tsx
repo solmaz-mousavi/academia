@@ -1,5 +1,5 @@
-import PageTitle from "@/components/modules/titles/pageTitle";
-import ErrorView from "../error/ErrorView";
+import { ErrorView } from "../error";
+import { PageTitle } from "../titles";
 
 export default function InvalidData() {
   return (

@@ -1,7 +1,7 @@
+import { SmTitle } from "@/components/modules/titles";
 import Link from "next/link";
 import { FaPhoneAlt } from "react-icons/fa";
 import { FaLocationPin, FaPaperPlane } from "react-icons/fa6";
-import SmTitle from "../../../modules/titles/smTitle";
 
 export default function Contact() {
   return (

@@ -1,7 +1,7 @@
-import { NavbarType } from "@/types/shared/navbar.type";
+import { NavbarType } from "@/types";
 import Link from "next/link";
 
-export function MenuGroup({
+export default function MenuGroup({
   title,
   items,
   pathname,

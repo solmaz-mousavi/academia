@@ -1,8 +1,10 @@
-import CheckboxFilter from "@/components/modules/filters/checkboxFilter";
-import RangeFilter from "@/components/modules/filters/rangeFilter";
-import SelectFilter from "@/components/modules/filters/selectFilter";
+import {
+  CheckboxFilter,
+  RangeFilter,
+  SelectFilter,
+} from "@/components/modules/filters";
 import { DEFAULT_PERPAGE } from "@/configs/filters";
-import { FilterHandler, ResetFilterHandler } from "@/types/filter.type";
+import { FilterHandler, ResetFilterHandler } from "@/types";
 
 export default function CourseFilterItems({
   filterHandler,

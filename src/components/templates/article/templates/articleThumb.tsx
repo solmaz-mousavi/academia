@@ -1,10 +1,10 @@
-import Badge from "@/components/modules/badge/badge";
-import Info from "@/components/modules/info/Info";
-import LinkToDetails from "@/components/modules/links/linkToDetails";
-import Score from "@/components/modules/score/Score";
-import SmTitle from "@/components/modules/titles/smTitle";
-import { ArticlesType } from "@/types/article.type";
-import ImageWrapper from "@/components/modules/image/ImageWrapper";
+import { Badge } from "@/components/modules/badge";
+import { Info } from "@/components/modules/info";
+import { LinkToDetails } from "@/components/modules/links";
+import { Score } from "@/components/modules/score";
+import { SmTitle } from "@/components/modules/titles";
+import { ArticlesType } from "@/types";
+import { ImageWrapper } from "@/components/modules/image";
 
 export default function ArticleThumb({
   _id,
@@ -20,14 +20,26 @@ export default function ArticleThumb({
 }: ArticlesType) {
   return (
     <div className="relative rounded-sm bg-pureBackground shadow w-80 pb-3 h-105">
-      <Badge title={categoryID.title} color="primary" />
+      <Badge color="primary">{categoryID.title}</Badge>
 
       <ImageWrapper image={image} className="h-40 rounded-t-sm">
-      <div className="absolute left-3 top-33 flex gap-4 flex-wrap">
-        <Info value={commentsCount} infoType="comment" className="*:text-white" />
-        <Info value={reaction?.likeCount || 0} infoType="like" className="*:text-white" />
-        <Info value={reaction?.dislikeCount || 0} infoType="dislike" className="*:text-white" />
-      </div>
+        <div className="absolute left-3 top-33 flex gap-4 flex-wrap">
+          <Info
+            value={commentsCount}
+            infoType="comment"
+            className="*:text-white"
+          />
+          <Info
+            value={reaction?.likeCount || 0}
+            infoType="like"
+            className="*:text-white"
+          />
+          <Info
+            value={reaction?.dislikeCount || 0}
+            infoType="dislike"
+            className="*:text-white"
+          />
+        </div>
       </ImageWrapper>
 
       <div className="mt-3 px-5">

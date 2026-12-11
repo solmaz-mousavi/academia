@@ -1,6 +1,6 @@
-import SelectFilter from "@/components/modules/filters/selectFilter";
+import { SelectFilter } from "@/components/modules/filters";
 import { DEFAULT_PERPAGE } from "@/configs/filters";
-import { FilterHandler, ResetFilterHandler } from "@/types/filter.type";
+import { FilterHandler, ResetFilterHandler } from "@/types";
 
 export default function CourseFilterItems({
   filterHandler,
@@ -13,7 +13,7 @@ export default function CourseFilterItems({
   resetFilterHandler: ResetFilterHandler;
   showFilter: boolean;
   categories: string[];
-  className?:string;
+  className?: string;
 }) {
   return (
     <div

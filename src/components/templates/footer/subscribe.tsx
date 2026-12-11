@@ -1,4 +1,4 @@
-import SubscribeForm from "../../forms/subscribeForm";
+import { SubscribeForm } from "../forms";
 
 export default function Subscribe() {
   return (

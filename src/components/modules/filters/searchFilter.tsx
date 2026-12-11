@@ -1,4 +1,4 @@
-import { FilterHandlerType, ParamName } from "@/types/course/course.type";
+import { FilterHandlerType, ParamName } from "@/types";
 import { CiSearch } from "react-icons/ci";
 
 export default function SearchFilter({

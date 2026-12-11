@@ -1,5 +1,5 @@
 "use client";
-import Input from "@/components/modules/form/input";
+import { Input, Button } from "@/components/modules/form";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
@@ -7,7 +7,6 @@ import { signupSchema } from "@/schemas";
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Button from "@/components/modules/form/button";
 import axios from "axios";
 
 type SignupFormData = z.infer<typeof signupSchema>;

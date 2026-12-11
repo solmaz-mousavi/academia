@@ -1,12 +1,10 @@
-import SmTitle from "@/components/modules/titles/smTitle";
-import { TopicType } from "@/types/course/course.type";
+import { SmTitle, SectionTitle } from "@/components/modules/titles";
 import LessonVideo from "./lessonVideo";
 import LessonDetails from "./lessonDetails";
-import SectionTitle from "@/components/modules/titles/sectionTitle";
-import { CommentType } from "@/types/comment.type";
-import Comments from "../../comment/comments";
-import Rate from "@/components/modules/score/Rate";
-import NoData from "@/components/modules/noData/noData";
+import { TopicType, CommentType } from "@/types";
+import { Comments } from "@/components/templates/comment";
+import { Rate } from "@/components/modules/score";
+import { NoData } from "@/components/modules/noData";
 
 export default async function Lessons({
   courseID,
@@ -36,7 +34,13 @@ export default async function Lessons({
 
       <div className="flex flex-col xl:flex-row gap-10">
         <div className="w-full xl:w-3/4">
-          {lesson && <LessonVideo lesson={lesson} purchased={purchased} courseID={courseID} />}
+          {lesson && (
+            <LessonVideo
+              lesson={lesson}
+              purchased={purchased}
+              courseID={courseID}
+            />
+          )}
 
           <SmTitle title="Choose a lesson to see the video:" />
           {topics.length > 0 ? (

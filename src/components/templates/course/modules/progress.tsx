@@ -1,7 +1,3 @@
-import LinkToDetails from "@/components/modules/links/linkToDetails";
-import Link from "next/link";
-import React from "react";
-
 export default function Progress({
   totalLessons,
   completedLessons,
