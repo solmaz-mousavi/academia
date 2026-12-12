@@ -1,4 +1,3 @@
-import Footer from "@/components/templates/footer/footer";
 import Header from "@/components/templates/header/header";
 import React from "react";
 
@@ -11,7 +10,6 @@ export default function WebsiteLayout({
     <div>
       <Header />
       <div id="main-wrapper">{children}</div>
-      <Footer />
     </div>
   );
 }

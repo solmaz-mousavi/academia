@@ -107,7 +107,7 @@ export default async function Dashboard() {
 
       <Link
         href="/userpanel/profile"
-        className="px-5 py-3 bg-primary text-background hover:text-white rounded-sm my-4"
+        className=" btn-primary px-5 py-3 my-4"
       >
         Edit Your Profile
       </Link>
@@ -118,13 +118,13 @@ export default async function Dashboard() {
 
       <Link
         href="/userpanel/courses"
-        className="px-5 py-3 bg-background text-primary/80 hover:text-primary rounded-sm my-4"
+        className="btn-light px-5 py-3 my-4"
       >
         See Your Courses
       </Link>
 
 <SmTitle title="Activities:" className="mt-10 text-white"/>
-      <div className="mt-2 flex items-center gap-10 flex-wrap px-0">
+      <div className="mt-2 flex items-center gap-4 flex-wrap px-0">
 
         <StatusThumb value={liked.length} statusType="like" title="liked" />
         <StatusThumb value={disliked.length} statusType="dislike" title="disliked" />

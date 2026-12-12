@@ -8,6 +8,7 @@ import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
+import { SmTitle } from "@/components/modules/titles";
 
 type SignupFormData = z.infer<typeof signupSchema>;
 
@@ -68,7 +69,8 @@ export default function SignupForm() {
   };
 
   return (
-    <div className="w-full mx-auto pt-15 pb-2 px-10 bg-background rounded-sm shadow">
+    <div className="w-full mx-auto pb-2 px-10 bg-background rounded-sm shadow">
+      <SmTitle title="Register here" className="py-5 text-primary"/>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Input
           {...register("username")}
@@ -107,11 +109,6 @@ export default function SignupForm() {
           Register
         </Button>
 
-        {/* {errors.root?.serverError && (
-          <p className="text-red-600 text-sm font-light">
-            {errors.root.serverError.message}
-          </p>
-        )} */}
       </form>
       <Link href="/signin">
         <p className="text-primary mt-10 text-center">

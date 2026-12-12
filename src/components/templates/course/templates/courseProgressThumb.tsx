@@ -2,7 +2,7 @@ import { Score } from "@/components/modules/score";
 import { LinkToDetails } from "@/components/modules/links";
 import { SmTitle } from "@/components/modules/titles";
 import CourseLectures from "../modules/courseLectures";
-import { getUserInfo } from "@/services";
+import { getUserInfo } from "@/services/user/user.service";
 import { Info } from "@/components/modules/info";
 import { ImageWrapper } from "@/components/modules/image";
 import Progress from "../modules/progress";
@@ -34,8 +34,8 @@ export default async function CourseProgressThumb({
     redirect("/403");
   }
   return (
-    <div className="relative rounded-sm bg-pureBackground shadow w-75 max-w-75 h-110 min-w-40">
-      <ImageWrapper image={image} className="h-30 rounded-t-sm">
+    <div className="card-solid relative w-75 max-w-75 h-110 min-w-40">
+      <ImageWrapper image={image} className="h-30 rounded-t-md">
         <div className="px-3 flex items-center gap-4 absolute top-24 z-20">
           <Info
             value={reaction?.likeCount || 0}

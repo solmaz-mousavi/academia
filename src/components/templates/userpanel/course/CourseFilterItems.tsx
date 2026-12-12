@@ -19,7 +19,7 @@ export default function CourseFilterItems({
     <div
       className={`${
         showFilter ? "h-auto opacity-100 py-5 mb-5" : "h-0 opacity-0 py-0 mb-0"
-      } px-4 border border-primary rounded-sm transition-all ${className}`}
+      } px-4 bg-background border border-primary rounded-sm transition-all ${className}`}
     >
       <div className="flex flex-wrap gap-3 pb-4">
         <SelectFilter

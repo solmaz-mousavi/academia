@@ -11,7 +11,7 @@ export default function Price({
 }) {
   return (
     <div
-      className={`bg-primary rounded-sm flex justify-center items-center gap-5 ${className}`}
+      className={`btn-primary flex justify-center items-center gap-5 ${className}`}
     >
       {purchased ? (
         <p className="text-background/60 text-sm font-bold uppercase">Purchased</p>

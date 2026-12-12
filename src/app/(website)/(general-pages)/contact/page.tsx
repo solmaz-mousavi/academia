@@ -1,16 +1,17 @@
-import PageTitle from "@/components/modules/titles/pageTitle";
 import ContactForm from "@/components/templates/forms/contactForm";
 
 function Contact() {
   return (
-    <>
-      <PageTitle title="Contact Us" />
-      <div className="bg-background flex justify-center items-center py-10">
-        <div data-aos="fade" data-aos-easing="ease" data-aos-duration="700" className="w-full md:w-150">
-          <ContactForm />
-        </div>
+    <div className="student-background flex flex-col justify-center items-center bg-fixed h-screen">
+      <div
+        data-aos="fade"
+        data-aos-easing="ease"
+        data-aos-duration="700"
+        className="w-100"
+      >
+        <ContactForm />
       </div>
-    </>
+    </div>
   );
 }
 

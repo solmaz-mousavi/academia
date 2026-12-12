@@ -1,9 +1,12 @@
 import NoData from "@/components/modules/noData/noData";
+import { PanelTitle, SmTitle } from "@/components/modules/titles";
 import CourseProgressFiltering from "@/components/templates/userpanel/course/courseProgressFiltering";
 import FilteredCourseProgress from "@/components/templates/userpanel/course/filteredCourseProgress";
 import { hexco } from "@/configs/fonts";
 import { SearchParams } from "@/filtering/courseFiltering";
-import { getUserPurchasedCourses, getCategories, getUserInfo } from "@/services";
+import { getCategories } from "@/services/course/category.service";
+import { getUserPurchasedCourses } from "@/services/course/course.service";
+import { getUserInfo } from "@/services/user/user.service";
 import { redirect } from "next/navigation";
 
 export default async function Courses({
@@ -20,16 +23,11 @@ export default async function Courses({
   const categories = await getCategories();
 
   return (
-    <div className="container py-10" data-aos="fade-in">
-      <h1
-        className={`${hexco.className} text-foreground/80 text-3xl md:text-5xl lg:text-5xl font-bold tracking-tight text-wrap`}
-                >
-        My Courses
-      </h1>
-      <p>Manage your courses and continue learning.</p>
+    <div className="px-2 pb-10">
+      <PanelTitle title="My Courses" description="Manage your courses and continue learning." />
 
       {courses.length > 0 ? (
-        <div className="card blur-background">
+        <div className="card-blur">
           <CourseProgressFiltering categories={categories.map((item) => item.title)} />
           <FilteredCourseProgress
             allData={JSON.parse(JSON.stringify(courses))}

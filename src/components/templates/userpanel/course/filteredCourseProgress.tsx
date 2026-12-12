@@ -17,7 +17,7 @@ export default function FilteredCourseProgress({
   const filteredCourses = courseStatusFiltering(allData, searchParams);
 
   return (
-    <div className="py-10">
+    <div className="px-4">
       <div className="flex justify-center md:justify-between gap-5 flex-wrap">
         {filteredCourses?.data.length ? (
           filteredCourses.data.map((item) => (

@@ -1,12 +1,12 @@
 "use client";
-import {Info} from "@/components/modules/info";
-import {SmTitle} from "@/components/modules/titles";
+import { Info } from "@/components/modules/info";
+import { SmTitle } from "@/components/modules/titles";
 import { ConfirmDelete } from "@/components/modules/toast";
-import { DocumentName, ReactionDataType} from "@/types";
+import { DocumentName, ReactionDataType } from "@/types";
 import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LuDelete } from "react-icons/lu";
+import { LuTrash2 } from "react-icons/lu";
 import { toast } from "react-toastify";
 
 export default function CommentThumb({
@@ -18,7 +18,7 @@ export default function CommentThumb({
   reaction,
   createdAt,
 }: {
-  id:string;
+  id: string;
   title?: string;
   documentID: string;
   documentName: DocumentName;
@@ -27,21 +27,20 @@ export default function CommentThumb({
   reaction?: ReactionDataType;
 }) {
   const router = useRouter();
-  const deleteComment = async()=>{
-        try {
-      await axios.delete(`/api/comment/${id}`, {
-      });
+  const deleteComment = async () => {
+    try {
+      await axios.delete(`/api/comment/${id}`, {});
 
       toast.success("Comment deleted successfully.");
       router.refresh();
     } catch {
-        toast.error("Something went wrong. Please try again.");
+      toast.error("Something went wrong. Please try again.");
     }
-  }
+  };
   return (
-    <div className="w-full py-2 px-4 not-last:border-b not-last:border-gray/40">
+    <div className="card-solid relative my-2 w-full py-2 px-4 not-last:border-b not-last:border-gray/40">
       <div className="flex items-center gap-2">
-        <div className="flex items-center gap-1 px-4 py-1 bg-primary/10 rounded-lg text-sm text-foreground/50">
+        <div className="absolute top-2 right-2 flex items-center gap-1 px-4 py-1 bg-primary/10 rounded-lg text-sm text-foreground/50">
           {documentName}
         </div>
         {title && (
@@ -53,9 +52,9 @@ export default function CommentThumb({
         <p className="description"> {createdAt.toDateString()} </p>
       </div>
 
-      <div className="py-2">{message}</div>
+      <div className="py-2 baseText">{message}</div>
 
-      <div className="flex items-center justify-end gap-4">
+      <div className="absolute bottom-2 right-2 flex items-center justify-end gap-4">
         <Info
           infoType="like"
           value={reaction?.likeCount || 0}
@@ -67,7 +66,10 @@ export default function CommentThumb({
           className="*:text-base"
         />
 
-        <LuDelete className="text-red-600 text-base" onClick={() => ConfirmDelete(deleteComment)} />
+        <LuTrash2
+          className="errorText size-5 cursor-pointer"
+          onClick={() => ConfirmDelete(deleteComment)}
+        />
       </div>
     </div>
   );

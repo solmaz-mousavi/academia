@@ -38,10 +38,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           defaultValue={defaultValue}
           onChange={onChange}
           onBlur={onBlur}
-          className={`w-full outline-0 border border-grayForeground rounded-sm py-2.5 px-5 bg-grayBackground/50 focus:border-primary text-sm text-foreground ${className}`}
+          className={`input ${className}`}
         />
 
-        {error && <p className="text-red-600 text-sm font-light">{error}</p>}
+        {error && <p className="errorText">{error}</p>}
 
         {type === "password" && (
           <button

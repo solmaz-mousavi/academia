@@ -29,7 +29,7 @@ export default function Comments({
           />
         </>
       ) : (
-        <p className="desc pb-5">No comments yet. Be the first one.</p>
+        <p className="description pb-5">No comments yet. Be the first one.</p>
       )}
       <div id="addComment">
         <SmTitle title="Add Comment:" />

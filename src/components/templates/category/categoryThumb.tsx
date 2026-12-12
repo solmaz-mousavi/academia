@@ -11,7 +11,7 @@ export default function CategoryThumb({
   const { title, image, coursesCount } = category;
 
   return (
-    <div className="flex-center flex-col rounded-sm bg-pureBackground shadow py-12 w-50">
+    <div className="card-solid flex-center flex-col py-12 w-50">
       {image ? (
         <Image
           src={image}

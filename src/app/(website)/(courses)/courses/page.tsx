@@ -1,9 +1,10 @@
 import PageTitle from "@/components/modules/titles/pageTitle";
 import CourseFiltering from "@/components/templates/course/courseFiltering/courseFiltering";
 import FilteredCourses from "@/components/templates/course/courseFiltering/filteredCourses";
-import { getCategories, getCourses } from "@/services";
 import { getFinalPrice, SearchParams } from "@/filtering/courseFiltering";
 import NoData from "@/components/modules/noData/noData";
+import { getCourses } from "@/services/course/course.service";
+import { getCategories } from "@/services/course/category.service";
 
 async function Courses({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;

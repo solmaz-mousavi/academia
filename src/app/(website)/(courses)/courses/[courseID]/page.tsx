@@ -5,8 +5,9 @@ import Lessons from "@/components/templates/course/templates/lessons";
 import { Params } from "next/dist/server/request/params";
 import  { isValidObjectId } from "mongoose";
 import { SearchParams } from "next/dist/server/request/search-params";
-import { getCourseInfo, getUserInfo } from "@/services";
 import ReactionModel from "@/models/activity/reaction.model";
+import { getCourseInfo } from "@/services/course/course.service";
+import { getUserInfo } from "@/services/user/user.service";
 
 async function CourseDetails({
   params,

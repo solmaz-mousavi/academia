@@ -39,7 +39,7 @@ export default async function ArticleDetails({ params }: { params: Params }) {
         title={title}
         breadCrumpReplace={[{ value: articleID, replace: title }]}
       />
-      <div className="container py-10 px-5 md:px-0">
+      <div className="container py-10">
         <ArticleInfo article={article} initialLike={initialLike} />
 
         <div className="w-full md:w-1/2">

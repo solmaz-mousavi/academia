@@ -29,12 +29,12 @@ export default function Welcome() {
           <LinkToDetails
             title="get started now"
             route="/courses"
-            className="bg-primary text-white/70 hover:text-white rounded-sm w-50 h-12 *:text-base"
+            className="btn-primary w-50 h-12 *:text-base"
           />
           <LinkToDetails
             title="view courses"
             route="/courses"
-            className="bg-white text-primary/70 hover:text-primary rounded-sm w-50 h-12 *:text-base"
+            className="btn-light w-50 h-12 *:text-base"
           />
         </div>
       </div>

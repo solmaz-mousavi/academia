@@ -20,12 +20,14 @@ export default function Button({
   className?: string;
 }) {
   return (
-    <button
-      type={type}
-      disabled={disable}
-      className={`w-full rounded-sm mt-5 py-4 cursor-pointer text-sm uppercase font-bold ${variantMap[variant]} ${className}`}
-    >
-      {children}
-    </button>
+    <div className="w-full flex justify-end">
+      <button
+        type={type}
+        disabled={disable}
+        className={`w-fit px-8 rounded-md shadow-sm mt-5 py-3 cursor-pointer text-sm uppercase font-bold ${variantMap[variant]} ${className}`}
+      >
+        {children}
+      </button>
+    </div>
   );
 }

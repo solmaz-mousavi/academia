@@ -37,7 +37,7 @@ export default function CourseProgressFiltering({
   }
 
   return (
-    <div className="py-4 px-2">
+    <div className="p-4">
       <CourseStatusFilter
         filterHandler={filterHandler}
         resetFilterHandler={resetFilterHandler}
@@ -54,7 +54,6 @@ export default function CourseProgressFiltering({
         resetFilterHandler={resetFilterHandler}
         showFilter={showFilter}
         categories={categories}
-        className="border-white/50 bg-background"
       />
     </div>
   );

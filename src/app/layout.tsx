@@ -3,6 +3,7 @@ import { inter } from "@/configs/fonts";
 import AOSInit from "@/utils/aos";
 import "./globals.css";
 import { ToastContainer } from "react-toastify";
+import Footer from "@/components/templates/footer/footer";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -21,7 +22,7 @@ export default function RootLayout({
         <AOSInit />
 
         <main id="main-wrapper">{children}</main>
-
+        <Footer />
         <ToastContainer
           position="bottom-right"
           autoClose={5000}

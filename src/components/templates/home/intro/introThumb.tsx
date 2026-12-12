@@ -11,7 +11,7 @@ export default function IntroThumb({
   image: string;
 }) {
   return (
-    <div className="bg-pureBackground shadow rounded-b-sm flex flex-col sm:flex-row justify-center items-start py-7 px-7 m-2.5 ">
+    <div className="card-solid rounded-b-sm flex flex-col sm:flex-row justify-center items-start py-7 px-7 m-2.5 ">
       <Image
         src={image}
         alt="academia"

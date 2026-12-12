@@ -1,6 +1,6 @@
 import CommentModel from "@/models/activity/comment.model";
 import connectToDB from "@/utils/db";
-import { getUserInfo } from "@/services";
+import { getUserInfo } from "@/services/user/user.service";
 
 export const getComments = async () => {
   try {

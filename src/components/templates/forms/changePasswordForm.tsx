@@ -11,6 +11,7 @@ import {
   changePasswordSchema,
   ChangePasswordInput,
 } from "@/schemas/user/changePassword.schema";
+import { SmTitle } from "@/components/modules/titles";
 
 export default function ChangePasswordForm() {
   const router = useRouter();
@@ -62,8 +63,9 @@ export default function ChangePasswordForm() {
   };
 
   return (
-    <div className="w-full max-w-100 rounded-sm bg-background p-10 shadow">
+    <div className="card-solid w-full max-w-100 p-10">
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
+        <SmTitle title="Change Password" className="py-5 text-primary"/>
         <Input
           {...register("currentPassword")}
           name="currentPassword"

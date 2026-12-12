@@ -5,7 +5,7 @@ import { CoursesType } from "@/types";
 import { Badge } from "@/components/modules/badge";
 import CourseLectures from "../modules/courseLectures";
 import Price from "../modules/price";
-import { getUserInfo } from "@/services";
+import { getUserInfo } from "@/services/user/user.service";
 import { Info } from "@/components/modules/info";
 import { ImageWrapper } from "@/components/modules/image";
 import { UserSmThumb } from "@/components/modules/user";
@@ -30,7 +30,7 @@ export default async function CourseList({
     purchasedCourses.some((item) => item.toString() === _id.toString());
 
   return (
-    <div className="relative rounded-sm bg-pureBackground shadow w-full xl:w-[calc(50%-20px)] h-40 flex">
+    <div className="card-solid relative w-full xl:w-[calc(50%-20px)] h-40 flex">
       {discountPercent > 0 && <Badge>{`${discountPercent}%`}</Badge>}
 
       <ImageWrapper image={image} className="h-40 w-60 rounded-l-sm">

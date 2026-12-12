@@ -20,7 +20,7 @@ export default function NavbarLink({
   return (
     <Link
       href={href}
-      className={`navbar-link relative px-4 h-8 my-auto ${active ? "active" : ""} ${className}`}
+      className={`navbar-link relative px-4 h-8 my-auto ${active ? "active-navbar-link" : ""} ${className}`}
 			onClick={closeMenuHandler}
     >
       {children}

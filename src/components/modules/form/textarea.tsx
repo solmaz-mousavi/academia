@@ -20,9 +20,9 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           defaultValue={defaultValue}
           onChange={onChange}
           onBlur={onBlur}
-          className="w-full h-30 outline-0 border border-grayForeground rounded-sm py-2.5 px-2 bg-grayBackground/50 focus:border-primary text-sm text-foreground"
+          className="input h-30"
         />
-        {error && <p className="text-red-600 text-sm font-light">{error}</p>}
+        {error && <p className="errorText">{error}</p>}
       </div>
     );
   },

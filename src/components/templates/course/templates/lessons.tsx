@@ -48,12 +48,12 @@ export default async function Lessons({
           ) : (
             <NoData
               title="There is not any lessons yet."
-              className="bg-pureBackground rounded-sm border border-gray/40"
+              className="card-solid"
             />
           )}
           <Comments comments={comments} courseID={courseID} />
         </div>
-        <div className="w-full xl:w-1/4 bg-pureBackground border border-gray/40 rounded-sm p-4">
+        <div className="card-solid w-full xl:w-1/4 p-4">
           <SmTitle title="Description:" />
           {lesson && <p className="description">{lesson.description}</p>}
           {lesson?.attachment && (
@@ -65,7 +65,7 @@ export default async function Lessons({
               Click To Download Attachments
             </a>
           )}
-          <Rate documentID={courseID} documentName="COURSE" />
+          <Rate documentID={courseID} documentName="COURSE" className="flex-center flex-col"/>
         </div>
       </div>
     </div>

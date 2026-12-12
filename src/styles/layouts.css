@@ -2,8 +2,25 @@
   .container {
     @apply w-full px-5 md:px-20 max-w-300;
   }
-  .card {
-    @apply bg-background/15 border border-background/50 rounded-lg p-4;
+  .card-translucent {
+    @apply bg-background/15 border border-background/50 rounded-md p-4;
+  }
+  .card-solid {
+    @apply rounded-md bg-pureBackground shadow-sm;
+  }
+  .card-blur {
+    @apply relative isolate;
+    &::after {
+      content: "";
+      @apply absolute inset-0 -z-1 bg-black/15 backdrop-blur-md pointer-events-none rounded-md shadow-sm;
+    }
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white/70 hover:text-white rounded-md text-base shadow-sm cursor-pointer;
+  }
+  .btn-light {
+    @apply bg-white text-primary/70 hover:text-primary rounded-md text-base shadow-sm cursor-pointer;
   }
 
   .description {
@@ -29,7 +46,7 @@
     @apply opacity-0 invisible group-hover:opacity-100 group-hover:visible absolute;
   }
   .input {
-    @apply w-full outline-0 border border-primary rounded-sm py-2.5 px-5 bg-grayForeground/90 transition focus:border-grayForeground text-sm text-foreground;
+    @apply w-full outline-0 border border-grayForeground rounded-md py-2.5 px-2 bg-grayBackground/50 focus:border-primary text-sm text-foreground;
   }
   .label {
     @apply text-foreground/70 text-sm;
@@ -51,8 +68,7 @@
     @apply w-5 h-5 rounded-sm shadow accent-primary;
   }
 
-  .error-text {
+  .errorText {
     @apply text-error text-sm font-light;
   }
-
 }

@@ -29,7 +29,7 @@ export default async function Rate({
   const initialScore = rate?.score ?? 0;
 
   return (
-    <div className={`flex-center flex-col pt-10 ${className}`}>
+    <div className={`pt-10 ${className}`}>
       {user ? (
         <>
           <SmTitle

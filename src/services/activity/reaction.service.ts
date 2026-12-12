@@ -7,7 +7,7 @@ import { DocumentName } from "@/types";
 import mongoose from "mongoose";
 import { ReactionDataType } from "@/types/activity/reaction.type";
 import connectToDB from "@/utils/db";
-import { getUserInfo } from "@/services";
+import { getUserInfo } from "@/services/user/user.service";
 
 export const updateDocumentReaction = async (
   documentID: string,

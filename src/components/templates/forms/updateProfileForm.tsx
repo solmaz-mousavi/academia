@@ -12,6 +12,7 @@ import {
   UpdateProfileInput,
   updateProfileSchema,
 } from "@/schemas/user/updateProfile.schema";
+import { SmTitle } from "@/components/modules/titles";
 
 type Props = {
   defaultValue: {
@@ -93,7 +94,8 @@ export default function UpdateProfileForm({ defaultValue, userID }: Props) {
   };
 
   return (
-    <div className="mx-auto w-full rounded-sm bg-background p-10 shadow">
+    <div className="card-solid mx-auto w-full p-10">
+      <SmTitle title="Edit your info" className="py-5 text-primary"/>
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-wrap">
         <div className="w-full md:w-1/2 px-5">
           <Input
@@ -154,7 +156,7 @@ export default function UpdateProfileForm({ defaultValue, userID }: Props) {
             <Button
               type="submit"
               disable={isSubmitting}
-              className="w-fit! px-6 mx-5"
+              className="mx-5"
             >
               Update Profile
             </Button>

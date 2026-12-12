@@ -3,8 +3,9 @@ import SectionTitle from "@/components/modules/titles/sectionTitle";
 import ArticleFiltering from "@/components/templates/article/articleFiltering/articleFiltering";
 import FilteredArticles from "@/components/templates/article/articleFiltering/FilteredArticles";
 import { SearchParams } from "next/dist/server/request/search-params";
-import { getArticles, getCategories } from "@/services";
 import NoData from "@/components/modules/noData/noData";
+import { getArticles } from "@/services/article/article.service";
+import { getCategories } from "@/services/course/category.service";
 
 export default async function Articles({
   searchParams,

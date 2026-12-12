@@ -4,7 +4,7 @@ import CourseModel from "@/models/course/course.model";
 import ArticleModel from "@/models/article/article.model";
 import { DocumentName } from "@/types";
 import connectToDB from "@/utils/db";
-import { getUserInfo } from "@/services";
+import { getUserInfo } from "@/services/user/user.service";
 
 export const updateDocumentScore = async (
   documentID: string,

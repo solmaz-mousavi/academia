@@ -9,7 +9,7 @@
 - [x] Project Architecture
 - [x] Database Connection
 - [x] Authentication (JWT)
-- [ ] Complete Public Website
+- [x] Complete Public Website
 - [ ] User Panel
 - [ ] Admin Panel
 - [ ] Teacher Panel
@@ -21,19 +21,19 @@
 # 1. Public Website
 
 ## Pages
-- [ ] Home
-- [ ] Courses
-- [ ] Course Details
-- [ ] Articles
-- [ ] Article Details
-- [ ] Team
-- [ ] About
-- [ ] Contact
+- [x] Home
+- [x] Courses
+- [x] Course Details
+- [x] Articles
+- [x] Article Details
+- [x] Team
+- [x] About
+- [x] Contact
 
 ## Features
 - [ ] Responsive Design
 - [ ] Search Courses
-- [ ] Filter Courses
+- [x] Filter Courses
 - [ ] Search Articles
 - [ ] SEO Optimization
 - [ ] Sitemap
@@ -44,25 +44,25 @@
 # 2. User Panel
 
 ## Dashboard
-- [ ] User Overview
-- [ ] Learning Statistics
-- [ ] Recent Activities
+- [x] User Overview
+- [x] Learning Statistics
+- [x] Recent Activities
 
 ## My Learning
-- [ ] Purchased Courses
-- [ ] Course Details
-- [ ] Video Player
-- [ ] Automatic Lesson Completion (80% watched)
-- [ ] Course Progress Tracking
-- [ ] Continue Learning
-- [ ] Completed Courses
+- [x] Purchased Courses
+- [x] Course Details
+- [x] Video Player
+- [x] Automatic Lesson Completion (80% watched)
+- [x] Course Progress Tracking
+- [x] Continue Learning
+- [x] Completed Courses
 
 ## User Account
-- [ ] Profile Management
-- [ ] Password Management
-- [ ] My Comments
-- [ ] My Ratings
-- [ ] Favorites / Wishlist
+- [x] Profile Management
+- [x] Password Management
+- [x] My Comments
+- [x] My Ratings
+- [x] Favorites / Wishlist
 - [ ] Notifications
 
 ---
@@ -161,10 +161,10 @@
 
 # 7. File Management
 
-- [ ] Choose Image Storage Service
+- [x] Choose Image Storage Service
 - [ ] Course Image Upload
 - [ ] Article Image Upload
-- [ ] User Profile Image Upload
+- [x] User Profile Image Upload
 - [ ] Video Storage Strategy
 - [ ] File Validation
 - [ ] File Size Restrictions
@@ -175,8 +175,8 @@
 
 - [x] JWT Authentication
 - [ ] Role-based Access Control
-- [ ] API Authorization
-- [ ] Zod Validation
+- [x] API Authorization
+- [x] Zod Validation
 - [ ] Secure File Uploads
 - [ ] Protected Routes
 - [ ] Input Sanitization

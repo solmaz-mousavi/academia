@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import axios from "axios";
 import { contactSchema } from "@/schemas";
+import { SmTitle } from "@/components/modules/titles";
 
 type ContactFormData = z.infer<typeof contactSchema>;
 
@@ -63,7 +64,8 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="w-full mx-auto p-10 px-10 bg-pureBackground rounded-sm shadow">
+    <div className="card-solid w-full mx-auto pb-10 px-10">
+      <SmTitle title="Contact Us" className="py-5 text-primary"/>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Input
           {...register("name")}

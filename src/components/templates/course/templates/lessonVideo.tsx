@@ -51,7 +51,7 @@ export default function LessonVideo({
           onTimeUpdate={handleTimeUpdate}
         ></video>
       ) : (
-        <div className="bg-foreground flex-center p-10 rounded-sm text-background text-wrap">
+        <div className="card-solid flex-center p-10 text-background text-wrap">
           There isn{"'"}t any video to show. Please select a lesson below.
         </div>
       )}

@@ -25,7 +25,7 @@ export default function StatusThumb({
   const Icon = iconMap[statusType];
   return (
     <div
-      className={`card blur-background shadow-lg after:rounded-lg flex justify-start items-center flex-col py-2 w-30 ${className}`}
+      className={`card-blur flex justify-start items-center flex-col py-2 w-30 ${className}`}
     >
       <Icon className="size-6 text-white" />
       <h4 className="uppercase font-normal text-sm/snug text-white/70 text-wrap pt-2">

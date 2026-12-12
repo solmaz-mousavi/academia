@@ -19,7 +19,7 @@ export default function ArticleList({
   createdAt,
 }: ArticlesType) {
   return (
-    <div className="relative rounded-sm bg-pureBackground shadow w-full xl:w-[calc(50%-20px)] h-40 flex">
+    <div className="card-solid relative w-full xl:w-[calc(50%-20px)] h-40 flex">
       <Badge color="primary" >{categoryID.title}</Badge>
 
       <ImageWrapper

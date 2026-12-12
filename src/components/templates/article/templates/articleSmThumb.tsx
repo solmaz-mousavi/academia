@@ -18,10 +18,10 @@ export default function ArticleSmThumb({
   createdAt,
 }: ArticlesType) {
   return (
-    <div className="relative rounded-sm bg-pureBackground shadow w-50 pb-3 h-90">
+    <div className="card-solid relative w-50 pb-3 h-90">
       <Badge color="primary">{categoryID.title}</Badge>
 
-      <ThumbImage image={image} sizes="320px" className="h-35 rounded-t-sm" />
+      <ThumbImage image={image} sizes="320px" className="h-35 rounded-t-md" />
       <div className="absolute top-0 left-0 right-0 h-35 bg-linear-to-b from-transparent via-black/15 to-black/60" />
 
       <div className="flex items-center gap-3 absolute left-2 top-29 z-20">

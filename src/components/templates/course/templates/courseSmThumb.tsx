@@ -15,10 +15,10 @@ export default async function CourseSmThumb({
   categoryID,
 }: CoursesType) {
   return (
-    <div className="relative rounded-sm bg-pureBackground shadow w-60 max-w-60 h-75 min-w-40">
+    <div className="card-solid relative w-60 max-w-60 h-75 min-w-40">
       {discountPercent > 0 && <Badge>{`${discountPercent}%`}</Badge>}
 
-      <ThumbImage image={image} sizes="300px" className="h-20 rounded-t-sm" />
+      <ThumbImage image={image} sizes="300px" className="h-20 rounded-t-md" />
 
       <div className="p-3">
         <p className="text-foreground font-semibold">{title}</p>

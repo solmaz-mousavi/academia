@@ -19,7 +19,7 @@ export default function ArticleThumb({
   createdAt,
 }: ArticlesType) {
   return (
-    <div className="relative rounded-sm bg-pureBackground shadow w-80 pb-3 h-105">
+    <div className="card-soli relative w-80 pb-3 h-105">
       <Badge color="primary">{categoryID.title}</Badge>
 
       <ImageWrapper image={image} className="h-40 rounded-t-sm">

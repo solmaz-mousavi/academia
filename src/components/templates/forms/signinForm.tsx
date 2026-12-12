@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import axios from "axios";
+import { SmTitle } from "@/components/modules/titles";
 
 type SigninFormData = z.infer<typeof signinSchema>;
 
@@ -62,7 +63,8 @@ export default function SigninForm() {
   };
 
   return (
-    <div className="w-full mx-auto pt-15 pb-2 px-10 bg-background rounded-sm shadow">
+    <div className="w-full mx-auto pb-2 px-10 bg-background rounded-sm shadow">
+      <SmTitle title="Login" className="py-5 text-primary"/>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Input
           {...register("username")}
@@ -81,11 +83,6 @@ export default function SigninForm() {
           Login
         </Button>
 
-        {/* {errors.root?.serverError && (
-          <p className="text-red-600 text-sm font-light">
-            {errors.root.serverError.message}
-          </p>
-        )} */}
       </form>
 
       <Link href="/signup">

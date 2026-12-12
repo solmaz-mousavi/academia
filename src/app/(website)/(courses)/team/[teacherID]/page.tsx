@@ -5,7 +5,8 @@ import { isValidObjectId } from "mongoose";
 import { Params } from "next/dist/server/request/params";
 import TeacherCourses from "@/components/templates/teacher/teacherCourses";
 import SmTitle from "@/components/modules/titles/smTitle";
-import { getTeachingCourses, getTeacherInfo } from "@/services";
+import { getTeacherInfo } from "@/services/user/user.service";
+import { getTeachingCourses } from "@/services/course/course.service";
 
 export default async function TeacherDetails({ params }: { params: Params }) {
   const teacherID = (await params).teacherID?.toString();
@@ -27,7 +28,7 @@ export default async function TeacherDetails({ params }: { params: Params }) {
         title={username}
         breadCrumpReplace={[{ value: _id.toString(), replace: username }]}
       />
-      <div className="container py-10 px-5 md:px-0">
+      <div className="container py-10">
         <TeacherInfo teacher={teacher} />
         <SmTitle
           title={`${username} is teaching ${teachingCourses.length} courses:`}

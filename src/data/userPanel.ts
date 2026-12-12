@@ -35,12 +35,6 @@ export const menuItems: NavbarType[] = [
     route: "/userpanel/activities",
     icon: LuHeart,
   },
-  {
-    _id: "69591f0b4351003a8066",
-    title: "My Comments",
-    route: "/userpanel/comments",
-    icon: LuMessageSquare,
-  },
 ];
 
 export const accountItems: NavbarType[] = [

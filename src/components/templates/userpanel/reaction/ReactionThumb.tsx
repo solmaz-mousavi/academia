@@ -29,7 +29,7 @@ export default function ReactionThumb({
   };
   const Icon = iconMap[documentName];
   return (
-    <div className="w-full flex items-center justify-between py-2 px-4 not-last:border-b not-last:border-gray/40">
+    <div className="card-solid my-2 px-4 w-full flex items-center justify-between py-2 not-last:border-b not-last:border-gray/40">
       <div className="flex items-center gap-2">
         <div className="bg-pureBackground p-2 rounded-full shadow-md">
           <Icon className="size-5 text-primary/70" />
@@ -48,9 +48,9 @@ export default function ReactionThumb({
 
       <div>
         {reaction === "DISLIKE" ? (
-          <LuThumbsDown className="text-red-600" />
+          <LuThumbsDown className="text-red-600 size-5" />
         ) : (
-          <LuThumbsUp className="text-green-600" />
+          <LuThumbsUp className="text-green-600 size-5" />
         )}
       </div>
     </div>
