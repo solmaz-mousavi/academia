@@ -1,5 +1,5 @@
 "use client";
-import { Input, Button } from "@/components/modules/form";
+import { Input, Button } from "@/components/modules/form-fields";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";

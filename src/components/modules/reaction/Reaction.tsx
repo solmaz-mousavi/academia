@@ -1,17 +1,15 @@
 import { ReactionModel } from "@/models";
-import { getUserInfo } from "@/services";
 import { AddReactionForm } from "@/components/templates/forms";
-import { DocumentName } from "@/types";
 import { SmTitle } from "../titles";
 import Link from "next/link";
+import { getUserInfo } from "@/services/user/user.service";
+import { ReactionProps } from "@/types";
 
 export default async function Reaction({
   documentID,
   documentName,
-}: {
-  documentID: string;
-  documentName: DocumentName | "COMMENT";
-}) {
+    className = "",
+}: ReactionProps) {
   const user = await getUserInfo();
   const like =
     user &&
@@ -25,11 +23,11 @@ export default async function Reaction({
   const initialLike = like?.reaction ?? undefined;
 
   return (
-    <div className="pt-10">
+    <div className={`pt-10 ${className}`}>
       <div className="flex-center flex-col">
         {user ? (
           <>
-            <SmTitle title="Like this course:" />
+            <SmTitle title={`Like this ${documentName.toLowerCase()}:`} />
             <AddReactionForm
               initialLike={initialLike}
               documentID={documentID}
@@ -38,7 +36,7 @@ export default async function Reaction({
           </>
         ) : (
           <Link href="/signin" className="text-primary">
-            Login to like this course.
+            Login to like this {documentName.toLowerCase()}.
           </Link>
         )}
       </div>

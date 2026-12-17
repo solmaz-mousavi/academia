@@ -1,1 +1,0 @@
-export {default as CounterUp} from "@/components/modules/counterUp/CounterUp";

@@ -34,8 +34,14 @@ export type TeachersType = {
 export type TeacherType = {
   _id: mongoose.Types.ObjectId;
   username: string;
-  email?:string;
+  email?: string;
   image?: string;
   education?: string;
   bio?: string;
+};
+
+export type UserSmThumbProps = {
+  image?: string;
+  username: string;
+  className?: string;
 };

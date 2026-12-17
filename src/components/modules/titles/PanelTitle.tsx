@@ -1,20 +1,19 @@
 import { hexco } from "@/configs/fonts";
+import { PanelTitleProps } from "@/types/components/header.type";
 
 export default function PanelTitle({
   title,
   description,
-}: {
-  title: string;
-  description?: string;
-}) {
+    className = "",
+}: PanelTitleProps) {
   return (
-    <div className="container py-10">
+    <div className={`pb-5 ${className}`}>
       <h2
-        className={`${hexco.className} text-white text-2xl md:text-5xl lg:text-5xl font-bold tracking-tight text-wrap`}
+        className={`${hexco.className} text-foreground/60 text-xl md:text-3xl lg:text-4xl font-bold tracking-tight text-wrap`}
       >
         {title}
       </h2>
-      {description && <p className="text-white/80">{description}</p>}
+      {description && <p className="textforeground/60">{description}</p>}
     </div>
   );
 }

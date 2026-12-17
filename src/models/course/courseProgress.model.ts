@@ -1,5 +1,19 @@
 import mongoose, { Schema } from "mongoose";
 
+const completedLessonSchema = new mongoose.Schema(
+  {
+    lessonID: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Lesson",
+      required: true,
+    },
+    completedAt: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  { _id: false },
+);
 const courseProgressSchema = new mongoose.Schema(
   {
     userID: {
@@ -14,13 +28,8 @@ const courseProgressSchema = new mongoose.Schema(
       required: true,
     },
 
-    completedLessonIDs: {
-      type: [
-        {
-          type: Schema.Types.ObjectId,
-          ref: "Lesson",
-        },
-      ],
+    completedLessons: {
+      type: [completedLessonSchema],
       default: [],
     },
   },

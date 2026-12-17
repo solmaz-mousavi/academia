@@ -4,8 +4,8 @@ import ReactionModel from "@/models/activity/reaction.model";
 import { validate } from "@/utils/validations";
 import { AddReactionInput, reactionSchema } from "@/schemas/activity/reaction.schema";
 import { getUserInfo } from "@/services/user/user.service";
-import { updateDocumentReaction } from "@/services/reaction.service";
 import mongoose from "mongoose";
+import { updateDocumentReaction } from "@/services/activity/reaction.service";
 
 export async function POST(req: NextRequest) {
   try {

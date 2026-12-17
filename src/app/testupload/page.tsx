@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import UploadField from "@/components/modules/upload/UploadField";
-import { UploadResult } from "@/types/shared/upload.type";
+import { UploadResult } from "@/types/form/upload.type";
 
 export default function TestUploadPage({id="6b11cb72f90a8207e1130e33"}:{id:string}) {
   const [image, setImage] = useState<UploadResult | null>(null);

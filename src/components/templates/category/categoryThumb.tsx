@@ -1,7 +1,6 @@
-import Image from "next/image";
-import { NoImage } from "@/components/modules/image";
 import { SmTitle } from "@/components/modules/titles";
 import { CategoriesType } from "@/types";
+import { ImageWrapper } from "@/components/ui/image";
 
 export default function CategoryThumb({
   category,
@@ -12,19 +11,15 @@ export default function CategoryThumb({
 
   return (
     <div className="card-solid flex-center flex-col py-12 w-50">
-      {image ? (
-        <Image
-          src={image}
-          alt={title}
-          width={120}
-          height={120}
-          className="w-15 h-15"
-        />
-      ) : (
-        <NoImage />
-      )}
+      <ImageWrapper
+        src={image}
+        alt={title}
+        sizes="120px"
+        className="w-15 h-15"
+      />
+
       <SmTitle title={title} />
-      <p className="description text-base font-semibold">
+      <p className="description text-base">
         {coursesCount} courses
       </p>
     </div>

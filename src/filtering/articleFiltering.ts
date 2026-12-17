@@ -1,5 +1,5 @@
-import { ArticlesType } from "@/types/article.type";
 import { DEFAULT_PERPAGE } from "@/configs/filters";
+import { ArticlesType } from "@/types";
 import { SearchParams } from "next/dist/server/request/search-params";
 
 export function articleFiltering(

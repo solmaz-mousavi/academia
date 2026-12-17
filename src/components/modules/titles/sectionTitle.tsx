@@ -1,12 +1,10 @@
+import { SectionTitleProps } from "@/types/components/header.type";
+
 export default function SectionTitle({
   topTitle,
   mainTitle,
-  className,
-}: {
-  topTitle?: string;
-  mainTitle?: string;
-  className?: string;
-}) {
+  className="",
+}: SectionTitleProps) {
   return (
     <div className={`pt-10 ${className}`}>
       {topTitle && (

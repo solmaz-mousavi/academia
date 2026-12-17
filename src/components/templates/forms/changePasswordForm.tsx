@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { LuEye, LuEyeOff } from "react-icons/lu";
-import { Input, Button } from "@/components/modules/form";
+import { Input, Button } from "@/components/modules/form-fields";
 import {
   changePasswordSchema,
   ChangePasswordInput,

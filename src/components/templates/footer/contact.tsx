@@ -8,7 +8,7 @@ export default function Contact() {
     <div className="w-full sm:w-1/2 xl:w-1/4 p-3">
 			<SmTitle title="Have a Question?" />
 			
-      <div className="flex items-start gap-2 mb-5">
+      <div className="flex items-center gap-2 mb-5">
         <FaLocationPin className="text-primary text-lg" />
         <p className="description">
           203 Fake St. Mountain View, San Francisco, California, USA

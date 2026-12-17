@@ -1,8 +1,8 @@
 import Link from "next/link";
-import CategoryThumb from "../category/categoryThumb";
-import SectionTitle from "@/components/modules/titles/sectionTitle";
+import CategoryThumb from "../category/CategoryThumb";
+import SectionTitle from "@/components/modules/titles/SectionTitle";
 import { getCategories } from "@/services/course/category.service";
-import NoData from "@/components/modules/noData/noData";
+import NoData from "@/components/ui/no-data/NoData";
 
 export default async function Category() {
   const categories = await getCategories();

@@ -1,39 +1,27 @@
-import Image from "next/image";
-import { NoProfile } from "@/components/modules/image";
-import { SmTitle } from "@/components/modules/titles";
-import { LinkToDetails } from "@/components/modules/links";
+import { ImageWrapper } from "@/components/ui/image";
 import { TeachersType } from "@/types";
+import Link from "next/link";
 
 export default function TeacherThumb({ teacher }: { teacher: TeachersType }) {
   const { _id, username, image, education, teachingCoursesCount } = teacher;
 
   return (
-    <div className="card-solid relative flex flex-col justify-start items-center pb-15 h-110 min-w-60 w-60 text-center">
-      <div className="flex-center w-full h-70 rounded-t-md overflow-hidden mb-2.5 relative">
-        {image ? (
-          <Image
-            src={image}
-            alt={username}
-            fill={true}
-            className="object-cover"
-            sizes="360px"
-          />
-        ) : (
-          <NoProfile />
-        )}
-      </div>
-      <SmTitle title={username} />
-      {education && <p className="description mb-2">{education}</p>}
-      <p className="description text-base">
-        {teachingCoursesCount || "no "} courses
-      </p>
-      <div className="absolute bottom-4 right-4">
-        <LinkToDetails
-          route={`/team/${_id}`}
-          title="See More Details"
-          className="text-primary"
-        />
-      </div>
-    </div>
+    <Link href={`/team/${_id}`} className="overflow-hidden rounded-md">
+      <ImageWrapper
+        className="w-60 h-90 hover:scale-105 transition duration-500" filter="gradient"
+        src={image}
+      >
+        <p className="card-solid absolute top-3 left-3 px-3 py-2 description text-primary">
+          {username}
+        </p>
+        <div className="absolute bottom-3 right-3">
+          {education && <p className="description text-white">{education}</p>}
+
+          <p className="description text-white">
+            {teachingCoursesCount || "no "} courses
+          </p>
+        </div>
+      </ImageWrapper>
+    </Link>
   );
 }

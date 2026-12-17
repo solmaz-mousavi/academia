@@ -1,4 +1,4 @@
-import CounterUp from "@/components/modules/counterUp/CounterUp";
+import CounterUp from "@/components/ui/counter-up/CounterUp";
 import Image from "next/image";
 
 export default function StatusThumb({

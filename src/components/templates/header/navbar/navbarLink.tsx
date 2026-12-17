@@ -1,13 +1,7 @@
 "use client";
+import { NavbarLinkProps } from "@/types/components/header.type";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-type NavbarLinkProps = {
-  href: string;
-	closeMenuHandler?: ()=> void;
-  children: React.ReactNode;
-	className?:string;
-};
 
 export default function NavbarLink({
   href,

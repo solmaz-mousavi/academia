@@ -1,5 +1,4 @@
-import Sidebar from "@/components/modules/sidebar/Sidebar";
-
+import Sidebar from "@/components/templates/sidebar/Sidebar";
 
 export default function UserPanelLayout({
   children,
@@ -7,12 +6,12 @@ export default function UserPanelLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex student-background bg-fixed min-h-screen">
-      <Sidebar />
-
-      <div className="min-w-0 flex-1">
-        {children}
+    <div className="flex min-h-screen bg-background">
+      <div className="shrink-0">
+        <Sidebar />
       </div>
+
+      <div className="min-w-0 flex-1">{children}</div>
     </div>
   );
 }

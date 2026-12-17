@@ -1,26 +1,21 @@
-import { Badge } from "@/components/modules/badge";
+import { Badge } from "@/components/ui/badge";
 import { SmTitle } from "@/components/modules/titles";
-import { Info } from "@/components/modules/info";
+import { Info } from "@/components/ui/info";
 import { Score } from "@/components/modules/score";
-import { ImageWrapper } from "@/components/modules/image";
+import { ImageWrapper } from "@/components/ui/image";
 import { UserSmThumb } from "@/components/modules/user";
 import { AddReactionForm } from "@/components/templates/forms";
-import CourseLectures from "../modules/courseLectures";
-import Price from "../modules/price";
-import { CourseType, ReactionType } from "@/types";
+import CourseLectures from "../modules/CourseLectures";
+import Price from "../modules/Price";
 import Link from "next/link";
+import { CourseInfoProps } from "@/types/course/courseProps.type";
 
 export default async function CourseInfo({
   course,
   purchased = false,
   initialLike,
   className,
-}: {
-  course: CourseType;
-  purchased?: boolean;
-  initialLike?: ReactionType;
-  className?: string;
-}) {
+}: CourseInfoProps) {
   const {
     _id,
     title,
@@ -41,7 +36,7 @@ export default async function CourseInfo({
     <div className="container">
       <div className="flex gap-5 flex-col items-center md:flex-row md:items-start">
         <div className="relative w-full md:w-3/5 lg:w-1/2">
-          <ImageWrapper image={image} sizes="500px" className="h-60 rounded-sm">
+          <ImageWrapper src={image} sizes="500px" className="h-60 rounded-sm" filter="gradient">
             <div className="absolute left-2 bottom-2 flex items-center gap-4 flex-wrap pt-2">
               <AddReactionForm
                 initialLike={initialLike}
@@ -49,7 +44,8 @@ export default async function CourseInfo({
                 documentName="COURSE"
                 likeCount={reaction?.likeCount || 0}
                 dislikeCount={reaction?.dislikeCount || 0}
-                className="text-white text-base"
+                likeClassName="text-white text-base"
+                dislikeClassName="text-white text-base"
               />
               <Link href="#addComment">
                 <Info
@@ -58,7 +54,7 @@ export default async function CourseInfo({
                   className="*:text-white"
                 />
               </Link>
-              <Score score={score} />
+              <Score score={score} className="*:text-white" />
             </div>
           </ImageWrapper>
         </div>

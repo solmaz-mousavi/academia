@@ -1,8 +1,13 @@
 import connectToDB from "@/utils/db";
 import CourseModel from "@/models/course/course.model";
 import CourseProgressModel from "@/models/course/courseProgress.model";
-import { CourseProgress, CoursesType, CourseType } from "@/types/course/course.type";
+import {
+  CourseProgress,
+  CoursesType,
+  CourseType,
+} from "@/types/course/course.type";
 import { getUserInfo } from "@/services/user/user.service";
+import mongoose from "mongoose";
 
 export const getDiscountCourses = async (limit = 4): Promise<CoursesType[]> => {
   try {
@@ -106,7 +111,7 @@ export const getTeachingCourses = async (
   }
 };
 
-export const getUserPurchasedCourses = async (): Promise<CourseProgress[]> => {
+export const getUserCourses = async (): Promise<CourseProgress[]> => {
   try {
     await connectToDB();
 
@@ -147,7 +152,7 @@ export const getUserPurchasedCourses = async (): Promise<CourseProgress[]> => {
       );
 
       const completedLessons: number =
-        courseProgress?.completedLessonIDs.length || 0;
+        courseProgress?.completedLessons.length || 0;
 
       const progress = totalLessons
         ? Math.round((completedLessons / totalLessons) * 100)
@@ -164,4 +169,167 @@ export const getUserPurchasedCourses = async (): Promise<CourseProgress[]> => {
     console.log(error);
     return [];
   }
+};
+
+export const getUserPurchasedCourses = async (): Promise<CourseProgress[]> => {
+  try {
+    await connectToDB();
+
+    const user = await getUserInfo();
+    if (!user) return [];
+
+    const courses: CoursesType[] = await CourseModel.find({
+      _id: { $in: user.purchasedCourseIDs },
+    })
+      .select("title")
+      .populate({
+        path: "topics",
+        select: "_id",
+        populate: {
+          path: "lessons",
+          select: "_id duration",
+        },
+      })
+      .lean({ virtuals: true });
+
+    const progressList = await CourseProgressModel.find({
+      userID: user._id,
+      courseID: { $in: courses.map((course) => course._id) },
+    }).lean();
+
+    return courses.map((course) => {
+      const totalLessons = course.topics.reduce(
+        (total, topic) => total + topic.lessons.length,
+        0,
+      );
+
+      const courseProgress = progressList.find(
+        (item) => item.courseID.toString() === course._id.toString(),
+      );
+
+      const completedLessons: number =
+        courseProgress?.completedLessons.length || 0;
+
+      const progress = totalLessons
+        ? Math.round((completedLessons / totalLessons) * 100)
+        : 0;
+
+      return {
+        ...course,
+        totalLessons,
+        completedLessons,
+        progress,
+      };
+    });
+  } catch (error) {
+    console.log(error);
+    return [];
+  }
+};
+
+export const getLimitedUserPurchasedCourses = async (): Promise<
+  CourseProgress[]
+> => {
+  try {
+    await connectToDB();
+
+    const user = await getUserInfo();
+    if (!user) return [];
+
+    const courses: CoursesType[] = await CourseModel.find({
+      _id: { $in: user.purchasedCourseIDs },
+    })
+      .limit(2)
+      .select("title")
+      .populate("categoryID", "title")
+      .populate({
+        path: "topics",
+        select: "_id",
+        populate: {
+          path: "lessons",
+          select: "_id duration",
+        },
+      })
+      .lean({ virtuals: true });
+
+    const progressList = await CourseProgressModel.find({
+      userID: user._id,
+      courseID: { $in: courses.map((course) => course._id) },
+    }).lean();
+
+    return courses.map((course) => {
+      const totalLessons = course.topics.reduce(
+        (total, topic) => total + topic.lessons.length,
+        0,
+      );
+
+      const courseProgress = progressList.find(
+        (item) => item.courseID.toString() === course._id.toString(),
+      );
+
+      const completedLessons: number =
+        courseProgress?.completedLessons.length || 0;
+
+      const progress = totalLessons
+        ? Math.round((completedLessons / totalLessons) * 100)
+        : 0;
+
+      return {
+        ...course,
+        totalLessons,
+        completedLessons,
+        progress,
+      };
+    });
+  } catch (error) {
+    console.log(error);
+    return [];
+  }
+};
+
+export const getMonthlyCourseProgress = async (userID: string) => {
+  await connectToDB();
+
+  const sixMonthsAgo = new Date();
+  sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 5);
+  sixMonthsAgo.setDate(1);
+  sixMonthsAgo.setHours(0, 0, 0, 0);
+
+  const result = await CourseProgressModel.aggregate([
+    { $match: { userID: new mongoose.Types.ObjectId(userID) } },
+    { $unwind: "$completedLessons" },
+    { $match: { "completedLessons.completedAt": { $gte: sixMonthsAgo } } },
+    {
+      $group: {
+        _id: {
+          year: { $year: "$completedLessons.completedAt" },
+          month: { $month: "$completedLessons.completedAt" },
+        },
+        count: { $sum: 1 },
+      },
+    },
+    { $sort: { "_id.year": 1, "_id.month": 1 } },
+  ]);
+
+  const monthlyData = Array.from({ length: 6 }, (_, index) => {
+  const date = new Date();
+  date.setDate(1);
+  date.setHours(0, 0, 0, 0);
+  date.setMonth(date.getMonth() - (5 - index));
+
+  const year = date.getFullYear();
+  const month = date.getMonth() + 1;
+
+  const item = result.find(
+    (item) => item._id.year === year && item._id.month === month,
+  );
+
+  return {
+    month: date.toLocaleString("en-US", { month: "short" }),
+    year,
+    count: item?.count ?? 0,
+  };
+});
+
+return monthlyData;
 };

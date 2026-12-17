@@ -1,10 +1,10 @@
-import InvalidData from "@/components/modules/noData/invalidData";
+import InvalidData from "@/components/ui/no-data/InvalidData";
 import PageTitle from "@/components/modules/titles/pageTitle";
-import TeacherInfo from "@/components/templates/teacher/teacherInfo";
+import TeacherInfo from "@/components/templates/teacher/TeacherInfo";
 import { isValidObjectId } from "mongoose";
 import { Params } from "next/dist/server/request/params";
-import TeacherCourses from "@/components/templates/teacher/teacherCourses";
-import SmTitle from "@/components/modules/titles/smTitle";
+import TeacherCourses from "@/components/templates/teacher/TeacherCourses";
+import SmTitle from "@/components/modules/titles/SmTitle";
 import { getTeacherInfo } from "@/services/user/user.service";
 import { getTeachingCourses } from "@/services/course/course.service";
 

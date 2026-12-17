@@ -1,8 +1,8 @@
 import PageTitle from "@/components/modules/titles/pageTitle";
-import CourseFiltering from "@/components/templates/course/courseFiltering/courseFiltering";
-import FilteredCourses from "@/components/templates/course/courseFiltering/filteredCourses";
+import CourseFiltering from "@/components/templates/course/course-filtering/CourseFiltering";
+import FilteredCourses from "@/components/templates/course/course-filtering/FilteredCourses";
 import { getFinalPrice, SearchParams } from "@/filtering/courseFiltering";
-import NoData from "@/components/modules/noData/noData";
+import NoData from "@/components/ui/no-data/NoData";
 import { getCourses } from "@/services/course/course.service";
 import { getCategories } from "@/services/course/category.service";
 

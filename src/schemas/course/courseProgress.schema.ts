@@ -1,12 +1,12 @@
 import { z } from "zod";
-import { objectIdSchema, arrayOfObjectIdSchema } from "@/schemas";
+import { objectIdSchema } from "@/schemas";
 
 
 // Server-side validation
 export const courseProgressSchema = z.object({
   userID: objectIdSchema,
   courseID: objectIdSchema,
-  completedLessonIDs: arrayOfObjectIdSchema,
+  lessonID: objectIdSchema,
 });
 
 // Client-side validation

@@ -1,4 +1,4 @@
-import StatusThumb from "./statusThumb";
+import StatusThumb from "./StatusThumb";
 import UserModel from "@/models/user/user.model";
 import CourseModel from "@/models/course/course.model";
 import ArticleModel from "@/models/article/article.model";

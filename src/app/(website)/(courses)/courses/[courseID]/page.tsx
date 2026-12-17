@@ -1,7 +1,7 @@
 import PageTitle from "@/components/modules/titles/pageTitle";
-import CourseInfo from "@/components/templates/course/templates/courseInfo";
-import InvalidData from "@/components/modules/noData/invalidData";
-import Lessons from "@/components/templates/course/templates/lessons";
+import CourseInfo from "@/components/templates/course/templates/CourseInfo";
+import InvalidData from "@/components/ui/no-data/InvalidData";
+import Lessons from "@/components/templates/course/templates/Lessons";
 import { Params } from "next/dist/server/request/params";
 import  { isValidObjectId } from "mongoose";
 import { SearchParams } from "next/dist/server/request/search-params";

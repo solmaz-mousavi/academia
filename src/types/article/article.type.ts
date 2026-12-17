@@ -12,7 +12,7 @@ export type ArticlesType = {
   score: number;
   reaction: ReactionDataType;
   createdAt: Date;
-  categoryID: CategoryBasicType ;
+  categoryID: CategoryBasicType;
   authorID: avatarType;
   commentsCount: number;
 };

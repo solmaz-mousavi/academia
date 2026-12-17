@@ -1,5 +1,5 @@
 "use client";
-import { Input, Textarea, Button } from "@/components/modules/form";
+import { Input, Textarea, Button } from "@/components/modules/form-fields";
 import { UploadField } from "@/components/modules/upload";
 import { UploadValue } from "@/types";
 import { useRouter } from "next/navigation";
@@ -13,21 +13,12 @@ import {
   updateProfileSchema,
 } from "@/schemas/user/updateProfile.schema";
 import { SmTitle } from "@/components/modules/titles";
+import { UpdateProfileFormProps } from "../../../types/form/formProps.type";
 
-type Props = {
-  defaultValue: {
-    username: string;
-    email?: string;
-    phone?: string;
-    bio?: string;
-    education?: string;
-    image?: string;
-    imagePublicID?: string;
-  };
-  userID: string;
-};
-
-export default function UpdateProfileForm({ defaultValue, userID }: Props) {
+export default function UpdateProfileForm({
+  defaultValue,
+  userID,
+}: UpdateProfileFormProps) {
   const router = useRouter();
 
   const {
@@ -95,7 +86,7 @@ export default function UpdateProfileForm({ defaultValue, userID }: Props) {
 
   return (
     <div className="card-solid mx-auto w-full p-10">
-      <SmTitle title="Edit your info" className="py-5 text-primary"/>
+      <SmTitle title="Edit your info" className="py-5 text-primary" />
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-wrap">
         <div className="w-full md:w-1/2 px-5">
           <Input
@@ -153,11 +144,7 @@ export default function UpdateProfileForm({ defaultValue, userID }: Props) {
             placeholder="Education"
           />
           <div className="w-full flex justify-end">
-            <Button
-              type="submit"
-              disable={isSubmitting}
-              className="mx-5"
-            >
+            <Button type="submit" disable={isSubmitting} className="mx-5">
               Update Profile
             </Button>
           </div>

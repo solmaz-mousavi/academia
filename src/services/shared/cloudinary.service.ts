@@ -1,4 +1,4 @@
-import { ResourceType, UploadFolder } from "@/types/shared/upload.type";
+import { ResourceType, UploadFolder } from "@/types/form/upload.type";
 import cloudinary from "@/utils/cloudinary";
 
 export const generateUploadSignature = (folder: UploadFolder) => {

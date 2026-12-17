@@ -1,4 +1,4 @@
-import { NavbarType } from "@/types/shared/navbar.type";
+import { NavbarType } from "@/types/components/header.type";
 import {
   LuHouse,
   LuGraduationCap,

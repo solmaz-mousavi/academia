@@ -1,19 +1,23 @@
-import { CoursesType, ParamName } from "@/types/course/course.type";
-import { DEFAULT_PERPAGE } from "@/configs/filters";
-import { CourseProgress } from "@/services/course.service";
-
-export type SearchParams = Record<
+import {
+  CourseProgress,
+  CoursesType,
   ParamName,
-  string | string[] | undefined
->;
-export const getFinalPrice = (course: CoursesType) => course.price * (1 - course.discountPercent / 100);
+} from "@/types";
+import { DEFAULT_PERPAGE } from "@/configs/filters";
+
+export type SearchParams = Record<ParamName, string | string[] | undefined>;
+export const getFinalPrice = (course: CoursesType) =>
+  course.price * (1 - course.discountPercent / 100);
 export function courseFiltering(
   data: CoursesType[],
   searchParams: SearchParams,
 ) {
   const search = searchParams.search?.toString().trim().toLowerCase();
   const page = Math.max(1, Math.floor(Number(searchParams.page) || 1));
-  const perPage = Math.min(50, Math.max(1, Math.floor(Number(searchParams.perPage) || DEFAULT_PERPAGE)));  
+  const perPage = Math.min(
+    50,
+    Math.max(1, Math.floor(Number(searchParams.perPage) || DEFAULT_PERPAGE)),
+  );
   const category = searchParams.category;
   const sortBy = searchParams.sortBy;
   const hasDiscount = searchParams.hasDiscount;
@@ -38,7 +42,7 @@ export function courseFiltering(
         data = data.sort((a, b) => getFinalPrice(b) - getFinalPrice(a));
         break;
       case "min price":
-        data = data.sort((a, b) =>  getFinalPrice(a) - getFinalPrice(b));
+        data = data.sort((a, b) => getFinalPrice(a) - getFinalPrice(b));
         break;
 
       default:
@@ -49,9 +53,7 @@ export function courseFiltering(
     data = data.filter((item) => item.discountPercent > 0);
   }
   if (!Number.isNaN(maxPrice) && searchParams.maxPrice !== undefined) {
-    data = data.filter(
-      (item) => getFinalPrice(item) <= maxPrice
-    );
+    data = data.filter((item) => getFinalPrice(item) <= maxPrice);
   }
 
   const dataLength = data.length;
@@ -67,7 +69,10 @@ export function courseStatusFiltering(
 ) {
   const search = searchParams.search?.toString().trim().toLowerCase();
   const page = Math.max(1, Math.floor(Number(searchParams.page) || 1));
-  const perPage = Math.min(50, Math.max(1, Math.floor(Number(searchParams.perPage) || DEFAULT_PERPAGE)));
+  const perPage = Math.min(
+    50,
+    Math.max(1, Math.floor(Number(searchParams.perPage) || DEFAULT_PERPAGE)),
+  );
   const category = searchParams.category;
   const status = searchParams.status;
 
@@ -78,12 +83,14 @@ export function courseStatusFiltering(
   if (category && category !== "all") {
     data = data.filter((item) => item.categoryID.title === category);
   }
-  
+
   if (status && status !== "all") {
-    if(status === "completed"){
+    if (status === "completed") {
       data = data.filter((item) => item.progress == 100);
-    } else if(status === "inprogress") {
-      data = data.filter((item) => item.progress < 100);
+    } else if (status === "notstarted") {
+      data = data.filter((item) => item.progress == 0);
+    } else if (status === "inprogress") {
+      data = data.filter((item) => item.progress < 100 && item.progress > 0);
     }
   }
 

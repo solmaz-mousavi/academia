@@ -1,19 +1,15 @@
 import { RateForm } from "@/components/templates/forms";
 import { RateModel } from "@/models";
 import { getUserInfo } from "@/services/user/user.service";
-import { DocumentName } from "@/types";
 import { SmTitle } from "../titles";
 import Link from "next/link";
+import { RateProps } from "@/types";
 
 export default async function Rate({
   documentID,
   documentName,
   className = "",
-}: {
-  documentID: string;
-  documentName: DocumentName;
-  className?: string;
-}) {
+}: RateProps) {
   const user = await getUserInfo();
 
   const rate =
@@ -33,7 +29,7 @@ export default async function Rate({
       {user ? (
         <>
           <SmTitle
-            title={`${initialScore > 0 ? "Your score is here." : "Rate this course:"}`}
+            title={`${initialScore > 0 ? "Your score is here." : `Rate this ${documentName.toLowerCase()}:`}`}
           />
           <RateForm
             initialScore={initialScore}
@@ -43,7 +39,7 @@ export default async function Rate({
         </>
       ) : (
         <Link href="/signin" className="text-primary">
-          Login to rate this course.
+          Login to rate this {documentName.toLowerCase()}.
         </Link>
       )}
     </div>

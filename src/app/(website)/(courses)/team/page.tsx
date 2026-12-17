@@ -1,8 +1,8 @@
 import PageTitle from "@/components/modules/titles/pageTitle";
-import TeacherThumb from "@/components/templates/teacher/teacherThumb";
-import SectionTitle from "@/components/modules/titles/sectionTitle";
+import TeacherThumb from "@/components/templates/teacher/TeacherThumb";
+import SectionTitle from "@/components/modules/titles/SectionTitle";
 import { getTeachers } from "@/services/user/user.service";
-import NoData from "@/components/modules/noData/noData";
+import NoData from "@/components/ui/no-data/NoData";
 
 async function Team() {
   const teachers = await getTeachers();

@@ -1,11 +1,7 @@
 "use client";
+import { DropDownProps } from "@/types/components/header.type";
 import { useEffect, useRef, useState } from "react";
 import { FaBars } from "react-icons/fa";
-
-type DropDownProps = {
-  className?: string;
-  children: React.ReactNode;
-};
 
 export default function DropDown({ className = "", children }: DropDownProps) {
   const [showMenu, setShowMenu] = useState(false);

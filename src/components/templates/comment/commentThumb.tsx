@@ -1,4 +1,4 @@
-import { Info } from "@/components/modules/info";
+import { Info } from "@/components/ui/info";
 import { CommentType } from "@/types";
 import { UserSmThumb } from "@/components/modules/user";
 

@@ -1,7 +1,7 @@
 import PageTitle from "@/components/modules/titles/pageTitle";
-import SectionTitle from "@/components/modules/titles/sectionTitle";
-import Intro from "@/components/templates/home/intro/intro";
-import Status from "@/components/templates/home/status/status";
+import SectionTitle from "@/components/modules/titles/SectionTitle";
+import Intro from "@/components/templates/home/intro/Intro";
+import Status from "@/components/templates/home/status/Status";
 
 function About() {
   return (

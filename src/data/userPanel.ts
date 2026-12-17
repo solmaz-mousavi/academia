@@ -1,4 +1,4 @@
-import { NavbarType } from "@/types/shared/navbar.type";
+import { NavbarType } from "@/types/components/header.type";
 import {
   LuLayoutDashboard,
   LuBookOpen,
@@ -8,6 +8,7 @@ import {
   LuBell,
   LuSettings,
   LuHouse,
+  LuMail,
 } from "react-icons/lu";
 
 export const menuItems: NavbarType[] = [
@@ -48,6 +49,12 @@ export const accountItems: NavbarType[] = [
     _id: "695e760189092c6d0a33",
     title: "Tickets",
     route: "/userpanel/tickets",
+    icon: LuMail,
+  },
+  {
+    _id: "695e760179092c6d0a33",
+    title: "Notifications",
+    route: "/userpanel/nofifications",
     icon: LuBell,
   },
   {

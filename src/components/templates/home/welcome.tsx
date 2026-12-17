@@ -1,4 +1,4 @@
-import LinkToDetails from "@/components/modules/links/linkToDetails";
+import LinkToDetails from "@/components/ui/links/LinkToDetails";
 
 export default function Welcome() {
   return (
@@ -29,12 +29,12 @@ export default function Welcome() {
           <LinkToDetails
             title="get started now"
             route="/courses"
-            className="btn-primary w-50 h-12 *:text-base"
+            className="btn-primary justify-center w-50 h-12 *:text-base *:text-background hover:*:text-white"
           />
           <LinkToDetails
             title="view courses"
             route="/courses"
-            className="btn-light w-50 h-12 *:text-base"
+            className="btn-light justify-center w-50 h-12 *:text-base *:text-primary/60 hover:*:text-primary"
           />
         </div>
       </div>

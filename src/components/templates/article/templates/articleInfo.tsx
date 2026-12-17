@@ -1,21 +1,17 @@
-import { Info } from "@/components/modules/info";
+import { Info } from "@/components/ui/info";
 import { Score } from "@/components/modules/score";
 import { SmTitle } from "@/components/modules/titles";
 import { AddReactionForm } from "@/components/templates/forms";
 import { UserSmThumb } from "@/components/modules/user";
-import { ArticleType, ReactionType } from "@/types";
-import { ImageWrapper } from "@/components/modules/image";
+import { ImageWrapper } from "@/components/ui/image";
 import Link from "next/link";
+import { ArticleInfoProps } from "../../../../types/article/articleProps.type";
 
 export default function ArticleInfo({
   article,
   initialLike,
   className,
-}: {
-  article: ArticleType;
-  initialLike?: ReactionType;
-  className?: string;
-}) {
+}:ArticleInfoProps) {
   const {
     _id,
     title,
@@ -32,7 +28,7 @@ export default function ArticleInfo({
     <>
       <div className="flex gap-5 flex-col items-center md:flex-row md:items-start">
         <div className="relative w-full md:w-3/5 lg:w-1/2">
-          <ImageWrapper image={image} sizes="500px" className="h-80 rounded-sm">
+          <ImageWrapper src={image} sizes="500px" className="h-80 rounded-sm">
             <div className="absolute left-2 bottom-2 flex items-center gap-4 flex-wrap pt-2">
               <AddReactionForm
                 initialLike={initialLike}

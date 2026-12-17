@@ -1,6 +1,6 @@
-import NoData from "@/components/modules/noData/noData";
-import TeacherThumb from "../teacher/teacherThumb";
-import SectionTitle from "@/components/modules/titles/sectionTitle";
+import NoData from "@/components/ui/no-data/NoData";
+import TeacherThumb from "../teacher/TeacherThumb";
+import SectionTitle from "@/components/modules/titles/SectionTitle";
 import { getTeachers } from "@/services/user/user.service";
 
 export default async function Teacher() {

@@ -4,7 +4,7 @@ import RateModel from "@/models/activity/rate.model";
 import { validate } from "@/utils/validations";
 import { AddRateInput, rateSchema } from "@/schemas/activity/rate.schema";
 import { getUserInfo } from "@/services/user/user.service";
-import { updateDocumentScore } from "@/services/rate.service";
+import { updateDocumentScore } from "@/services/activity/rate.service";
 
 export async function POST(req: NextRequest) {
   try {

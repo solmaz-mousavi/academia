@@ -1,14 +1,10 @@
-import { Dispatch, SetStateAction } from "react";
+import { ToggleFilterBtnProps } from "@/types";
 
 export default function ToggleFilterBtn({
   showFilter,
   setShowFilter,
-  className,
-}: {
-  showFilter: boolean;
-  setShowFilter: Dispatch<SetStateAction<boolean>>;
-  className?:string;
-}) {
+  className="",
+}: ToggleFilterBtnProps) {
   return (
     <button
       onClick={() => {

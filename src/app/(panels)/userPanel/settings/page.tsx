@@ -1,6 +1,6 @@
-import SmTitle from "@/components/modules/titles/smTitle";
-import ChangePasswordForm from "@/components/templates/forms/changePasswordForm";
-import LogoutAll from "@/components/templates/userpanel/logoutAll/LogoutAll";
+import SmTitle from "@/components/modules/titles/SmTitle";
+import ChangePasswordForm from "@/components/templates/forms/ChangePasswordForm";
+import LogoutAll from "@/components/templates/userpanel/profile/LogoutAll";
 
 export default function Settings() {
   return (

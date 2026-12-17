@@ -5,9 +5,9 @@ import { z } from "zod";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import axios from "axios";
-import { DocumentName } from "@/types";
 import { addRateSchema } from "@/schemas";
 import { FaRegStar, FaStar } from "react-icons/fa";
+import { RateFormProps } from "../../../types/form/formProps.type";
 
 type RateFormData = z.infer<typeof addRateSchema>;
 
@@ -15,19 +15,16 @@ export default function RateForm({
   initialScore = 0,
   documentName,
   documentID,
-}: {
-  initialScore?: number;
-  documentName: DocumentName;
-  documentID: string;
-}) {
+  className,
+}: RateFormProps) {
   const router = useRouter();
 
   const {
     control,
     handleSubmit,
-    setError,
+
     setValue,
-    formState: { errors, isSubmitting },
+    formState: { isSubmitting },
   } = useForm<RateFormData>({
     resolver: zodResolver(addRateSchema),
     defaultValues: {
@@ -57,14 +54,6 @@ export default function RateForm({
 
       const result = error.response?.data;
 
-      if (result?.errors?.score?.[0]) {
-        setError("score", {
-          type: "server",
-          message: result.errors.score[0],
-        });
-        return;
-      }
-
       toast.error(result?.message || "Rating failed. Please try again.");
     }
   };
@@ -86,15 +75,12 @@ export default function RateForm({
             }
             aria-label={`Rate ${item} out of 5`}
           >
-            {item <= score ? <FaStar className="text-primary size-6 cursor-pointer" /> : <FaRegStar className="text-primary size-6 cursor-pointer" />}
+            {item <= score ? <FaStar className={`text-primary text-xl cursor-pointer ${className}`} /> : <FaRegStar className={`text-primary text-xl cursor-pointer ${className}`} />}
           </button>
         ))}
 
-        {errors.score?.message && (
-          <p className="text-red-500 text-sm">{errors.score.message}</p>
-        )}
       </form>
-        <p className="text-primary"> ( {score} )</p>
+        <p className={`text-primary text-xl ${className}`}> ( {score} )</p>
     </div>
   );
 }

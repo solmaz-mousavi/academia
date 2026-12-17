@@ -1,9 +1,9 @@
-export {default as CheckboxFilter} from "@/components/modules/filters/checkboxFilter";
+export {default as CheckboxFilter} from "@/components/modules/filters/filter-items/CheckboxFilter";
 export {default as CourseStatusFilter} from "@/components/modules/filters/CourseStatusFilter";
-export {default as FilterTop} from "@/components/modules/filters/filterTop";
-export {default as NumberFilter} from "@/components/modules/filters/numberFilter";
-export {default as RangeFilter} from "@/components/modules/filters/rangeFilter";
-export {default as SearchFilter} from "@/components/modules/filters/searchFilter";
-export {default as SelectFilter} from "@/components/modules/filters/selectFilter";
-export {default as ToggleFilterBtn} from "@/components/modules/filters/toggleFilterBtn";
-export {default as View} from "@/components/modules/filters/view";
+export {default as FilterTop} from "@/components/modules/filters/FilterTop";
+export {default as NumberFilter} from "@/components/modules/filters/filter-items/NumberFilter";
+export {default as RangeFilter} from "@/components/modules/filters/filter-items/RangeFilter";
+export {default as SearchFilter} from "@/components/modules/filters/filter-items/SearchFilter";
+export {default as SelectFilter} from "@/components/modules/filters/filter-items/SelectFilter";
+export {default as ToggleFilterBtn} from "@/components/modules/filters/ToggleFilterBtn";
+export {default as View} from "@/components/modules/filters/View";

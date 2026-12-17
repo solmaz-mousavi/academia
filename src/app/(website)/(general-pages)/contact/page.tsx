@@ -1,4 +1,4 @@
-import ContactForm from "@/components/templates/forms/contactForm";
+import ContactForm from "@/components/templates/forms/ContactForm";
 
 function Contact() {
   return (

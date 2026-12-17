@@ -13,14 +13,14 @@ export default function ActivitiesTabs() {
   const pathname = usePathname();
 
   return (
-    <div className=" p-4 flex items-center">
+    <div className="ps-5 flex items-center">
       {tabs.map((tab) => {
         return (
           <Link
             key={tab.href}
             href={tab.href}
-            className={`px-6 py-4 navbar-link ${
-              pathname === tab.href ? "active-navbar-link" : ""
+            className={`px-6 py-1 text-foreground/60 cursor-pointer ${
+              pathname === tab.href ? "rounded-t-md bg-pureBackground" : ""
             }`}
           >
             {tab.label}

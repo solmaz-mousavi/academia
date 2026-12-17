@@ -3,7 +3,6 @@ import { inter } from "@/configs/fonts";
 import AOSInit from "@/utils/aos";
 import "./globals.css";
 import { ToastContainer } from "react-toastify";
-import Footer from "@/components/templates/footer/footer";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -20,9 +19,7 @@ export default function RootLayout({
     <html lang="en" dir="ltr">
       <body className={`${inter.className} min-w-85 min-h-screen`}>
         <AOSInit />
-
         <main id="main-wrapper">{children}</main>
-        <Footer />
         <ToastContainer
           position="bottom-right"
           autoClose={5000}

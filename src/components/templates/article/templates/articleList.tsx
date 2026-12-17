@@ -1,31 +1,32 @@
-import { Badge } from "@/components/modules/badge";
-import { Info } from "@/components/modules/info";
-import { LinkToDetails } from "@/components/modules/links";
+import { Badge } from "@/components/ui/badge";
+import { Info } from "@/components/ui/info";
+import { LinkToDetails } from "@/components/ui/links";
 import { Score } from "@/components/modules/score";
 import { SmTitle } from "@/components/modules/titles";
 import { ArticlesType } from "@/types";
-import { ImageWrapper } from "@/components/modules/image";
+import { ImageWrapper } from "@/components/ui/image";
 
-export default function ArticleList({
-  _id,
-  title,
-  image,
-  description,
-  categoryID,
-  authorID,
-  score = 0,
-  reaction,
-  commentsCount = 0,
-  createdAt,
-}: ArticlesType) {
+export default function ArticleList({ article }: { article: ArticlesType }) {
+  const {
+    _id,
+    title,
+    image,
+    description,
+    categoryID,
+    authorID,
+    score = 0,
+    reaction,
+    commentsCount = 0,
+    createdAt,
+  } = article;
   return (
     <div className="card-solid relative w-full xl:w-[calc(50%-20px)] h-40 flex">
-      <Badge color="primary" >{categoryID.title}</Badge>
+      <Badge color="primary">{categoryID.title}</Badge>
 
       <ImageWrapper
-        image={image}
+        src={image}
         sizes="160px"
-        className="h-40 w-40 rounded-l-sm"
+        className="h-40 w-40 rounded-r-none"
       >
         <div className="flex items-center gap-4 absolute left-2 bottom-2 z-20">
           <Info

@@ -1,14 +1,11 @@
+import { PriceProps } from "@/types/course/courseProps.type";
+
 export default function Price({
   purchased = false,
   price,
   discountPercent = 0,
   className,
-}: {
-  purchased?: boolean;
-  price: number;
-  discountPercent?: number;
-  className?: string;
-}) {
+}: PriceProps) {
   return (
     <div
       className={`btn-primary flex justify-center items-center gap-5 ${className}`}

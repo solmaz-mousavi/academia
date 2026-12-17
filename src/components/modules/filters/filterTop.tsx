@@ -1,13 +1,12 @@
 import { SearchFilter, View } from "@/components/modules/filters";
-import { FilterHandler } from "@/types";
+import { FilterTopProps } from "@/types";
 
 export default function FilterTop({
   filterHandler,
-}: {
-  filterHandler: FilterHandler;
-}) {
+  className = "",
+}: FilterTopProps) {
   return (
-    <div className="flex justify-between">
+    <div className={`flex justify-between ${className}`}>
       <View filterHandler={filterHandler} />
 
       <SearchFilter

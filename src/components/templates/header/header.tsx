@@ -1,8 +1,8 @@
-import Navbar from "./navbar/navbar";
-import HeaderLogo from "./headerLogo/headerLogo";
-import HeaderAuth from "./headerAuth/headerAuth";
-import MobileNavbar from "./navbar/mobileNavbar";
-import DropDown from "./navbar/dropDown";
+import Navbar from "./navbar/Navbar";
+import HeaderLogo from "./header-logo/HeaderLogo";
+import HeaderAuth from "./header-auth/HeaderAuth";
+import MobileNavbar from "./navbar/MobileNavbar";
+import DropDown from "./navbar/DropDown";
 
 export default function Header() {
   return (

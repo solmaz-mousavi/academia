@@ -1,1 +1,0 @@
-export {default as Badge} from "@/components/modules/badge/badge";

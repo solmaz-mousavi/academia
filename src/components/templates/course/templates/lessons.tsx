@@ -1,10 +1,10 @@
 import { SmTitle, SectionTitle } from "@/components/modules/titles";
-import LessonVideo from "./lessonVideo";
-import LessonDetails from "./lessonDetails";
-import { TopicType, CommentType } from "@/types";
+import LessonVideo from "./LessonVideo";
+import LessonDetails from "./LessonDetails";
 import { Comments } from "@/components/templates/comment";
 import { Rate } from "@/components/modules/score";
-import { NoData } from "@/components/modules/noData";
+import { NoData } from "@/components/ui/no-data";
+import { LessonsProps } from "@/types/course/courseProps.type";
 
 export default async function Lessons({
   courseID,
@@ -12,13 +12,7 @@ export default async function Lessons({
   topics,
   purchased = false,
   comments,
-}: {
-  courseID: string;
-  lessonID?: string;
-  topics: TopicType[];
-  purchased?: boolean;
-  comments: CommentType[];
-}) {
+}: LessonsProps) {
   let lesson;
   for (const topic of topics) {
     lesson = topic.lessons.find((item) => item._id?.toString() === lessonID);

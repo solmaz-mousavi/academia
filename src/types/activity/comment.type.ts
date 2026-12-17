@@ -11,3 +11,9 @@ export type CommentType = {
   createdAt: Date;
   userID: avatarType & { role: RoleType };
 };
+
+export type CommentsProps = {
+  comments: CommentType[];
+  courseID: string;
+  className?: string;
+};

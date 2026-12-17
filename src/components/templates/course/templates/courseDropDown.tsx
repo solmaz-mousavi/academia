@@ -1,23 +1,14 @@
 "use client";
 import { useState } from "react";
 import { FaArrowDown } from "react-icons/fa";
-import mongoose from "mongoose";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { CourseDropDownProps } from "@/types/course/courseProps.type";
 
 export default function CourseDropDown({
   item,
   links,
   className,
-}: {
-  item: { order: number; title: string };
-  links: {
-    _id: mongoose.Types.ObjectId;
-    order: number;
-    title: string;
-    duration: number;
-  }[];
-  className?: string;
-}) {
+}: CourseDropDownProps) {
   const [showMenu, setShowMenu] = useState(false);
   const orderedLessons = links.sort((a, b) => a.order - b.order);
   const router = useRouter();

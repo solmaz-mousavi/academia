@@ -1,1 +1,0 @@
-export {default as LinkToDetails} from "@/components/modules/links/linkToDetails"

@@ -1,14 +1,13 @@
 "use client";
+import { BreadCrumpProps } from "@/types/components/header.type";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BsArrowRight } from "react-icons/bs";
 
-export type BreadCrumpReplace = { value: string; replace: string };
 export default function BreadCrump({
   breadCrumpReplace,
-}: {
-  breadCrumpReplace?: BreadCrumpReplace[];
-}) {
+  className = "",
+}: BreadCrumpProps) {
   const pathname = usePathname();
   let pathnameValue = pathname;
 
@@ -21,7 +20,7 @@ export default function BreadCrump({
   const pathnameValueArray = pathnameValue.split("/");
 
   return (
-    <div className="text-sm md:text-base font-medium text-foreground/80 flex items-center flex-wrap gap-2 uppercase">
+    <div className={`text-sm md:text-base font-medium text-foreground/80 flex items-center flex-wrap gap-2 uppercase ${className}`}>
       <Link href="/">home</Link>
       <BsArrowRight />
       {pathnameArray.map(
@@ -33,7 +32,7 @@ export default function BreadCrump({
               </Link>
               {pathnameArray.length - 1 !== index && <BsArrowRight />}
             </div>
-          )
+          ),
       )}
     </div>
   );

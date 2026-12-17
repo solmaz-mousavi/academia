@@ -1,4 +1,4 @@
-import CourseDropDown from "./courseDropDown";
+import CourseDropDown from "./CourseDropDown";
 import { TopicType } from "@/types";
 
 export default function LessonDetails({

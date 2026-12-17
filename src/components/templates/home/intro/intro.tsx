@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { intro } from "@/data/intro";
-import IntroThumb from "./introThumb";
-import SectionTitle from "@/components/modules/titles/sectionTitle";
+import IntroThumb from "./IntroThumb";
+import SectionTitle from "@/components/modules/titles/SectionTitle";
 
 export default function Intro() {
   return (

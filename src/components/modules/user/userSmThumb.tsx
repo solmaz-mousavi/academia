@@ -1,28 +1,21 @@
-import { NoProfile } from "@/components/modules/image";
-import Image from "next/image";
+import ImageWrapper from "@/components/ui/image/Image-wrapper/ImageWrapper";
+import { UserSmThumbProps } from "@/types/user/user.type";
 
 export default function UserSmThumb({
   image,
   username,
-}: {
-  image?: string;
-  username: string;
-}) {
+  className = "",
+}: UserSmThumbProps) {
   return (
-    <div className="flex items-center gap-2.5 py-2">
-      {image ? (
-        <Image
-          src={image}
-          alt={username}
-          width={60}
-          height={60}
-          className="rounded-full w-8 h-8"
-        />
-      ) : (
-        <NoProfile />
-      )}
+    <div className={`flex items-center gap-2.5 py-2 ${className}`}>
+      <ImageWrapper
+        src={image}
+        alt={username}
+        sizes="60px"
+        className="rounded-full! w-8 h-8"
+      />
 
-      <p className="text-foreground/70 text-sm text-wrap font-light tracking-tight">
+      <p className="text-foreground/80 text-sm text-wrap font-light tracking-tight">
         {username}
       </p>
     </div>

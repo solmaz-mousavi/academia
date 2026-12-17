@@ -1,9 +1,9 @@
 import PageTitle from "@/components/modules/titles/pageTitle";
-import SectionTitle from "@/components/modules/titles/sectionTitle";
-import ArticleFiltering from "@/components/templates/article/articleFiltering/articleFiltering";
-import FilteredArticles from "@/components/templates/article/articleFiltering/FilteredArticles";
+import SectionTitle from "@/components/modules/titles/SectionTitle";
+import ArticleFiltering from "@/components/templates/article/article-filtering/ArticleFiltering";
+import FilteredArticles from "@/components/templates/article/article-filtering/FilteredArticles";
 import { SearchParams } from "next/dist/server/request/search-params";
-import NoData from "@/components/modules/noData/noData";
+import NoData from "@/components/ui/no-data/NoData";
 import { getArticles } from "@/services/article/article.service";
 import { getCategories } from "@/services/course/category.service";
 

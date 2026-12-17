@@ -4,7 +4,7 @@ import UserModel from "@/models/user/user.model";
 import { getUserInfo } from "@/services/user/user.service";
 import { deleteFile } from "@/services/shared/cloudinary.service";
 import { validate } from "@/utils/validations";
-import { editProfileSchema } from "@/schemas/user/updateProfile.schema";
+import { updateProfileSchema } from "@/schemas";
 
 export async function PATCH(req: NextRequest) {
   try {
@@ -17,7 +17,7 @@ export async function PATCH(req: NextRequest) {
     }
 
     const body = await req.json();
-    const validation = validate(editProfileSchema, body);
+    const validation = validate(updateProfileSchema, body);
 
     if (!validation.success) {
       return NextResponse.json({ errors: validation.errors }, { status: 422 });

@@ -16,9 +16,7 @@ export default function FooterLogo() {
         necessary regelialia.
       </p>
 
-      <div className="flex gap-2">
-        <Social />
-      </div>
+      <Social />
     </div>
   );
 }

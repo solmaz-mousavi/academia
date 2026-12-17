@@ -1,3 +1,4 @@
+import { HeaderUserSmThumbProps } from "@/types/components/header.type";
 import Image from "next/image";
 import Link from "next/link";
 import { FaUser } from "react-icons/fa";
@@ -6,13 +7,8 @@ export default async function HeaderUserSmThumb({
   image,
   username,
   route,
-  className,
-}: {
-  image?: string;
-  username: string;
-  route: string;
-  className?: string;
-}) {
+  className="",
+}: HeaderUserSmThumbProps) {
   return (
     <Link
       href={route}

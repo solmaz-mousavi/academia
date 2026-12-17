@@ -54,4 +54,13 @@
       @apply absolute inset-0 -z-1 bg-black/15 backdrop-blur-md pointer-events-none;
     }
   }
+  .bg-blue {
+    background-image:
+      radial-gradient(
+        ellipse at 72% 65%,
+        rgba(40, 85, 90, 0.35),
+        transparent 42%
+      ),
+      linear-gradient(180deg, #a9ccd3 0%, #a5c8cf 55%, #96bdc4 100%);
+  }
 }

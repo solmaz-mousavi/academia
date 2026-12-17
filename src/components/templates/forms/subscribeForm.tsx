@@ -7,7 +7,7 @@ import { z } from "zod";
 import { subscribeSchema } from "@/schemas";
 import axios from "axios";
 import { useRouter } from "next/navigation";
-import {Input} from "@/components/modules/form";
+import {Input} from "@/components/modules/form-fields";
 
 type SubscribeFormData = z.infer<typeof subscribeSchema>;
 
@@ -55,7 +55,7 @@ export default function SubscribeForm() {
   return (
     <div>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="flex border-b-2 border-b-background/50 px-1 pt-5">
+        <div className="flex border-b-2 border-background/50 px-1 *:p-0">
           <Input
             {...register("email")}
             name="email"

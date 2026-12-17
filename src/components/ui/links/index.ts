@@ -1,0 +1,1 @@
+export {default as LinkToDetails} from "@/components/ui/links/LinkToDetails"

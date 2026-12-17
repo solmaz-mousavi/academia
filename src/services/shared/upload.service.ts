@@ -3,7 +3,7 @@ import {
   ResourceType,
   UploadFolder,
   UploadResult,
-} from "@/types/shared/upload.type";
+} from "@/types/form/upload.type";
 
 type UploadOptions = {
   file: File;

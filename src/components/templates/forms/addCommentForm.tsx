@@ -4,20 +4,17 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import { Button, Textarea } from "@/components/modules/form";
+import { Button, Textarea } from "@/components/modules/form-fields";
 import axios from "axios";
-import { DocumentName } from "@/types";
 import { addCommentSchema } from "@/schemas";
+import { AddDocumentProps } from "../../../types/form/formProps.type";
 
 type CommentFormData = z.infer<typeof addCommentSchema>;
 
 export default function AddCommentForm({
   documentName,
   documentID,
-}: {
-  documentName: DocumentName;
-  documentID: string;
-}) {
+}: AddDocumentProps) {
   const router = useRouter();
 
   const {

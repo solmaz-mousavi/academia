@@ -1,17 +1,19 @@
 import { Score } from "@/components/modules/score";
-import { LinkToDetails } from "@/components/modules/links";
+import { LinkToDetails } from "@/components/ui/links";
 import { SmTitle } from "@/components/modules/titles";
 import { CoursesType } from "@/types";
-import { Badge } from "@/components/modules/badge";
-import CourseLectures from "../modules/courseLectures";
-import Price from "../modules/price";
+import { Badge } from "@/components/ui/badge";
+import CourseLectures from "../modules/CourseLectures";
+import Price from "../modules/Price";
 import { getUserInfo } from "@/services/user/user.service";
-import { Info } from "@/components/modules/info";
-import { ImageWrapper } from "@/components/modules/image";
+import { Info } from "@/components/ui/info";
+import { ImageWrapper } from "@/components/ui/image";
 import { UserSmThumb } from "@/components/modules/user";
 
 export default async function CourseList({
-  _id,
+course
+}: {course:CoursesType}) {
+  const {  _id,
   title,
   image,
   price,
@@ -22,8 +24,7 @@ export default async function CourseList({
   score = 0,
   reaction,
   commentsCount = 0,
-  studentsCount = 0,
-}: CoursesType) {
+  studentsCount = 0,} = course;
   const purchasedCourses = (await getUserInfo())?.purchasedCourseIDs;
   const purchased =
     purchasedCourses &&
@@ -33,7 +34,7 @@ export default async function CourseList({
     <div className="card-solid relative w-full xl:w-[calc(50%-20px)] h-40 flex">
       {discountPercent > 0 && <Badge>{`${discountPercent}%`}</Badge>}
 
-      <ImageWrapper image={image} className="h-40 w-60 rounded-l-sm">
+      <ImageWrapper src={image} className="h-40 w-60 rounded-r-none" filter="gradient">
         <div className="flex items-center gap-4 absolute left-2 bottom-2 z-20">
           <Info
             value={reaction?.likeCount || 0}
@@ -79,7 +80,7 @@ export default async function CourseList({
       <LinkToDetails
         title="enroll now!"
         route={`/courses/${_id}`}
-        className="absolute bottom-4 right-4 text-primary"
+        className="absolute bottom-4 right-4 *:text-primary"
       />
     </div>
   );

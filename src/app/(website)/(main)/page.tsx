@@ -1,10 +1,10 @@
-import Article from "@/components/templates/home/article";
-import Category from "@/components/templates/home/category";
-import Course from "@/components/templates/home/course";
-import Intro from "@/components/templates/home/intro/intro";
-import Status from "@/components/templates/home/status/status";
-import Teacher from "@/components/templates/home/teacher";
-import Welcome from "@/components/templates/home/welcome";
+import Article from "@/components/templates/home/Article";
+import Category from "@/components/templates/home/Category";
+import Course from "@/components/templates/home/Course";
+import Intro from "@/components/templates/home/intro/Intro";
+import Status from "@/components/templates/home/status/Status";
+import Teacher from "@/components/templates/home/Teacher";
+import Welcome from "@/components/templates/home/Welcome";
 
 export default function Home() {
   return (

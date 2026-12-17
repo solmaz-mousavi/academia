@@ -1,15 +1,14 @@
 import { hexco } from "@/configs/fonts";
-import BreadCrump, { BreadCrumpReplace } from "./breadCrump";
+import BreadCrump from "./BreadCrump";
+import {  PageTitleProps } from "@/types/components/header.type";
 
 export default function PageTitle({
   title,
   breadCrumpReplace,
-}: {
-  title: string;
-  breadCrumpReplace?: BreadCrumpReplace[];
-}) {
+    className = "",
+}: PageTitleProps) {
   return (
-    <div className="student-background pt-20 h-50">
+    <div className={`bg-blue pt-20 h-50 ${className}`}>
       <div
         className="container bg-black/60 sm:bg-transparent"
         data-aos="fade-up"

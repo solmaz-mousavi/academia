@@ -1,17 +1,19 @@
 import {Score} from "@/components/modules/score";
-import {LinkToDetails} from "@/components/modules/links";
+import {LinkToDetails} from "@/components/ui/links";
 import {SmTitle} from "@/components/modules/titles";
 import { CoursesType } from "@/types";
-import {Badge} from "@/components/modules/badge";
-import CourseLectures from "../modules/courseLectures";
-import Price from "../modules/price";
+import {Badge} from "@/components/ui/badge";
+import CourseLectures from "../modules/CourseLectures";
+import Price from "../modules/Price";
 import { getUserInfo } from "@/services/user/user.service";
-import {Info} from "@/components/modules/info";
-import {ImageWrapper} from "@/components/modules/image";
+import {Info} from "@/components/ui/info";
+import {ImageWrapper} from "@/components/ui/image";
 import { UserSmThumb } from "@/components/modules/user";
 
 export default async function CourseThumb({
-  _id,
+course
+}: {course:CoursesType}) {
+  const {  _id,
   title,
   image,
   price,
@@ -22,8 +24,7 @@ export default async function CourseThumb({
   score = 0,
   reaction,
   commentsCount = 0,
-  studentsCount = 0,
-}: CoursesType) {
+  studentsCount = 0,} = course
   const purchasedCourses = (await getUserInfo())?.purchasedCourseIDs;
   const purchased =
     purchasedCourses &&
@@ -33,8 +34,8 @@ export default async function CourseThumb({
     <div className="card-solid relative w-75 max-w-75 h-110 min-w-40">
       {discountPercent > 0 && <Badge >{`${discountPercent}%`}</Badge>}
 
-      <ImageWrapper image={image} className="h-30 rounded-t-sm">
-        <div className="px-3 flex items-center gap-4 absolute top-24 z-20">
+      <ImageWrapper src={image} className="h-30 rounded-b-none" filter="gradient">
+        <div className="flex items-center gap-4 absolute top-24 z-20">
           <Info
             value={reaction?.likeCount || 0}
             infoType="like"
@@ -53,7 +54,7 @@ export default async function CourseThumb({
         </div>
       </ImageWrapper>
 
-      <div className="px-6 py-3">
+      <div className="px-4 py-3">
         <SmTitle title={title} />
         <p className="description">{categoryID.title}</p>
         <Score score={score} />
@@ -72,7 +73,7 @@ export default async function CourseThumb({
       <LinkToDetails
         title="enroll now!"
         route={`/courses/${_id}`}
-        className="absolute bottom-4 right-4 text-primary"
+        className="absolute bottom-4 right-4 *:text-primary"
       />
     </div>
   );

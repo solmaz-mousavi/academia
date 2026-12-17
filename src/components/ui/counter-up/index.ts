@@ -1,0 +1,1 @@
+export {default as CounterUp} from "@/components/ui/counter-up/CounterUp";

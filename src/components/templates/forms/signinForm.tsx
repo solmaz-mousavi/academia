@@ -1,5 +1,5 @@
 "use client";
-import {Input, Button} from "@/components/modules/form";
+import {Input, Button} from "@/components/modules/form-fields";
 import { signinSchema } from "@/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";

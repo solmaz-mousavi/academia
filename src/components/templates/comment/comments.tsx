@@ -1,18 +1,14 @@
 import { SmTitle } from "@/components/modules/titles";
-import { CommentType } from "@/types";
-import CommentThumb from "./commentThumb";
-import { LinkToDetails } from "@/components/modules/links";
+import CommentThumb from "./CommentThumb";
+import { LinkToDetails } from "@/components/ui/links";
 import { AddCommentForm } from "../forms";
+import { CommentsProps } from "@/types/activity/comment.type";
 
 export default function Comments({
   comments,
   courseID,
   className = "",
-}: {
-  comments: CommentType[];
-  courseID: string;
-  className?: string;
-}) {
+}: CommentsProps) {
   return (
     <div className={`pt-10 ${className}`}>
       <SmTitle title="Last Comments:" />

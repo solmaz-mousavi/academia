@@ -1,24 +1,20 @@
-import { ThumbImage } from "@/components/modules/image";
+import { ImageWrapper } from "@/components/ui/image";
 import { SmTitle } from "@/components/modules/titles";
-import { TeacherType } from "@/types";
+import { TeacherInfoProps } from "@/types/components/sidebar.type";
 
 export default async function TeacherInfo({
   teacher,
   className,
-}: {
-  teacher: TeacherType;
-  className?: string;
-}) {
+}: TeacherInfoProps) {
   const { username, email, image, education, bio } = teacher;
 
   return (
     <>
       <div className="flex gap-5 flex-col items-center md:flex-row md:items-start">
         <div className="w-full sm:w-40">
-          <ThumbImage
-            image={image}
+          <ImageWrapper
+            src={image}
             sizes="500px"
-            position="top"
             className="h-40 rounded-sm"
           />
         </div>

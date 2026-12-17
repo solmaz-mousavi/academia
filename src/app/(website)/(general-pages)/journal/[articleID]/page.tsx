@@ -1,8 +1,8 @@
 import PageTitle from "@/components/modules/titles/pageTitle";
-import ArticleInfo from "@/components/templates/article/templates/articleInfo";
-import Comments from "@/components/templates/comment/comments";
+import ArticleInfo from "@/components/templates/article/templates/ArticleInfo";
+import Comments from "@/components/templates/comment/Comments";
 import Rate from "@/components/modules/score/Rate";
-import InvalidData from "@/components/modules/noData/invalidData";
+import InvalidData from "@/components/modules/no-data/InvalidData";
 import ReactionModel from "@/models/activity/reaction.model";
 import { Params } from "next/dist/server/request/params";
 import { isValidObjectId } from "mongoose";

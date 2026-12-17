@@ -4,26 +4,6 @@ import { ReactionDataType } from "@/types";
 import { CommentType } from "@/types";
 import { CategoryBasicType } from "@/types";
 
-export type ParamName =
-  | "view"
-  | "search"
-  | "page"
-  | "perPage"
-  | "category"
-  | "sortBy"
-  | "hasDiscount"
-  | "maxPrice"
-  | "status";
-
-export type CourseStatus = "all" | "inprogress" | "completed";
-
-export type FilterHandlerType<T extends string> = (
-  paramName: ParamName,
-  value: T,
-) => void;
-
-export type ResetFilterHandlerType = (paramName: ParamName) => void;
-
 export type LessonType = {
   _id: mongoose.Types.ObjectId;
   title: string;
@@ -78,3 +58,5 @@ export type CourseProgress = CoursesType & {
   completedLessons: number;
   progress: number;
 };
+
+export type CourseStatus = "all" | "notstarted" | "inprogress" | "completed";

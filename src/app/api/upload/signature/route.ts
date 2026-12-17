@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getUserInfo } from "@/services/user/user.service";
 import { generateUploadSignature } from "@/services/shared/cloudinary.service";
-import { UploadFolder } from "@/types/shared/upload.type";
+import { UploadFolder } from "@/types/form/upload.type";
 
 const allowedFolders = [
   "academia/courses/thumbnails",

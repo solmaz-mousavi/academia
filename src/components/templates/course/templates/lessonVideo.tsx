@@ -1,17 +1,13 @@
 "use client";
-import { LessonType } from "@/types";
 import { useRef } from "react";
 import axios from "axios";
+import { LessonVideoProps } from "@/types/course/courseProps.type";
 
 export default function LessonVideo({
   lesson,
   purchased = false,
   courseID,
-}: {
-  lesson: LessonType;
-  purchased?: boolean;
-  courseID: string;
-}) {
+}: LessonVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const completedRef = useRef(false);
   const handleTimeUpdate = async () => {
@@ -25,7 +21,7 @@ export default function LessonVideo({
       completedRef.current = true;
 
       try {
-        await axios.post("/api/progress", {
+        await axios.post("/api/course/progress", {
           courseID,
           lessonID: lesson._id.toString(),
         });

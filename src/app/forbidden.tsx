@@ -1,4 +1,4 @@
-import ErrorView from "@/components/modules/error/ErrorView";
+import ErrorView from "@/components/ui/error/ErrorView";
 import PageTitle from "@/components/modules/titles/pageTitle";
 
 export default function Forbidden() {

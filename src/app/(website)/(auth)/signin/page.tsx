@@ -1,4 +1,4 @@
-import SigninForm from "@/components/templates/forms/signinForm";
+import SigninForm from "@/components/templates/forms/SigninForm";
 
 export default function Signin() {
   return (

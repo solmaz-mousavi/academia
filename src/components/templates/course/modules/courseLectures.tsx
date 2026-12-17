@@ -1,13 +1,10 @@
-import { Info } from "@/components/modules/info";
-import { TopicBasicType } from "@/types";
+import { Info } from "@/components/ui/info";
+import { CourseLecturesProps } from "@/types/course/courseProps.type";
 
 export default function CourseLectures({
   topics,
   className,
-}: {
-  topics: TopicBasicType[];
-  className?: string;
-}) {
+}: CourseLecturesProps) {
   let duration = 0;
   let lectures = 0;
   topics.forEach((item) => {

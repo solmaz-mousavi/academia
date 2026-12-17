@@ -12,7 +12,7 @@ export default function UploadField({
   value,
   onChange,
   maxSizeMB,
-  className,
+  className="",
 }: UploadFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 

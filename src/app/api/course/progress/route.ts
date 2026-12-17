@@ -27,8 +27,10 @@ export async function POST(req: NextRequest) {
     const result = validate(courseProgressSchema, {
       userID: user._id.toString(),
       courseID: body.courseID,
-      completedLessonIDs: [body.lessonID],
+      lessonID: body.lessonID,
     });
+
+    
 
     if (!result.success) {
       return NextResponse.json(
@@ -42,7 +44,7 @@ export async function POST(req: NextRequest) {
 
     await connectToDB();
 
-    const { userID, courseID, completedLessonIDs } = result.data;
+    const { userID, courseID, lessonID } = result.data;
 
     // Check course access
     const hasAccess = user.purchasedCourseIDs.some(
@@ -59,7 +61,7 @@ export async function POST(req: NextRequest) {
     // valid course and lesson
     const [course, lesson] = await Promise.all([
       CourseModel.findById(courseID),
-      LessonModel.findById(completedLessonIDs[0]),
+      LessonModel.findById(lessonID),
     ]);
 
     if (!course || !lesson) {
@@ -82,28 +84,59 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Save progress
-    const progress = await CourseProgressModel.findOneAndUpdate(
-      { userID: user._id, courseID },
-      {
-        $addToSet: {
-          completedLessonIDs: completedLessonIDs[0],
-        },
-      },
-      {
-        upsert: true,
-        new: true,
-        setDefaultsOnInsert: true,
-      },
-    );
 
-    return NextResponse.json(
-      {
-        message: "Lesson completed successfully.",
-        data: progress,
+    // Ensure CourseProgress document exists
+await CourseProgressModel.findOneAndUpdate(
+  { userID, courseID },
+  {
+    $setOnInsert: {
+      userID,
+      courseID,
+      completedLessons: [],
+    },
+  },
+  {
+    upsert: true,
+    new: true,
+    setDefaultsOnInsert: true,
+  },
+);
+
+// Add lesson if not already completed
+const updateResult = await CourseProgressModel.updateOne(
+  {
+    userID,
+    courseID,
+    "completedLessons.lessonID": {
+      $ne: lesson._id,
+    },
+  },
+  {
+    $push: {
+      completedLessons: {
+        lessonID: lesson._id,
+        completedAt: new Date(),
       },
-      { status: 200 },
-    );
+    },
+  },
+);
+
+// Get updated progress
+const progress = await CourseProgressModel.findOne({
+  userID,
+  courseID,
+});
+
+return NextResponse.json(
+  {
+    message: updateResult.modifiedCount
+      ? "Lesson completed successfully."
+      : "Lesson was already completed.",
+    data: progress,
+  },
+  { status: 200 },
+);
+
   } catch (error) {
     console.error("Complete lesson error:", error);
 

@@ -55,6 +55,7 @@ const ticketSchema = new Schema(
 ticketSchema.index({ userID: 1, createdAt: -1 });
 ticketSchema.index({ status: 1, createdAt: -1 });
 
-const TicketModel = mongoose.models.Ticket || mongoose.model("Ticket", ticketSchema);
+const TicketModel =
+  mongoose.models.Ticket || mongoose.model("Ticket", ticketSchema);
 
 export default TicketModel;
