@@ -34,3 +34,11 @@ export type UpdateProfileFormProps = {
   };
   userID: string;
 };
+
+export type UploadProfileFormProps = {
+  defaultValue: {
+    image?: string;
+    imagePublicID?: string;
+  };
+  userID: string;
+};

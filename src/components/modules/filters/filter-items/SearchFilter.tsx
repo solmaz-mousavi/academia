@@ -14,7 +14,7 @@ export default function SearchFilter({
         id={paramName}
         defaultValue={defaultValue}
         onChange={(event) => filterHandler(paramName, event.target.value)}
-        className="input md:w-40 border-0 bg-transparent"
+        className="input border-0 bg-transparent"
       />
       <CiSearch className="cursor-pointer text-3xl text-foreground/60 font-bold" />
     </div>

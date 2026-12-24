@@ -33,24 +33,36 @@ const ticketSchema = new Schema(
       required: true,
     },
 
-    assignedTo: {
-      type: Schema.Types.ObjectId,
-      ref: "User",
-      default: null,
+        message: {
+      type: String,
+      required: true,
+      trim: true,
     },
 
-    lastMessageAt: {
-      type: Date,
-      default: Date.now,
+    attachments: {
+      type: [
+        {
+          url: { type: String, required: true },
+          publicID: { type: String, required: true },
+          resourceType: {
+            type: String,
+            enum: ["image", "raw", "video"],
+            default: "raw",
+          },
+          name: { type: String, required: true },
+        },
+      ],
+      default: [],
     },
-
-    closedAt: {
-      type: Date,
-      default: null,
-    },
+    
   },
   { timestamps: true },
 );
+ticketSchema.virtual("messages", {
+  ref: "Message",
+  localField: "_id",
+  foreignField: "ticketID",
+});
 
 ticketSchema.index({ userID: 1, createdAt: -1 });
 ticketSchema.index({ status: 1, createdAt: -1 });

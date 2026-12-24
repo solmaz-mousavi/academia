@@ -24,10 +24,13 @@
   }
 
   .btn-primary {
-    @apply bg-primary text-white/70 hover:text-white rounded-md text-base shadow-sm cursor-pointer;
+    @apply bg-primary text-background/70 hover:text-background rounded-md text-base shadow-sm cursor-pointer;
   }
-  .btn-light {
-    @apply bg-white text-primary/70 hover:text-primary rounded-md text-base shadow-sm cursor-pointer;
+  .btn-background {
+    @apply bg-background text-primary/70 hover:text-primary rounded-md text-base shadow-sm cursor-pointer;
+  }
+  .btn-foreground {
+    @apply bg-foreground text-primary/70 hover:text-primary rounded-md text-base shadow-sm cursor-pointer;
   }
 
   .description {
@@ -38,11 +41,11 @@
   }
 
   .navbar-link {
-    @apply text-sm md:text-base font-medium leading-0 text-white/80 hover:text-white cursor-pointer flex items-center gap-1 transition-colors;
+    @apply text-sm md:text-base font-medium leading-0 text-foreground/80 hover:text-foreground cursor-pointer flex items-center gap-1 transition-colors;
   }
   .active-navbar-link {
     @apply font-bold rounded-md shadow-sm;
-    @apply bg-white/15 border border-white/80!;
+    @apply bg-foreground/15 border border-foreground/80!;
   }
 
   .flex-center {

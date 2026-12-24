@@ -10,4 +10,9 @@ export const updateProfileSchema = z.object({
   image: imageSchema,
 });
 
+export const uploadProfileSchema = z.object({
+  image: imageSchema,
+});
+
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
+export type UploadProfileInput = z.infer<typeof uploadProfileSchema>;

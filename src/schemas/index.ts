@@ -17,7 +17,6 @@ export { deleteAccountSchema} from "@/schemas/user/deleteAcount.schema";
 export { signinSchema} from "@/schemas/user/signin.schema";
 export { signupSchema} from "@/schemas/user/signup.schema";
 
-export { addMessageSchema} from "@/schemas/user/message.schema";
 export { addTicketSchema} from "@/schemas/user/ticket.schema";
 
 export { updateProfileSchema} from "@/schemas/user/updateProfile.schema";

@@ -12,13 +12,12 @@ import {
 
 export default function LinearChart({
   data,
-  formatter = (value) => [`${value} items`, "Completed"],
+  tag = "items",
   color = "var(--primary)",
   className = "",
 }: LineChartProps) {
-  // const formatter = (value) => [`${value} lessons`, "Completed"];
   return (
-    <div className={`w-full h-45 ${className}`}>
+    <div className={`w-full h-48 ${className}`}>
       <ResponsiveContainer width="100%" height="100%">
         <LineChart
           data={data}
@@ -31,17 +30,17 @@ export default function LinearChart({
           />
 
           <XAxis
-            dataKey="month"
+            dataKey="label"
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "var(--gray-foreground)", fontSize: 12 }}
+            tick={{ fill: "var(--gray)", fontSize: 12 }}
           />
 
           <YAxis
             allowDecimals={false}
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "var(--gray-foreground)", fontSize: 12 }}
+            tick={{ fill: "var(--gray)", fontSize: 12 }}
           />
 
           <Tooltip
@@ -49,7 +48,7 @@ export default function LinearChart({
               borderRadius: "10px",
               border: "1px solid var(--background)",
             }}
-            formatter={formatter}
+            formatter={(value) => [`${value} ${tag}`, "Completed"]}
           />
 
           <Line

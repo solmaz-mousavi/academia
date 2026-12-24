@@ -1,15 +1,9 @@
-import {
-  Formatter,
-  NameType,
-  ValueType,
-} from "recharts/types/component/DefaultTooltipContent";
-
 export type LineChartProps = {
   data: {
     label: string;
     value: number;
   }[];
-  formatter?: Formatter<ValueType, NameType>;
+  tag?:string;
   color?: string;
   className?: string;
 };

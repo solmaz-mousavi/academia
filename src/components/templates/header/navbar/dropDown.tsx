@@ -29,7 +29,7 @@ export default function DropDown({ className = "", children }: DropDownProps) {
         onClick={() => setShowMenu((prev) => !prev)}
         aria-expanded={showMenu}
       >
-        <FaBars className="h-12.5 text-xl text-white/80 hover:text-white cursor-pointer" />
+        <FaBars className="h-12.5 text-xl text-foreground/80 hover:text-foreground cursor-pointer" />
       </button>
 
       {showMenu && (

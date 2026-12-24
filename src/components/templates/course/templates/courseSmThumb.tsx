@@ -15,6 +15,7 @@ course
   score = 0,
   discountPercent,
   categoryID,} = course
+  console.log(course)
   return (
     <div className="card-solid relative w-60 max-w-60 h-75 min-w-40">
       {discountPercent > 0 && <Badge>{`${discountPercent}%`}</Badge>}

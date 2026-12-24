@@ -1,5 +1,4 @@
 "use client";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -20,7 +19,7 @@ export default function ActivitiesTabs() {
             key={tab.href}
             href={tab.href}
             className={`px-6 py-1 text-foreground/60 cursor-pointer ${
-              pathname === tab.href ? "rounded-t-md bg-pureBackground" : ""
+              pathname === tab.href ? "rounded-t-md bg-pure-background" : ""
             }`}
           >
             {tab.label}

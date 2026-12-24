@@ -7,6 +7,7 @@ const allowedFolders = [
   "academia/courses/thumbnails",
   "academia/courses/lessons",
   "academia/articles/images",
+  "academia/tickets/attachments",
 ];
 
 export async function POST(req: NextRequest) {

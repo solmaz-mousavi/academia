@@ -1,8 +1,7 @@
-import StatusBadge, {
-} from "@/components/ui/badge/Status";
+import StatusBadge from "@/components/ui/badge/StatusBadge";
 import { SmTitle } from "@/components/modules/titles";
 import { getUserInfo } from "@/services/user/user.service";
-import { CourseProgress, CourseStatus } from "@/types";
+import { CourseProgress } from "@/types";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import CourseLectures from "../modules/CourseLectures";
@@ -14,21 +13,25 @@ import { LinkToDetails } from "@/components/ui/links";
 import LinearProgress from "@/components/ui/charts/LinearProgress";
 
 export default async function CourseProgressLgThumb({
-course
-}: {course:CourseProgress}) {
-  const {  _id,
-  title,
-  image,
-  categoryID,
-  topics,
-  reaction,
-  commentsCount,
-  score,
-  teacherID,
-  studentsCount,
-  totalLessons,
-  completedLessons,
-  progress,} = course;
+  course,
+}: {
+  course: CourseProgress;
+}) {
+  const {
+    _id,
+    title,
+    image,
+    categoryID,
+    topics,
+    reaction,
+    commentsCount,
+    score,
+    teacherID,
+    studentsCount,
+    totalLessons,
+    completedLessons,
+    progress,
+  } = course;
   const purchasedCourses = (await getUserInfo())?.purchasedCourseIDs;
   const purchased =
     purchasedCourses &&
@@ -38,16 +41,16 @@ course
     redirect("/403");
   }
 
-  const status: CourseStatus =
+  const status =
     progress === 0
-      ? "notstarted"
+      ? "not started"
       : progress === 100
         ? "completed"
-        : "inprogress";
+        : "in progress";
   console.log(image);
   return (
     <div className="card-solid relative w-75 h-105 shadow-lg">
-      <ImageWrapper image={image} className="h-30 rounded-t-sm">
+      <ImageWrapper src={image} className="h-30 rounded-t-sm">
         <div className="flex items-center gap-4 absolute top-24 left-3 z-20">
           <Info
             value={reaction?.likeCount || 0}
@@ -75,7 +78,17 @@ course
         <div className="flex items-center gap-2 mb-5">
           <p className="description">{categoryID.title}</p>
 
-          <StatusBadge>{status}</StatusBadge>
+          <StatusBadge
+            color={
+              progress === 0
+                ? "#b58e2b"
+                : progress === 100
+                  ? "#3f497f"
+                  : "#1eb2a6"
+            }
+          >
+            {status}
+          </StatusBadge>
         </div>
         <Score score={score} />
         <UserSmThumb {...teacherID} />
@@ -94,7 +107,7 @@ course
       <LinkToDetails
         title="Keep Learning"
         route={`/courses/${_id}`}
-        className="absolute bottom-4 right-4 text-primary"
+        className="absolute bottom-4 right-4 *:text-primary"
       />
     </div>
   );

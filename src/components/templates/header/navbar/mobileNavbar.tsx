@@ -18,7 +18,7 @@ export default async function MobileNavbar({
             <NavbarLink
               key={item._id}
               href={item.route}
-              className="border border-white/10"
+              className="border border-foreground/10"
             >
               <div className="flex items-center gap-2">
                 <item.icon />
@@ -28,7 +28,7 @@ export default async function MobileNavbar({
           ),
       )}
       {user && user.role === "ADMIN" && (
-        <NavbarLink href="/adminpanel" className="border border-white/10">
+        <NavbarLink href="/adminpanel" className="border border-foreground/10">
           <div className="flex items-center gap-2">
             <LuSettings />
             Admin Panel

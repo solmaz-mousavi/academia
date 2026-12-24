@@ -1,2 +1,2 @@
 export {default as Badge} from "@/components/ui/badge/Badge";
-export {default as Status} from "@/components/ui/badge/Status";
+export {default as Status} from "@/components/ui/badge/StatusBadge";

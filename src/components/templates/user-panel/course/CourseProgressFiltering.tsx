@@ -7,7 +7,7 @@ import {
   CourseStatusFilter,
 } from "@/components/modules/filters";
 import CourseFilterItems from "./CourseFilterItems";
-import { LinkToDetails } from "@/components/modules/links";
+import { LinkToDetails } from "@/components/ui/links";
 
 export default function CourseProgressFiltering({
   categories,
@@ -58,7 +58,7 @@ export default function CourseProgressFiltering({
         resetFilterHandler={resetFilterHandler}
         showFilter={showFilter}
         categories={categories}
-        className="bg-pureBackground"
+        className="bg-pure-background"
       />
     </div>
   );

@@ -7,9 +7,12 @@ export default function LinearProgress({
   className = "",
   color,
 }: LinearProgressProps) {
-  const progress = Math.round(completed / total);
+  const progress = Math.round((completed / total) * 100) || 0;
   return (
-    <div className={className} style={{"--primary":color} as React.CSSProperties}>
+    <div
+      className={className}
+      style={{ "--primary": color } as React.CSSProperties}
+    >
       <div className="flex items-center justify-between">
         <p className="description text-primary">
           {completed} of {total} {tag} completed

@@ -11,12 +11,12 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       placeholder,
       onChange,
       onBlur,
-      className = "",
+      className,
     },
     ref,
   ) => {
     return (
-      <div className={`relative pb-4 ${className}`}>
+      <div className={`relative ${className?.root || ""}`}>
         <textarea
           ref={ref}
           name={name}
@@ -24,7 +24,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           defaultValue={defaultValue}
           onChange={onChange}
           onBlur={onBlur}
-          className="input h-30"
+          className={`input ${className?.input || ""}`}
         />
         <InputError error={error} />
       </div>

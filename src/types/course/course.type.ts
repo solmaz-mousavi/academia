@@ -51,6 +51,9 @@ export type CoursesType = {
 export type CourseType = Omit<CoursesType, "topics" | "commentsCount"> & {
   topics: TopicType[];
   comments: CommentType[];
+    totalLessons: number;
+  completedLessons: number;
+  progress: number;
 };
 
 export type CourseProgress = CoursesType & {

@@ -13,7 +13,7 @@ export default function SectionTitle({
         </h4>
       )}
       {mainTitle && (
-        <h3 className="text-foreground/95 mb-8 text-2xl md:text-3xl font-semibold text-center px-2">
+        <h3 className="text-foreground/95 mb-8 text-2xl md:text-3xl font-bold text-center px-2">
           {mainTitle}
         </h3>
       )}

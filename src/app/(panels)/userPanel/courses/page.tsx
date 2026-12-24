@@ -1,7 +1,7 @@
-import NoData from "@/components/modules/no-data/NoData";
+import NoData from "@/components/ui/no-data/NoData";
 import { PanelTitle } from "@/components/modules/titles";
-import CourseProgressFiltering from "@/components/templates/userpanel/course/CourseProgressFiltering";
-import FilteredCourseProgress from "@/components/templates/userpanel/course/FilteredCourseProgress";
+import CourseProgressFiltering from "@/components/templates/user-panel/course/CourseProgressFiltering";
+import FilteredCourseProgress from "@/components/templates/user-panel/course/FilteredCourseProgress";
 import { SearchParams } from "@/filtering/courseFiltering";
 import { getCategories } from "@/services/course/category.service";
 import { getUserCourses } from "@/services/course/course.service";

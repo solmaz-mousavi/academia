@@ -2,8 +2,8 @@ import {
   courseStatusFiltering,
   SearchParams,
 } from "@/filtering/courseFiltering";
-import { Pagination } from "@/components/modules/pagination";
-import { NoData } from "@/components/modules/no-data";
+import { Pagination } from "@/components/ui/pagination";
+import { NoData } from "@/components/ui/no-data";
 import { CourseProgress } from "@/types";
 import CourseProgressLgThumb from "../../course/templates/CourseProgressLgThumb";
 
@@ -21,7 +21,7 @@ export default function FilteredCourseProgress({
       <div className="flex justify-center md:justify-start gap-5 flex-wrap">
         {filteredCourses?.data.length ? (
           filteredCourses.data.map((item) => (
-            <CourseProgressLgThumb key={item._id.toString()} {...item} />
+            <CourseProgressLgThumb key={item._id.toString()} course={{...item}} />
           ))
         ) : (
           <NoData />

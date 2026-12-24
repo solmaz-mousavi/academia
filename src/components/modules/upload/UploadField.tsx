@@ -12,7 +12,7 @@ export default function UploadField({
   value,
   onChange,
   maxSizeMB,
-  className="",
+  className = "",
 }: UploadFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -22,9 +22,7 @@ export default function UploadField({
 
   const maxSize = maxSizeMB ?? (resourceType === "image" ? 5 : 100);
 
-  const handleUpload = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
 
     if (!file) return;
@@ -35,7 +33,9 @@ export default function UploadField({
     const validType =
       resourceType === "image"
         ? file.type.startsWith("image/")
-        : file.type.startsWith("video/");
+        : resourceType === "video"
+          ? file.type.startsWith("video/")
+          : file.type === "application/pdf" || file.type.startsWith("text/");
 
     if (!validType) {
       setError(`Please select a valid ${resourceType} file.`);
@@ -68,7 +68,7 @@ export default function UploadField({
           ? error.response?.data?.error?.message ||
               error.response?.data?.message ||
               "Upload failed."
-          : "Something went wrong."
+          : "Something went wrong.",
       );
     } finally {
       setUploading(false);
@@ -86,7 +86,7 @@ export default function UploadField({
   };
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex-center flex-col gap-3">
       {value && (
         <div className="relative w-fit max-w-full">
           {resourceType === "image" ? (
@@ -112,16 +112,23 @@ export default function UploadField({
             className="absolute right-1 top-1 rounded-lg bg-primary p-2 text-white disabled:opacity-50 cursor-pointer"
             aria-label="Remove file"
           >
-            <span aria-hidden="true"><LuX/></span>
+            <span aria-hidden="true">
+              <LuX />
+            </span>
           </button>
-          
         </div>
       )}
 
       <input
         ref={inputRef}
         type="file"
-        accept={resourceType === "image" ? "image/*" : "video/*"}
+        accept={
+          resourceType === "image"
+            ? "image/*"
+            : resourceType === "video"
+              ? "video/*"
+              : ".pdf,.txt,.doc,.docx,.xls,.xlsx"
+        }
         hidden
         disabled={uploading}
         onChange={handleUpload}
@@ -131,13 +138,9 @@ export default function UploadField({
         type="button"
         disabled={uploading}
         onClick={() => inputRef.current?.click()}
-        className="w-fit rounded-md bg-pureBackground px-6 py-2 text-primary shadow-md disabled:opacity-50 cursor-pointer"
+        className="w-fit rounded-md bg-pure-background px-6 py-2 text-primary shadow-md disabled:opacity-50 cursor-pointer"
       >
-        {uploading
-          ? "Uploading..."
-          : value
-            ? "Replace File"
-            : "Choose File"}
+        {uploading ? "Uploading..." : value ? "Replace File" : "Choose File"}
       </button>
 
       {uploading && (
@@ -149,15 +152,11 @@ export default function UploadField({
             />
           </div>
 
-          <span className="text-sm text-gray-500">
-            {progress}%
-          </span>
+          <span className="text-sm text-gray-500">{progress}%</span>
         </div>
       )}
 
-      {error && (
-        <p className="text-sm text-red-500">{error}</p>
-      )}
+      {error && <p className="text-sm text-red-500">{error}</p>}
     </div>
   );
 }

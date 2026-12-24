@@ -11,7 +11,7 @@ import { SmTitle } from "@/components/modules/titles";
 
 type ContactFormData = z.infer<typeof contactSchema>;
 
-export default function ContactForm() {
+export default function ContactForm({className}: {className?:string}) {
   const router = useRouter();
 
   const {
@@ -64,7 +64,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="card-solid w-full mx-auto pb-10 px-10">
+    <div className={`card-solid w-full mx-auto pb-10 px-10 ${className}`}>
       <SmTitle title="Contact Us" className="py-5 text-primary"/>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Input

@@ -51,7 +51,7 @@
 
     &::after {
       content: "";
-      @apply absolute inset-0 -z-1 bg-black/15 backdrop-blur-md pointer-events-none;
+      @apply absolute inset-0 -z-1 bg-foreground/15 backdrop-blur-md pointer-events-none;
     }
   }
   .bg-blue {

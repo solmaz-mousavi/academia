@@ -34,6 +34,8 @@ export type PageTitleProps = {
   title: string;
   breadCrumpReplace?: BreadCrumpReplace[];
   className?: string;
+  children?:React.ReactNode;
+  Icon?:IconType;
 };
 export type PanelTitleProps = {
   title: string;

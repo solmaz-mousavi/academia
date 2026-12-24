@@ -1,7 +1,7 @@
 "use client";
-import { Info } from "@/components/modules/info";
+import { Info } from "@/components/ui/info";
 import { SmTitle } from "@/components/modules/titles";
-import { ConfirmDelete } from "@/components/modules/toast";
+import { ConfirmDelete } from "@/components/ui/toast";
 import { DocumentName, ReactionDataType } from "@/types";
 import axios from "axios";
 import Link from "next/link";
@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { LuPen, LuTrash2 } from "react-icons/lu";
 import { toast } from "react-toastify";
 import { ImageWrapper } from "@/components/ui/image";
+import StatusBadge from "@/components/ui/badge/StatusBadge";
 
 export default function CommentThumb({
   id,
@@ -45,9 +46,8 @@ export default function CommentThumb({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <ImageWrapper
-            image={image}
+            src={image}
             className="w-30 h-10 rounded-md shadow-sm shrink-0"
-            darkFilter={false}
           />
 
           <div className="flex-1">
@@ -57,9 +57,7 @@ export default function CommentThumb({
                   <SmTitle title={title} />
                 </Link>
               )}
-              <div className="px-4 py-1 bg-primary/10 rounded-full text-xs text-primary font-semibold">
-                {documentName}
-              </div>
+              <StatusBadge>{documentName}</StatusBadge>
             </div>
 
             <div className="flex gap-4">

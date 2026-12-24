@@ -1,1 +1,1 @@
-export {ConfirmDelete} from "@/components/modules/toast/ConfirmDelete"
+export {ConfirmDelete} from "@/components/ui/toast/ConfirmDelete"

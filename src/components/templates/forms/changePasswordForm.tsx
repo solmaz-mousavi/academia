@@ -15,7 +15,6 @@ import { SmTitle } from "@/components/modules/titles";
 
 export default function ChangePasswordForm() {
   const router = useRouter();
-  const [showPasswords, setShowPasswords] = useState(false);
 
   const {
     register,
@@ -63,13 +62,13 @@ export default function ChangePasswordForm() {
   };
 
   return (
-    <div className="card-solid w-full max-w-100 p-10">
+    <div className="card-solid w-100 p-10">
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
-        <SmTitle title="Change Password" className="py-5 text-primary"/>
+        <SmTitle title="Change Password" className="py-5 text-primary" />
         <Input
           {...register("currentPassword")}
           name="currentPassword"
-          type={showPasswords ? "text" : "password"}
+          type="password"
           placeholder="Current Password"
           error={errors.currentPassword?.message}
         />
@@ -77,7 +76,7 @@ export default function ChangePasswordForm() {
         <Input
           {...register("newPassword")}
           name="newPassword"
-          type={showPasswords ? "text" : "password"}
+          type="password"
           placeholder="New Password"
           error={errors.newPassword?.message}
         />
@@ -85,19 +84,10 @@ export default function ChangePasswordForm() {
         <Input
           {...register("confirmPassword")}
           name="confirmPassword"
-          type={showPasswords ? "text" : "password"}
+          type="password"
           placeholder="Confirm New Password"
           error={errors.confirmPassword?.message}
         />
-
-        <button
-          type="button"
-          onClick={() => setShowPasswords((prev) => !prev)}
-          className="flex items-center gap-2 text-sm text-gray-500"
-        >
-          {showPasswords ? <LuEyeOff /> : <LuEye />}
-          {showPasswords ? "Hide Passwords" : "Show Passwords"}
-        </button>
 
         <Button type="submit" disable={isSubmitting}>
           {isSubmitting ? "Updating..." : "Change Password"}

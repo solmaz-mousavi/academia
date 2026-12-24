@@ -1,48 +1,52 @@
-import { NoData } from "@/components/modules/no-data";
-import { PanelTitle } from "@/components/modules/titles";
-import { getUserTickets } from "@/services/user/ticket.service";
+import { PanelTitle, SmTitle } from "@/components/modules/titles";
+import { Pagination } from "@/components/ui/pagination";
 import { getUserInfo } from "@/services/user/user.service";
+import TicketThumb from "@/components/templates/user-panel/ticket/TicketThumb";
 import { redirect } from "next/navigation";
+import {
+  getUserTickets,
+  TicketSearchParams,
+} from "@/services/user/ticket.service";
+import { NoData } from "@/components/ui/no-data";
+import TicketFiltering from "@/components/templates/user-panel/ticket/TicketsFiltering";
+import { AddTicketForm } from "@/components/templates/forms";
 
-export default async function TicketsPage() {
+export default async function TicketsPage({
+  searchParams,
+}: {
+  searchParams: Promise<TicketSearchParams>;
+}) {
   const user = await getUserInfo();
-
   if (!user) redirect("/login");
+  const params = await searchParams;
+  const { tickets, pagination } = await getUserTickets(user._id, params);
 
-  const tickets = await getUserTickets(user._id.toString());
 
   return (
-    <div className="h-[calc(100%-152px)] px-2">
+    <div className="px-10 py-5">
       <PanelTitle title="My Tickets" description="Manage your tickets here." />
 
-      {tickets.length > 0 ? (
-        <div className="card-blur h-full pb-5 after:rounded-b-none">
-      {tickets.map( item => (
-        <div key={item._id.toString()}>
+      <div className="card-solid p-5">
+        <TicketFiltering />
 
-
-{item.subject}
-{item.category}
-{item.priority}
-{item.status}
-{item.userID}
-{item.assignedTo}
-{item.lastMessageAt.toDateString()}
-{/* {item.closedAt} */}
-
-
-
+        <div className="max-h-100 overflow-y-auto px-5">
+          {tickets.length > 0 ? (
+            tickets.map((item) => (
+              <TicketThumb key={item._id.toString()} ticket={item} />
+            ))
+          ) : (
+            <NoData />
+          )}
         </div>
-      ))}
+        {pagination.totalTickets > 0 && (
+          <Pagination dataLength={pagination.totalTickets} />
+        )}
+      </div>
+
+        <div className="card-solid p-5">
+          <SmTitle title="Add ticket:" />
+          <AddTicketForm/>
         </div>
-      ) : (
-        <NoData />
-      )}
-
-
-      
-
-
     </div>
   );
 }

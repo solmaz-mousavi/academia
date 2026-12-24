@@ -1,4 +1,4 @@
-import LinearChart from "@/components/modules/charts/LinearChart";
+import LinearChart from "@/components/ui/charts/LinearChart";
 import { SmTitle } from "@/components/modules/titles";
 import { getMonthlyCourseProgress } from "@/services/course/course.service";
 import { getUserInfo } from "@/services/user/user.service";
@@ -21,7 +21,7 @@ export default async function MonthlyProgress() {
         />
         Your Learning Journey
       </SmTitle>
-      <LinearChart data={monthlyData} />
+      <LinearChart data={monthlyData} tag="lessons" />
     </div>
   );
 }

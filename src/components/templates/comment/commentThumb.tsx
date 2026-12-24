@@ -1,25 +1,43 @@
 import { Info } from "@/components/ui/info";
-import { CommentType } from "@/types";
+import { CommentType, ReactionType } from "@/types";
 import { UserSmThumb } from "@/components/modules/user";
+import { AddReactionForm } from "../forms";
+import { ReactionModel } from "@/models";
+import { getUserInfo } from "@/services/user/user.service";
+import StatusBadge from "@/components/ui/badge/StatusBadge";
 
-export default function CommentThumb({ comment }: { comment: CommentType }) {
-  const { userID, message, createdAt, reaction } = comment;
-
+export default async function CommentThumb({ comment }: { comment: CommentType }) {
+  const { _id,userID, message, createdAt, reaction } = comment;
+  const user = await getUserInfo();
+const initialLike:ReactionType|null = user ? (await ReactionModel.findOne({
+  userID: user?._id,
+  documentID: _id,
+  documentName:"COMMENT"
+})) : null;
   return (
-    <div className="border border-gray/40 rounded-sm px-4 mb-4 py-2 bg-pureBackground">
+    <div className="relative border-b border-gray/40 mb-2 bg-pure-background">
       <div className="flex items-center gap-2">
-        <UserSmThumb {...userID} />
-        <p className="lowercase description">
-          {"("} {userID.role} {")"}
-        </p>
-      </div>
-      <Info infoType="date" value={createdAt.toDateString()} />
-      <div className="description">{message}</div>
+        <UserSmThumb {...userID} className="*:font-semibold" />
+        <StatusBadge>{userID.role.toLowerCase()}</StatusBadge>
 
-      <div className="flex gap-4 justify-end">
-        <Info value={reaction?.likeCount || 0} infoType="like" />
-        <Info value={reaction?.dislikeCount || 0} infoType="dislike" />
+      <Info infoType="date" value={createdAt.toDateString()} />
       </div>
+      <div className="flex items-end justify-between">
+
+      <div className="description flex-1">{message}</div>
+
+        <AddReactionForm
+          initialLike={initialLike ? initialLike : undefined}
+          documentID={_id.toString()}
+          documentName="COMMENT"
+          likeClassName="text-primary"
+          dislikeClassName="text-error"
+          likeCount={reaction?.likeCount || 0}
+          dislikeCount={reaction?.dislikeCount || 0}
+        />
+
+      </div>
+
     </div>
   );
 }

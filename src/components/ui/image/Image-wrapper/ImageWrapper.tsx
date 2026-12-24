@@ -29,7 +29,7 @@ export default function ImageWrapper({
           fill
           sizes={sizes}
           loading={loading}
-          className={`object-${objectFit} hover:scale-110 transition duration-500`}
+          className={`object-${objectFit}`}
           style={{
             objectPosition,
             ...(filter === "grayscale" || filter === "sepia"

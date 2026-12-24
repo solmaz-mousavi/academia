@@ -111,3 +111,10 @@ export const commentDocumentSchema = enumSchema(["ARTICLE", "COURSE"]);
 export const likeDocumentSchema = enumSchema(["ARTICLE", "COURSE", "COMMENT"]);
 
 export const likeDislikeSchema = enumSchema(["LIKE", "DISLIKE"]).optional();
+
+export const attachmentSchema = z.object({
+  url: z.string().url(),
+  publicID: z.string().min(1),
+  resourceType: z.enum(["image", "raw", "video"]).default("raw"),
+  name: z.string().min(1),
+});

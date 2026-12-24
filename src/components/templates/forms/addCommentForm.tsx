@@ -8,6 +8,7 @@ import { Button, Textarea } from "@/components/modules/form-fields";
 import axios from "axios";
 import { addCommentSchema } from "@/schemas";
 import { AddDocumentProps } from "../../../types/form/formProps.type";
+import { BsFillSendFill } from "react-icons/bs";
 
 type CommentFormData = z.infer<typeof addCommentSchema>;
 
@@ -63,17 +64,21 @@ export default function AddCommentForm({
   };
 
   return (
-    <div className="w-full py-4">
-      <form onSubmit={handleSubmit(onSubmit)}>
+    <div className="w-full">
+      <form onSubmit={handleSubmit(onSubmit)} className="flex items-center gap-5 border-2 border-gray/30 shadow-sm rounded-l-md rounded-r-full">
         <Textarea
           {...register("message")}
           error={errors.message?.message}
           placeholder="Message"
+  className={{root:"flex-1",input: "w-full bg-transparent border-none h-14"}}
         />
 
-        <Button type="submit" disable={isSubmitting}>
-          Post
-        </Button>
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="size-14 aspect-square rounded-full cursor-pointer flex-center bg-primary/10 text-primary shrink-0"
+      ><BsFillSendFill className="size-6"/></button>
+
       </form>
     </div>
   );

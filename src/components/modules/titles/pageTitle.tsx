@@ -1,14 +1,28 @@
 import { hexco } from "@/configs/fonts";
 import BreadCrump from "./BreadCrump";
-import {  PageTitleProps } from "@/types/components/header.type";
+import { PageTitleProps } from "@/types/components/header.type";
+import CurveBackground from "../background/CurveBackground";
 
 export default function PageTitle({
   title,
   breadCrumpReplace,
-    className = "",
+  className = "",
+  children,
+  Icon,
 }: PageTitleProps) {
   return (
-    <div className={`bg-blue pt-20 h-50 ${className}`}>
+    <div
+      className={`relative overflow-hidden bg-primary/10 pt-20 min-h-50 pb-10 ${className}`}
+    >
+      {Icon ? (
+        <>
+          <Icon className="absolute size-125 right-0 top-0 text-primary/10 -rotate-45" />
+          <Icon className="absolute size-100 -bottom-30 right-0 text-primary/10 rotate-12" />
+        </>
+      ) : (
+        <CurveBackground />
+      )}
+
       <div
         className="container bg-black/60 sm:bg-transparent"
         data-aos="fade-up"
@@ -21,10 +35,8 @@ export default function PageTitle({
           {title}
         </h1>
         <BreadCrump breadCrumpReplace={breadCrumpReplace} />
+        {children}
       </div>
     </div>
   );
 }
-
-
-//bg-[url(/images/home/bg_2.png)] bg-top-right bg-cover

@@ -3,6 +3,7 @@ import connectToDB from "@/utils/db";
 import { verifyToken } from "@/utils/auth";
 import { TeachersType, TeacherType, UserType } from "@/types";
 import { cookies } from "next/headers";
+import { ObjectId } from "mongoose";
 
 export const getUserInfo = async (): Promise<UserType | null> => {
   try {
@@ -36,7 +37,11 @@ export const getUserInfo = async (): Promise<UserType | null> => {
     )
       return null;
 
-    return user;
+    return {
+      ...user,
+      _id: user._id.toString(),
+      purchasedCourseIDs: user.purchasedCourseIDs?.map((i:ObjectId) => i.toString()),
+    } as UserType;
   } catch (error) {
     console.error("Get user error:", error);
     return null;

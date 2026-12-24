@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 export type RoleType = "ADMIN" | "STUDENT" | "TEACHER";
 export type UserType = {
-  _id: mongoose.Types.ObjectId;
+  _id: string;
   username: string;
   phone: string;
   email?: string;
@@ -11,7 +11,7 @@ export type UserType = {
   bio?: string;
   education?: string;
   role: RoleType;
-  purchasedCourseIDs: mongoose.Types.ObjectId[];
+  purchasedCourseIDs: string[];
   createdAt: Date;
 };
 
@@ -44,4 +44,27 @@ export type UserSmThumbProps = {
   image?: string;
   username: string;
   className?: string;
+};
+
+export type TicketType = {
+  _id: mongoose.Types.ObjectId;
+  subject: string;
+  category:
+    | "GENERAL"
+    | "ACCOUNT"
+    | "COURSE"
+    | "PAYMENT"
+    | "TECHNICAL"
+    | "OTHER";
+  priority: "LOW" | "NORMAL" | "HIGH";
+  status: "OPEN" | "CLOSED";
+  userID: mongoose.Types.ObjectId;
+  message: string;
+  updatedAt: Date;
+  createdAt: Date;
+  messages: {
+    message:string;
+    senderID: mongoose.Types.ObjectId;
+    createdAt:Date;
+  }[]
 };

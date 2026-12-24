@@ -1,7 +1,7 @@
-import { NoData } from "@/components/modules/no-data";
-import { Pagination } from "@/components/modules/pagination";
-import { RateThumb } from "@/components/templates/userpanel";
-import PaginationFiltering from "@/components/templates/userpanel/activities/PaginationFiltering";
+import { NoData } from "@/components/ui/no-data";
+import { Pagination } from "@/components/ui/pagination";
+import { RateThumb } from "@/components/templates/user-panel";
+import PaginationFiltering from "@/components/templates/user-panel/activities/PaginationFiltering";
 import { dataPagination, SearchParams } from "@/filtering/dataPagination";
 import { getRates } from "@/services/activity/rate.service";
 import { getUserInfo } from "@/services/user/user.service";
@@ -32,7 +32,7 @@ export default async function Rates({
               key={item._id}
               title={item.document.title}
               image={item.document.image}
-              documentID={item.documentID}
+              documentID={item.documentID.toString()}
               documentName={item.documentName}
               score={item.score}
               updatedAt={item.updatedAt}

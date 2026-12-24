@@ -1,7 +1,7 @@
-import { NoData } from "@/components/modules/no-data";
-import { Pagination } from "@/components/modules/pagination";
-import { CommentThumb } from "@/components/templates/userpanel";
-import PaginationFiltering from "@/components/templates/userpanel/activities/PaginationFiltering";
+import { NoData } from "@/components/ui/no-data";
+import { Pagination } from "@/components/ui/pagination";
+import { CommentThumb } from "@/components/templates/user-panel";
+import PaginationFiltering from "@/components/templates/user-panel/activities/PaginationFiltering";
 import { dataPagination, SearchParams } from "@/filtering/dataPagination";
 import { getComments } from "@/services/activity/comment.service";
 import { getUserInfo } from "@/services/user/user.service";
@@ -33,11 +33,11 @@ export default async function Comments({
         {paginatedComments.data.length ? (
           paginatedComments.data.map((item) => (
             <CommentThumb
-              key={item._id}
-              id={item._id}
+              key={item._id.toString()}
+              id={item._id.toString()}
               title={item.document.title}
               image={item.document.image}
-              documentID={item.documentID}
+              documentID={item.documentID.toString()}
               documentName={item.documentName}
               reaction={item.reaction}
               createdAt={item.createdAt}

@@ -60,10 +60,11 @@ export const getReactions = async () => {
 
     return await ReactionModel.find({
       userID: user._id,
-    }).select("documentID document documentName reaction updatedAt")
-    .populate("document")
-    .lean({ virtuals: true });
-    
+      documentName: { $ne: "COMMENT" },
+    })
+      .select("documentID document documentName reaction updatedAt")
+      .populate("document")
+      .lean({ virtuals: true });
   } catch (error) {
     console.error("Get reactions error:", error);
     return [];

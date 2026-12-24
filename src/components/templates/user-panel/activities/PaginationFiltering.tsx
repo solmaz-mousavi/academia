@@ -6,8 +6,10 @@ import { DEFAULT_PERPAGE_ARRAY } from "@/configs/filters";
 
 export default function PaginationFiltering({
   perpage = DEFAULT_PERPAGE_ARRAY,
+  className,
 }: {
   perpage?: string[];
+  className?:string;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -31,7 +33,7 @@ export default function PaginationFiltering({
   }
 
   return (
-    <div className="flex justify-end border-b border-gray/30 pb-5">
+    <div className={`flex justify-end border-b border-gray/30 pb-5 ${className}`}>
       <SelectFilter
         filterHandler={filterHandler}
         resetFilterHandler={resetFilterHandler}

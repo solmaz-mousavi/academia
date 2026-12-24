@@ -3,7 +3,7 @@ import { getLimitedUserPurchasedCourses } from "@/services/course/course.service
 import { getUserInfo } from "@/services/user/user.service";
 import { redirect } from "next/navigation";
 import { CourseProgressThumb } from "../../course";
-import { LinkToDetails } from "@/components/modules/links";
+import { LinkToDetails } from "@/components/ui/links";
 import { LuBookOpen } from "react-icons/lu";
 
 export default async function Progress() {
@@ -34,7 +34,7 @@ export default async function Progress() {
 
       <div className="grid grid-cols-2 gap-5">
         {courses.map((item) => (
-          <CourseProgressThumb key={item._id.toString()} {...item} />
+          <CourseProgressThumb key={item._id.toString()} course={{...item}} />
         ))}
       </div>
       

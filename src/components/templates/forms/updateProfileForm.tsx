@@ -18,7 +18,10 @@ import { UpdateProfileFormProps } from "../../../types/form/formProps.type";
 export default function UpdateProfileForm({
   defaultValue,
   userID,
-}: UpdateProfileFormProps) {
+  setEditModal,
+}: UpdateProfileFormProps & {
+  setEditModal: React.Dispatch<React.SetStateAction<boolean>>;
+}) {
   const router = useRouter();
 
   const {
@@ -58,7 +61,7 @@ export default function UpdateProfileForm({
       await axios.patch("/api/user/profile", data);
 
       toast.success("Your profile updated successfully.");
-      router.push("/userpanel");
+      setEditModal(false);
       router.refresh();
     } catch (error) {
       if (axios.isAxiosError(error)) {
@@ -85,7 +88,7 @@ export default function UpdateProfileForm({
   };
 
   return (
-    <div className="card-solid mx-auto w-full p-10">
+    <div className="card-solid mx-auto w-200 p-10">
       <SmTitle title="Edit your info" className="py-5 text-primary" />
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-wrap">
         <div className="w-full md:w-1/2 px-5">
@@ -110,7 +113,7 @@ export default function UpdateProfileForm({
           />
 
           <div className="flex flex-col gap-2">
-            <label className="font-medium">Profile Image</label>
+            <label className="font-semibold text-primary">Profile Image:</label>
 
             <UploadField
               folder={`academia/users/profiles/${userID}`}

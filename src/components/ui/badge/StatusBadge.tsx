@@ -1,4 +1,4 @@
-export default function CourseStatusBadge({
+export default function StatusBadge({
   children,
   color,
   className="",

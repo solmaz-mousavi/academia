@@ -16,7 +16,7 @@ export default async function HeaderUserSmThumb({
       title="user panel"
     >
       <div
-        className={`relative flex-center rounded-full h-8 w-8 border overflow-hidden bg-white/20 border-white text-white/70`}
+        className={`relative flex-center rounded-full h-8 w-8 border overflow-hidden bg-foreground/20 border-foreground text-foreground/70`}
       >
         {image ? (
           <Image
@@ -32,7 +32,7 @@ export default async function HeaderUserSmThumb({
       </div>
 
       <p
-        className={`text-sm text-wrap font-light tracking-tight text-white/70 hover:text-white`}
+        className={`text-sm text-wrap font-light tracking-tight text-foreground/70 hover:text-foreground`}
       >
         {username}
       </p>

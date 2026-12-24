@@ -38,10 +38,15 @@ const messageSchema = new Schema(
   },
   { timestamps: true },
 );
-
+messageSchema.virtual("sender", {
+  ref: "User",
+  localField: "userID",
+  foreignField: "_id",
+  justOne: true,
+});
 messageSchema.index({ ticketID: 1, createdAt: 1 });
 
 const MessageModel =
-  mongoose.models.TicketMessage || mongoose.model("TicketMessage", messageSchema);
+  mongoose.models.Message || mongoose.model("Message", messageSchema);
 
 export default MessageModel;

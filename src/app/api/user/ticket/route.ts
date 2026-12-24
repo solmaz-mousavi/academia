@@ -1,65 +1,55 @@
 import { NextRequest, NextResponse } from "next/server";
-import { MessageModel, TicketModel } from "@/models";
-import { addTicketSchema } from "@/schemas";
-import connectToDB from "@/utils/db";
+import { z } from "zod";
+import mongoose from "mongoose";
+
 import { getUserInfo } from "@/services/user/user.service";
-import { validate } from "@/utils/validations";
+import { addTicketSchema } from "@/schemas";
+import { TicketModel } from "@/models";
 
 export async function POST(req: NextRequest) {
   try {
-    await connectToDB();
-
-    // Authentication
     const user = await getUserInfo();
 
     if (!user) {
-      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        { message: "Unauthorized" },
+        { status: 401 },
+      );
     }
 
-    // Validation
     const body = await req.json();
-
-    const result = validate(addTicketSchema, body);
+    const result = addTicketSchema.safeParse(body);
 
     if (!result.success) {
-      return NextResponse.json({ errors: result.errors }, { status: 400 });
-    }
-
-    const { subject, category, message } = result.data;
-
-    // Create ticket
-    const ticket = await TicketModel.create({
-      subject,
-      category,
-      userID: user._id,
-    });
-
-    try {
-      // Create first message
-      const ticketMessage = await MessageModel.create({
-        ticketID: ticket._id,
-        senderID: user._id,
-        message,
-      });
-
       return NextResponse.json(
         {
-          message: "Ticket created successfully",
-          data: {
-            ticket,
-            message: ticketMessage,
-          },
+          message: "Validation failed",
+          errors: z.flattenError(result.error).fieldErrors,
         },
-        { status: 201 },
+        { status: 400 },
       );
-    } catch (error) {
-      // Rollback: delete ticket if message creation fails
-      await TicketModel.findByIdAndDelete(ticket._id);
-
-      throw error;
     }
+
+
+    const ticket = await TicketModel.create({
+      subject: result.data.subject,
+      category: result.data.category,
+      priority: result.data.priority,
+      message: result.data.message,
+      attachments: result.data.attachments ?? [],
+      userID: new mongoose.Types.ObjectId(user._id),
+    });
+    
+    console.log("ticket=>" ,ticket)
+    return NextResponse.json(
+      {
+        message: "Ticket created successfully",
+        ticketID: ticket._id.toString(),
+      },
+      { status: 201 },
+    );
   } catch (error) {
-    console.error("Create ticket error:", error);
+    console.error("Add Ticket Error:", error);
 
     return NextResponse.json(
       { message: "Something went wrong" },

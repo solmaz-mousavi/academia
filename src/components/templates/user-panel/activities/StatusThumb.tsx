@@ -1,5 +1,5 @@
-import { CounterUp } from "@/components/modules/counterUp";
-import { LinkToDetails } from "@/components/modules/links";
+import { CounterUp } from "@/components/ui/counter-up";
+import { LinkToDetails } from "@/components/ui/links";
 import { FaComment } from "react-icons/fa";
 import { IconType } from "react-icons/lib";
 import { LuBookOpen, LuStar, LuThumbsDown, LuThumbsUp } from "react-icons/lu";

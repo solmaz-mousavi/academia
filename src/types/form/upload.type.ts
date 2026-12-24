@@ -1,12 +1,14 @@
-export type ResourceType = "image" | "video";
+export type ResourceType = "image" | "video" | "raw";
 
 export type UploadFolder =
   | `academia/users/profiles/${string}`
   | "academia/courses/thumbnails"
   | "academia/courses/lessons"
-  | "academia/articles/images";
+  | "academia/articles/images"
+  | "academia/tickets/attachments";
 
 export type UploadResult = {
+  original_filename: string;
   public_id: string;
   secure_url: string;
   resource_type: ResourceType;

@@ -1,36 +1,45 @@
-import { courseFiltering } from "@/filtering/courseFiltering";
 import { Pagination } from "@/components/ui/pagination";
 import CourseThumb from "../templates/CourseThumb";
 import CourseList from "../templates/CourseList";
 import { NoData } from "@/components/ui/no-data";
-import { FilteredCoursesProps } from "@/types/course/courseProps.type";
+import { CoursesType } from "@/types";
+
+type FilteredCoursesProps = {
+  data: CoursesType[];
+  pagination: {
+    totalItems: number;
+    totalPages: number;
+    currentPage: number;
+    perPage: number;
+  };
+  view?: string;
+};
 
 export default function FilteredCourses({
-  allData,
-  searchParams,
+  data,
+  pagination,
+  view,
 }: FilteredCoursesProps) {
-  const filteredCourses = courseFiltering(allData, searchParams);
-
-  const view = searchParams.view;
   return (
     <div className="bg-background pb-10">
       <div className="container">
         <div className="flex justify-center md:justify-between gap-5 flex-wrap">
-          {filteredCourses?.data.length ? (
-            filteredCourses.data.map((item) =>
+          {data.length > 0 ? (
+            data.map((item) =>
               view === "list" ? (
-                <CourseList key={item._id.toString()} course={{...item}} />
+                <CourseList key={item._id.toString()} course={{ ...item }} />
               ) : (
-                <CourseThumb key={item._id.toString()} course={{...item}} />
+                <CourseThumb key={item._id.toString()} course={{ ...item }} />
               ),
             )
           ) : (
             <NoData />
           )}
         </div>
-        <div>
-          <Pagination dataLength={filteredCourses.dataLength} />
-        </div>
+
+        {pagination.totalItems > 0 && (
+          <Pagination dataLength={pagination.totalItems} />
+        )}
       </div>
     </div>
   );

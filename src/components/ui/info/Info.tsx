@@ -4,10 +4,12 @@ import { defaultIcons } from "./defaultIcons";
 export default function Info({
   infoType,
   value,
+  title="",
   className = "",
 }: {
   infoType: InfoType;
   value: string | number;
+  title?:string
   className?: string;
 }) {
   const Icon = defaultIcons[infoType];
@@ -16,7 +18,7 @@ export default function Info({
       <span className="label">
         <Icon />
       </span>
-      <p className="label"> {value} </p>
+      <p className="label"> {value} {title}</p>
     </div>
   );
 }

@@ -1,67 +1,84 @@
 import { SmTitle, SectionTitle } from "@/components/modules/titles";
 import LessonVideo from "./LessonVideo";
 import LessonDetails from "./LessonDetails";
-import { Comments } from "@/components/templates/comment";
 import { Rate } from "@/components/modules/score";
 import { NoData } from "@/components/ui/no-data";
 import { LessonsProps } from "@/types/course/courseProps.type";
+import CoursesTabs from "../modules/CoursesTabs";
+import { getUserInfo } from "@/services/user/user.service";
+import { CourseProgressModel } from "@/models";
+import { Types } from "mongoose";
+import KeepLearning from "../../user-panel/dashboard/KeepLearning";
+import CurveBackground from "@/components/modules/background/CurveBackground";
 
 export default async function Lessons({
   courseID,
-  lessonID,
   topics,
   purchased = false,
-  comments,
+
+  children,
 }: LessonsProps) {
-  let lesson;
-  for (const topic of topics) {
-    lesson = topic.lessons.find((item) => item._id?.toString() === lessonID);
-    if (lesson) break;
-  }
+  const user = await getUserInfo();
+  const progress: {
+    completedLessons: { lessonID: Types.ObjectId; completedAt: Date }[];
+  } = await CourseProgressModel.findOne({
+    userID: user?._id,
+    courseID: new Types.ObjectId(courseID),
+  })
+    .select("completedLessons")
+    .lean();
+  const completedLessons: Types.ObjectId[] =
+    progress?.completedLessons.map((item) => item.lessonID) ?? [];
 
   return (
-    <div className="container">
+    <>
       <SectionTitle
         topTitle="Course details and attachments"
-        mainTitle={`Course title: ${lesson ? lesson.title : "Select a Lesson to see the video:"}`}
+        mainTitle="Select a Lesson to see the lecture, notes and attachments"
       />
 
-      <div className="flex flex-col xl:flex-row gap-10">
-        <div className="w-full xl:w-3/4">
-          {lesson && (
+      <div className="flex gap-5">
+        <div className="flex-1">
+          <div className="card-solid p-5 mb-5">
             <LessonVideo
-              lesson={lesson}
               purchased={purchased}
               courseID={courseID}
+              topics={topics}
             />
-          )}
-
-          <SmTitle title="Choose a lesson to see the video:" />
-          {topics.length > 0 ? (
-            <LessonDetails topics={topics} />
-          ) : (
-            <NoData
-              title="There is not any lessons yet."
-              className="card-solid"
-            />
-          )}
-          <Comments comments={comments} courseID={courseID} />
+          </div>
+          <div>
+            <CoursesTabs courseID={courseID} />
+            <div className="card-solid p-5">{children}</div>
+          </div>
         </div>
-        <div className="card-solid w-full xl:w-1/4 p-4">
-          <SmTitle title="Description:" />
-          {lesson && <p className="description">{lesson.description}</p>}
-          {lesson?.attachment && (
-            <a
-              href={lesson.attachment}
-              className="block w-full mt-5 text-center rounded-sm bg-primary text-background py-2 cursor-pointer hover:text-pureBackground"
-              download
-            >
-              Click To Download Attachments
-            </a>
-          )}
-          <Rate documentID={courseID} documentName="COURSE" className="flex-center flex-col"/>
+
+        <div className="relative shrink-0 w-105 flex flex-col gap-5 card-solid p-5 pb-60">
+          <CurveBackground />
+
+          <KeepLearning className="absolute bottom-5 left-5 right-5 flex-center w-auto bg-pure-background/80 shadow-md" />
+
+          <div className="relative z-2">
+            <SmTitle title="Lectures of the course" />
+            {topics.length > 0 ? (
+              <LessonDetails
+                topics={topics}
+                completedLessons={completedLessons}
+              />
+            ) : (
+              <NoData
+                title="There is not any lessons yet."
+                className="card-solid"
+              />
+            )}
+
+            <Rate
+              documentID={courseID}
+              documentName="COURSE"
+              className="flex-center flex-col"
+            />
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

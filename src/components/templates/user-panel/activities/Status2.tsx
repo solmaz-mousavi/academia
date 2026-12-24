@@ -1,5 +1,5 @@
-import { CounterUp } from "@/components/modules/counterUp";
-import { LinkToDetails } from "@/components/modules/links";
+import { CounterUp } from "@/components/ui/counter-up";
+import { LinkToDetails } from "@/components/ui/links";
 import {  FaBookOpen, FaCommentDots, FaStar } from "react-icons/fa";
 import { IconType } from "react-icons/lib";
 import { BiSolidLike } from "react-icons/bi";

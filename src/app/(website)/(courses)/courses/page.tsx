@@ -1,37 +1,41 @@
 import PageTitle from "@/components/modules/titles/pageTitle";
 import CourseFiltering from "@/components/templates/course/course-filtering/CourseFiltering";
 import FilteredCourses from "@/components/templates/course/course-filtering/FilteredCourses";
-import { getFinalPrice, SearchParams } from "@/filtering/courseFiltering";
-import NoData from "@/components/ui/no-data/NoData";
-import { getCourses } from "@/services/course/course.service";
+import { SearchParams } from "@/filtering/courseFiltering";
+import { getCourses, getMaxCoursePrice } from "@/services/course/course.service";
 import { getCategories } from "@/services/course/category.service";
+import CourseTitle from "@/components/templates/course/templates/CourseTitle";
+import { PiBookOpenFill } from "react-icons/pi";
 
-async function Courses({ searchParams }: { searchParams: SearchParams }) {
+async function Courses({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}) {
   const sp = await searchParams;
-  const courses = await getCourses();
-  const categories = await getCategories();
-  const maxPrice =
-    courses.length > 0
-      ? courses.reduce((a, b) => Math.max(a, getFinalPrice(b)), 0)
-      : 0;
+
+  const [coursesResult, categories, maxPrice] = await Promise.all([
+    getCourses(sp),
+    getCategories(),
+    getMaxCoursePrice(),
+  ]);
 
   return (
     <>
-      <PageTitle title="Courses" />
-      {courses.length > 0 ? (
-        <>
-          <CourseFiltering
-            categories={categories.map((item) => item.title)}
-            maxPrice={maxPrice}
-          />
-          <FilteredCourses
-            allData={JSON.parse(JSON.stringify(courses))}
-            searchParams={sp}
-          />
-        </>
-      ) : (
-        <NoData />
-      )}
+      <PageTitle title="Courses" Icon={PiBookOpenFill}>
+        <CourseTitle />
+      </PageTitle>
+
+      <CourseFiltering
+        categories={categories.map((item) => item.title)}
+        maxPrice={maxPrice}
+      />
+
+      <FilteredCourses
+        data={JSON.parse(JSON.stringify(coursesResult.data))}
+        pagination={coursesResult.pagination}
+        view={Array.isArray(sp.view) ? sp.view[0] : sp.view}
+      />
     </>
   );
 }

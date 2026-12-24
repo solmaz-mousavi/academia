@@ -21,7 +21,7 @@ export default function LogoutAll() {
   return (
     <div>
       <button
-        className="btn-light px-6 py-2 my-10"
+        className="w-fit px-8 rounded-md shadow-sm py-3 cursor-pointer text-sm uppercase font-bold bg-pure-background text-primary"
         onClick={logoutAll}
       >
         Logout from all devices

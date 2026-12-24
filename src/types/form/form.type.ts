@@ -4,6 +4,7 @@ export type ButtonProps = {
   disable?: boolean;
   variant?: VariantType;
   children: React.ReactNode;
+  onClick?: () => void;
   className?: string;
 };
 
@@ -18,6 +19,17 @@ export type InputProps = {
   className?: string;
 };
 
+export type SelectProps = {
+  name: string;
+  defaultValue?: string;
+  optioins: { value: string; label: string }[];
+  error?: string;
+  placeholder?: string;
+  onChange?: React.ChangeEventHandler<HTMLSelectElement>;
+  onBlur?: React.FocusEventHandler<HTMLSelectElement>;
+  className?: string;
+};
+
 export type TextareaProps = {
   name: string;
   defaultValue?: string;
@@ -25,7 +37,7 @@ export type TextareaProps = {
   placeholder?: string;
   onChange?: React.ChangeEventHandler<HTMLTextAreaElement>;
   onBlur?: React.FocusEventHandler<HTMLTextAreaElement>;
-  className?: string;
+  className?: { root?: string; input?: string };
 };
 
 export type UploaderProps = {

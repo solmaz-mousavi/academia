@@ -1,10 +1,10 @@
-import { ImageWrapper } from "@/components/modules/image";
-import { Info } from "@/components/modules/info";
+import { ImageWrapper } from "@/components/ui/image";
+import { Info } from "@/components/ui/info";
 import { SmTitle } from "@/components/modules/titles";
 import { DocumentName, ReactionType } from "@/types";
 import Link from "next/link";
-import { LuThumbsDown, LuThumbsUp } from "react-icons/lu";
 import { AddReactionForm } from "../../forms";
+import StatusBadge from "@/components/ui/badge/StatusBadge";
 
 export default function ReactionThumb({
   title,
@@ -25,9 +25,8 @@ export default function ReactionThumb({
     <div className="relative w-full flex items-center justify-between py-4 border-b border-gray/30">
       <div className="flex items-center gap-3">
         <ImageWrapper
-          image={image}
+          src={image}
           className="w-30 h-10 rounded-md shadow-sm shrink-0"
-          darkFilter={false}
         />
 
         <div className="flex-1">
@@ -37,9 +36,7 @@ export default function ReactionThumb({
                 <SmTitle title={title} />
               </Link>
             )}
-            <div className="px-4 py-1 bg-primary/10 rounded-full text-xs text-primary font-semibold">
-              {documentName}
-            </div>
+            <StatusBadge>{documentName}</StatusBadge>
           </div>
           <Info
             infoType="date"
@@ -55,6 +52,8 @@ export default function ReactionThumb({
           initialLike={reaction}
           documentID={documentID}
           documentName={documentName}
+          likeClassName="size-10 p-2 bg-primary/10 flex-center text-primary rounded-md"
+          dislikeClassName="size-10 p-2 bg-error/10 flex-center text-error rounded-md"
         />
       </div>
     </div>

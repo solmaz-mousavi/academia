@@ -3,7 +3,6 @@ import {
   LuLayoutDashboard,
   LuBookOpen,
   LuHeart,
-  LuMessageSquare,
   LuUserRound,
   LuBell,
   LuSettings,
@@ -56,11 +55,5 @@ export const accountItems: NavbarType[] = [
     title: "Notifications",
     route: "/userpanel/nofifications",
     icon: LuBell,
-  },
-  {
-    _id: "695e82be535905574922",
-    title: "Settings",
-    route: "/userpanel/settings",
-    icon: LuSettings,
   },
 ];

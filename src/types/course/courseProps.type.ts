@@ -10,7 +10,7 @@ import {
   TopicBasicType,
   TopicType,
 } from "./course.type";
-import mongoose from "mongoose";
+import mongoose, { Types } from "mongoose";
 import { ReactionType } from "../activity/reaction.type";
 import { CommentType } from "../activity/comment.type";
 
@@ -51,27 +51,32 @@ export type CourseDropDownProps = {
     order: number;
     title: string;
     duration: number;
+    attachment?:string;
   }[];
   className?: string;
+  completedLessons?:Types.ObjectId[];
 };
 
 export type CourseInfoProps = {
   course: CourseType;
-  purchased?: boolean;
-  initialLike?: ReactionType;
   className?: string;
+
 };
 
 export type LessonsProps = {
   courseID: string;
-  lessonID?: string;
+
   topics: TopicType[];
   purchased?: boolean;
-  comments: CommentType[];
+children:React.ReactNode;
+
+
 };
 
 export type LessonVideoProps = {
-  lesson: LessonType;
+
   purchased?: boolean;
   courseID: string;
+  topics: TopicType[];
+
 };
